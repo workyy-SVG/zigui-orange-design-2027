@@ -9,7 +9,33 @@ function photoUrl(name) {
 }
 function photo(name,cls='',style=''){return `<img class="photo ${cls}" src="${photoUrl(name)}" alt="${{summer:'带露水与绿叶的鲜橙静物',orchard:'峡江边的脐橙果园',orange:'脐橙切面实拍',farmers:'果农在橙园采收',gorge:'三峡峡江与装满脐橙的背篓'}[name]}" style="${style}">`}
 function seasons(){return varieties.map((v,i)=>`<button class="season-card" data-variety="${i}">${photo(v.image)}<span>${v.season}</span><small>${v.name}</small></button>`).join('')}
-const home=`<div class="hero"><div class="herotitle"><h2>橘颂数绘 · 智绘橙乡</h2><p>三峡橙乡 · 屈子故里 · 四季鲜橙</p></div></div><div class="home-lower"><h3 class="sectionlabel">— 四季橙历 —</h3><div class="season-grid">${seasons()}</div><div class="quicklinks"><button data-go="1"><b>▥</b>产业概览</button><button data-go="3"><b>问</b>问橙知识助手</button><button data-go="2">橙源寻踪</button><button data-go="6">数字包装</button></div></div>`;
+const descriptions = ['四季鲜橙与橘颂文脉','上市橙历与品种资料','橙园风土与果农故事','品种与文化知识查询','找到适合你的四季橙','制作专属摄影海报','旋转礼盒与品种档案'];
+
+function directoryButton(index, inMenu, current) {
+  const destination = inMenu ? 'data-menu-page' : 'data-go';
+  const here = index === current;
+  return `<button ${destination}="${index}" ${here ? 'aria-current="page"' : ''}>
+    <strong>${titles[index]}</strong>${here ? '<small>当前位置</small>' : ''}
+    <span>${descriptions[index]}</span></button>`;
+}
+
+function stepNavigation(index) {
+  if (index === 0) return '';
+  const next = (index + 1) % titles.length;
+  return `<nav class="step-navigation" aria-label="按顺序探索">
+    <button data-go="${index - 1}"><small>← 上一步</small>${titles[index - 1]}</button>
+    <button data-go="${next}"><small>${next ? '下一步' : '返回首页'} →</small>${titles[next]}</button>
+  </nav>`;
+}
+
+const home = `<div class="hero"><div class="herotitle"><h2>橘颂数绘 · 智绘橙乡</h2><p>三峡橙乡 · 屈子故里 · 四季鲜橙</p></div></div>
+<div class="home-lower">
+  <button class="explore-start" data-go="1">开始探索 · 查看四季上市时间 <b>→</b></button>
+  <h3 class="sectionlabel">— 四季橙历 —</h3><div class="season-grid">${seasons()}</div>
+  <section aria-label="探索橙乡"><div class="directory-heading"><h3>探索橙乡</h3><small>当前位置 · 品牌首页</small></div>
+    <div class="feature-menu home-directory">${titles.slice(1).map((_, i) => directoryButton(i + 1, false, 0)).join('')}</div>
+  </section>
+</div>`;
 const timeline=()=>`<div class="months">${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="timeline">${varieties.map(v=>`<span>${v.name}</span><div class="track">${Array.from({length:12},(_,i)=>`<i class="${v.months.includes(i+1)?'on':''}" title="${v.name}：${i+1}月${v.months.includes(i+1)?'上市':''}"></i>`).join('')}</div>`).join('')}</div>`;
 const data=head('产业数据智览','读懂四时物候，发现橙乡之美')+`<div class="pad"><div class="tabs" id="datatabs"><button class="active" data-tab="0">时序橙期</button><button data-tab="1">品种对比</button><button data-tab="2">数据来源</button></div><div id="dataview"></div><div class="card">${photo('farmers','','height:100px')}<p class="caption">从枝头到餐桌，认识一枚橙背后的产业与生活。</p></div></div>`;
 const map=head('橙源寻踪','三峡产区 · 生态橙园')+`<div class="pad"><div class="routephoto" id="routephoto"><span class="tag" id="routetag">峡江橙园 · 实景摄影</span></div><div class="routeoptions"><button class="active" data-route="orchard">峡江橙园</button><button data-route="gorge">三峡风土</button><button data-route="farmers">果农故事</button></div><div class="card"><h3 class="chart-title" id="routetitle">橙生峡江，根在秭归</h3><p class="caption" id="routedesc">顺着长江，看见山地橙园与峡江相依的风土。透过实景摄影，走近橙乡。</p><button class="suggestion" id="mapinfo">查看地理数据说明</button></div><p class="source">实景摄影导览 · 地图定位暂未开放</p></div>`;
@@ -18,7 +44,7 @@ const recommend=head('智能选橙','为你推荐更合适的脐橙')+`<div clas
 const studio=head('橙乡创意工坊','以橙为媒，让灵感发生')+`<div class="pad"><h3 class="chart-title">选择主题</h3><div class="theme-grid">${[['orchard','山水橙乡'],['gorge','四季丰收'],['orange','橙意满满'],['farmers','橙乡匠心']].map((x,i)=>`<button class="theme ${i===0?'active':''}" data-theme="${i}">${photo(x[0])}<span>${x[1]}</span></button>`).join('')}</div><div class="creative-preview" id="creative"></div><button class="primary green" id="generate">生成创意排版</button><button class="suggestion" id="download">保存摄影海报</button><p class="source">摄影主题排版与保存 · AI生图暂未开放</p></div>`;
 const face=(cls)=>`<div class="boxface ${cls}">${['front','back'].includes(cls)?'<strong>橘颂 · 春橙</strong><small>秭归脐橙　四季鲜礼</small>'+photo('orchard'):''}</div>`;
 const packaging=head('数字包装体验','四季礼盒 · 交互展示')+`<div class="pad"><div class="packstage" id="packstage"><div class="box3d" id="box">${['front','back','side','left','top','bottom'].map(face).join('')}</div></div><div class="navhint">拖动礼盒查看不同角度</div><div class="packactions"><button id="rotate"><b>◇</b>旋转查看</button><button id="details"><b>⌕</b>包装细节</button><button id="archive"><b>▣</b>品种档案</button></div><div class="chips" id="packseasons">${varieties.map((v,i)=>`<button data-pack="${i}" class="${i===0?'active':''}">${v.season}·${v.name}</button>`).join('')}</div><p class="source">原创摄影贴图概念盒型；尚未完成结构打样与包装标识合规验证。</p></div>`;
-$('#screens').innerHTML=[home,data,map,chat,recommend,studio,packaging].map((html,i)=>`<section class="app-page ${i===0?'focus':''}" data-page="${i}" aria-label="${titles[i]}" ${i===0?'':'inert'}><div class="topnav"><button data-go="0" aria-label="返回首页">‹</button>${i===0?'<span class="wordmark"><em>◉</em> 秭归脐橙</span>':'<span class="mini-brand">橘颂数绘 · 智绘橙乡</span>'}<button class="menu" aria-label="打开功能导航">☰</button></div><div class="content">${html}</div>${nav([0,1,4,2,3,4,4][i])}</section>`).join('');
+$('#screens').innerHTML=[home,data,map,chat,recommend,studio,packaging].map((html,i)=>`<section class="app-page ${i===0?'focus':''}" data-page="${i}" aria-label="${titles[i]}" ${i===0?'':'inert'}><div class="topnav"><button data-go="0" aria-label="返回首页">‹</button>${i===0?'<span class="wordmark"><em>◉</em> 秭归脐橙</span>':'<span class="mini-brand">橘颂数绘 · 智绘橙乡</span>'}<button class="menu" aria-label="打开功能导航">☰</button></div><div class="content">${html}</div>${stepNavigation(i)}${nav([0,1,4,2,3,4,4][i])}</section>`).join('');
 function modal(html){$('#modalbody').innerHTML=html;$('#modal').showModal()}
 $('.close').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});
 const routes=['home','data','origin','knowledge','selection','studio','packaging'];
@@ -30,7 +56,11 @@ function go(i,update=true){
 }
 function restoreRoute(){const i=routes.indexOf(location.hash.slice(1));go(i<0?0:i,false)}
 addEventListener('popstate',restoreRoute);addEventListener('hashchange',restoreRoute);
-function openMenu(){modal('<h2>探索橙乡</h2><div class="feature-menu">'+titles.map((t,i)=>`<button data-menu-page="${i}">${t}<span>${['四季鲜橙与橘颂文脉','上市橙历与品种资料','橙园风土与果农故事','品种与文化知识查询','找到适合你的四季橙','制作专属摄影海报','旋转礼盒与品种档案'][i]}</span></button>`).join('')+'</div>')}
+function openMenu() {
+  const current = Number($('.app-page.focus').dataset.page);
+  const items = titles.map((_, index) => directoryButton(index, true, current)).join('');
+  modal('<h2>探索橙乡</h2><div class="feature-menu">' + items + '</div>');
+}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go!==undefined)go(+b.dataset.go);if(b.dataset.variety!==undefined)showVariety(+b.dataset.variety);if(b.dataset.menuPage!==undefined){$('#modal').close();go(+b.dataset.menuPage)}if(b.classList.contains('menu')||b.hasAttribute('data-more'))openMenu();});
 function showVariety(i){let v=varieties[i];modal(`<h2>${v.season} · ${v.name}</h2>${photo(v.image,'','max-height:350px')}<p>上市参考：${v.time}<br>${v.flavor}</p><p class="caption">资料：专项赛赛事策略单。图片为季节场景配图。</p>`)}
