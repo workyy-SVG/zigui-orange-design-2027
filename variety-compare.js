@@ -8,7 +8,7 @@ function mountVarietyCompare(container, varieties) {
 <div class="osb-ticks" aria-hidden="true"><span>1月</span><span>4月</span><span>7月</span><span>10月</span><span>12月</span></div>
 <div id="osb-tracks"></div>
 <div id="osb-tooltip" class="card" role="status" hidden><strong id="osb-tip-title"></strong><p id="osb-tip-body"></p></div>
-<p class="text-small text-muted">悬停或轻点时间带查看逐月解释。参考上市期来自项目品种档案。纽荷尔的窗口跨年。</p>
+<p class="text-small text-muted">悬停或轻点时间带查看逐月解释。参考上市期来自专项赛赛事策略单。纽荷尔的窗口跨年。</p>
 </section>`;
  const root = container.querySelector('#orange-season-bars');
 

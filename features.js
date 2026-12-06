@@ -2,11 +2,12 @@
 const industryUrl = 'https://nyt.hubei.gov.cn/dtyw/202502/t20250212_5538927.shtml';
 const seasonsUrl = 'https://www.forestry.gov.cn/c/www/dfdt/660027.jhtml';
 const weatherUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=30.82&longitude=110.98&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FShanghai&models=era5';
-$('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与气象</h3>
+$('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与物候资料</h3>
 <details open><summary>县域产业规模</summary><p>种植规模 <strong>40 万亩</strong> · 产量 <strong>100 万吨</strong></p><p>综合产值近 200 亿元。以上采用同一篇报道口径。</p><a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a></details>
 <details><summary>伦晚从开花到成熟</summary><p>湖北省农业农村厅转载的 2022 年报道记载，秭归伦晚在 3 月开花，9 月初转黄，果实到次年 3 月成熟。具体果园和年份可能有差异。</p><p>这条时间线用于了解生长过程。上方橙历按项目参考上市期展示。</p><a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">阅读报道《大器晚“橙”分外甜》</a></details>
-<section id="weather-panel" aria-labelledby="weather-heading"><h4 id="weather-heading">六年气象与伦晚物候</h4><div id="zigui-climate"><p>正在加载六年气象数据…</p></div><a href="${weatherUrl}">Open-Meteo 历史数据 · 查看日值</a></section>
+
 <details><summary>评论样本分析</summary><label>粘贴已获授权的匿名评价，每行一条<textarea id="reviews" maxlength="12000"></textarea></label><button class="suggestion" id="analyse">分析当前样本</button><p id="review-result" aria-live="polite">本地词典统计，仅分析本次输入。</p></details></section>`;
+$('#climate-tab').innerHTML = `<section class="card" id="weather-panel" aria-labelledby="weather-heading"><h4 id="weather-heading">六年气象与伦晚物候</h4><div id="zigui-climate"><p>正在加载六年气象数据…</p></div><a href="${weatherUrl}">来源：Open-Meteo ERA5 · 查看原始日值</a><p class="source">伦晚参考物候：<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">湖北省农业农村厅转载报道</a></p></section>`;
 $('#analyse').onclick = () => {
   const lines = $('#reviews').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const tally = [0,0,0], words = new Map();
