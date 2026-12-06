@@ -1,0 +1,506 @@
+[
+  {
+    "year": 2020,
+    "month": 1,
+    "temperature": 6.25,
+    "rain": 71.0,
+    "days": 31
+  },
+  {
+    "year": 2020,
+    "month": 2,
+    "temperature": 10.23,
+    "rain": 64.2,
+    "days": 29
+  },
+  {
+    "year": 2020,
+    "month": 3,
+    "temperature": 14.23,
+    "rain": 94.4,
+    "days": 31
+  },
+  {
+    "year": 2020,
+    "month": 4,
+    "temperature": 17.35,
+    "rain": 64.1,
+    "days": 30
+  },
+  {
+    "year": 2020,
+    "month": 5,
+    "temperature": 23.28,
+    "rain": 148.4,
+    "days": 31
+  },
+  {
+    "year": 2020,
+    "month": 6,
+    "temperature": 25.9,
+    "rain": 414.3,
+    "days": 30
+  },
+  {
+    "year": 2020,
+    "month": 7,
+    "temperature": 26.0,
+    "rain": 357.1,
+    "days": 31
+  },
+  {
+    "year": 2020,
+    "month": 8,
+    "temperature": 29.23,
+    "rain": 185.2,
+    "days": 31
+  },
+  {
+    "year": 2020,
+    "month": 9,
+    "temperature": 22.86,
+    "rain": 98.5,
+    "days": 30
+  },
+  {
+    "year": 2020,
+    "month": 10,
+    "temperature": 17.45,
+    "rain": 160.8,
+    "days": 31
+  },
+  {
+    "year": 2020,
+    "month": 11,
+    "temperature": 13.36,
+    "rain": 67.9,
+    "days": 30
+  },
+  {
+    "year": 2020,
+    "month": 12,
+    "temperature": 6.65,
+    "rain": 21.2,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 1,
+    "temperature": 7.3,
+    "rain": 21.4,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 2,
+    "temperature": 11.86,
+    "rain": 38.2,
+    "days": 28
+  },
+  {
+    "year": 2021,
+    "month": 3,
+    "temperature": 13.75,
+    "rain": 83.6,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 4,
+    "temperature": 16.66,
+    "rain": 151.6,
+    "days": 30
+  },
+  {
+    "year": 2021,
+    "month": 5,
+    "temperature": 22.45,
+    "rain": 95.5,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 6,
+    "temperature": 26.94,
+    "rain": 98.0,
+    "days": 30
+  },
+  {
+    "year": 2021,
+    "month": 7,
+    "temperature": 28.31,
+    "rain": 228.2,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 8,
+    "temperature": 27.05,
+    "rain": 316.8,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 9,
+    "temperature": 26.61,
+    "rain": 86.6,
+    "days": 30
+  },
+  {
+    "year": 2021,
+    "month": 10,
+    "temperature": 18.53,
+    "rain": 64.7,
+    "days": 31
+  },
+  {
+    "year": 2021,
+    "month": 11,
+    "temperature": 13.71,
+    "rain": 42.5,
+    "days": 30
+  },
+  {
+    "year": 2021,
+    "month": 12,
+    "temperature": 9.24,
+    "rain": 24.8,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 1,
+    "temperature": 6.14,
+    "rain": 76.1,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 2,
+    "temperature": 6.33,
+    "rain": 42.0,
+    "days": 28
+  },
+  {
+    "year": 2022,
+    "month": 3,
+    "temperature": 15.25,
+    "rain": 162.1,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 4,
+    "temperature": 19.21,
+    "rain": 188.2,
+    "days": 30
+  },
+  {
+    "year": 2022,
+    "month": 5,
+    "temperature": 21.43,
+    "rain": 66.3,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 6,
+    "temperature": 27.6,
+    "rain": 175.4,
+    "days": 30
+  },
+  {
+    "year": 2022,
+    "month": 7,
+    "temperature": 29.74,
+    "rain": 186.3,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 8,
+    "temperature": 29.97,
+    "rain": 38.6,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 9,
+    "temperature": 24.6,
+    "rain": 22.0,
+    "days": 30
+  },
+  {
+    "year": 2022,
+    "month": 10,
+    "temperature": 18.5,
+    "rain": 71.7,
+    "days": 31
+  },
+  {
+    "year": 2022,
+    "month": 11,
+    "temperature": 15.29,
+    "rain": 64.1,
+    "days": 30
+  },
+  {
+    "year": 2022,
+    "month": 12,
+    "temperature": 6.95,
+    "rain": 10.4,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 1,
+    "temperature": 7.41,
+    "rain": 14.5,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 2,
+    "temperature": 8.55,
+    "rain": 39.7,
+    "days": 28
+  },
+  {
+    "year": 2023,
+    "month": 3,
+    "temperature": 14.37,
+    "rain": 62.9,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 4,
+    "temperature": 18.89,
+    "rain": 122.8,
+    "days": 30
+  },
+  {
+    "year": 2023,
+    "month": 5,
+    "temperature": 22.07,
+    "rain": 160.0,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 6,
+    "temperature": 25.78,
+    "rain": 137.6,
+    "days": 30
+  },
+  {
+    "year": 2023,
+    "month": 7,
+    "temperature": 29.35,
+    "rain": 269.3,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 8,
+    "temperature": 28.46,
+    "rain": 244.2,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 9,
+    "temperature": 24.62,
+    "rain": 171.8,
+    "days": 30
+  },
+  {
+    "year": 2023,
+    "month": 10,
+    "temperature": 19.6,
+    "rain": 128.8,
+    "days": 31
+  },
+  {
+    "year": 2023,
+    "month": 11,
+    "temperature": 14.23,
+    "rain": 79.5,
+    "days": 30
+  },
+  {
+    "year": 2023,
+    "month": 12,
+    "temperature": 8.26,
+    "rain": 49.1,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 1,
+    "temperature": 7.41,
+    "rain": 53.8,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 2,
+    "temperature": 6.34,
+    "rain": 84.0,
+    "days": 29
+  },
+  {
+    "year": 2024,
+    "month": 3,
+    "temperature": 14.83,
+    "rain": 77.4,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 4,
+    "temperature": 19.86,
+    "rain": 150.5,
+    "days": 30
+  },
+  {
+    "year": 2024,
+    "month": 5,
+    "temperature": 23.61,
+    "rain": 160.5,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 6,
+    "temperature": 25.92,
+    "rain": 131.0,
+    "days": 30
+  },
+  {
+    "year": 2024,
+    "month": 7,
+    "temperature": 29.65,
+    "rain": 263.8,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 8,
+    "temperature": 30.1,
+    "rain": 60.6,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 9,
+    "temperature": 27.19,
+    "rain": 68.9,
+    "days": 30
+  },
+  {
+    "year": 2024,
+    "month": 10,
+    "temperature": 18.88,
+    "rain": 68.9,
+    "days": 31
+  },
+  {
+    "year": 2024,
+    "month": 11,
+    "temperature": 14.71,
+    "rain": 73.5,
+    "days": 30
+  },
+  {
+    "year": 2024,
+    "month": 12,
+    "temperature": 7.67,
+    "rain": 20.5,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 1,
+    "temperature": 8.24,
+    "rain": 55.2,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 2,
+    "temperature": 7.93,
+    "rain": 30.3,
+    "days": 28
+  },
+  {
+    "year": 2025,
+    "month": 3,
+    "temperature": 13.47,
+    "rain": 66.1,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 4,
+    "temperature": 21.65,
+    "rain": 45.1,
+    "days": 30
+  },
+  {
+    "year": 2025,
+    "month": 5,
+    "temperature": 24.29,
+    "rain": 147.8,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 6,
+    "temperature": 26.33,
+    "rain": 274.9,
+    "days": 30
+  },
+  {
+    "year": 2025,
+    "month": 7,
+    "temperature": 30.06,
+    "rain": 174.4,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 8,
+    "temperature": 29.15,
+    "rain": 356.0,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 9,
+    "temperature": 24.38,
+    "rain": 191.7,
+    "days": 30
+  },
+  {
+    "year": 2025,
+    "month": 10,
+    "temperature": 18.84,
+    "rain": 151.5,
+    "days": 31
+  },
+  {
+    "year": 2025,
+    "month": 11,
+    "temperature": 14.5,
+    "rain": 50.4,
+    "days": 30
+  },
+  {
+    "year": 2025,
+    "month": 12,
+    "temperature": 10.65,
+    "rain": 37.2,
+    "days": 31
+  }
+]

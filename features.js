@@ -1,23 +1,35 @@
 'use strict';
 const industryUrl = 'https://nyt.hubei.gov.cn/dtyw/202502/t20250212_5538927.shtml';
 const seasonsUrl = 'https://www.forestry.gov.cn/c/www/dfdt/660027.jhtml';
-const weatherUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=30.82&longitude=110.98&start_date=2024-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FShanghai&models=era5';
+const weatherUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=30.82&longitude=110.98&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FShanghai&models=era5';
 $('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与气象</h3>
 <details open><summary>县域产业规模</summary><p>种植规模 <strong>40 万亩</strong> · 产量 <strong>100 万吨</strong></p><p>综合产值近 200 亿元。以上采用同一篇报道口径。</p><a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a></details>
 <details><summary>伦晚从开花到成熟</summary><p>湖北省农业农村厅转载的 2022 年报道记载，秭归伦晚在 3 月开花，9 月初转黄，果实到次年 3 月成熟。具体果园和年份可能有差异。</p><p>这条时间线用于了解生长过程。上方橙历按项目参考上市期展示。</p><a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">阅读报道《大器晚“橙”分外甜》</a></details>
-<details id="weather-panel"><summary>2024 年逐月气温与降水</summary><p>秭归县城附近网格，ERA5 再分析。日均温按月平均，日降水按月求和。</p><div id="weather-data"></div><a href="${weatherUrl}">Open-Meteo 历史数据 · 查看日值</a></details>
+<details id="weather-panel"><summary>2020–2025 年逐月气温与降水</summary><p>秭归附近 ERA5 再分析网格（30.75°N，111.00°E），按 UTC+8 汇总。日均温按月平均，日降水按月求和。</p><label>选择年份 <select id="weather-year">${[2025,2024,2023,2022,2021,2020].map(year => `<option>${year}</option>`).join('')}</select></label><div id="weather-data" aria-live="polite"></div><a href="${weatherUrl}">Open-Meteo 历史数据 · 查看日值</a></details>
 <details><summary>评论样本分析</summary><label>粘贴已获授权的匿名评价，每行一条<textarea id="reviews" maxlength="12000"></textarea></label><button class="suggestion" id="analyse">分析当前样本</button><p id="review-result" aria-live="polite">本地词典统计，仅分析本次输入。</p></details></section>`;
-$('#weather-panel').ontoggle = async function () {
+let weatherRows;
+async function renderWeather() {
   const out = $('#weather-data');
-  if (!this.open || out.querySelector('table')) return;
   try {
-    const response = await fetch('climate-2024.json');
-    if (!response.ok) throw Error();
-    const rows = await response.json();
-    out.innerHTML = '<table><caption>月度气候记录</caption><tr><th>月份</th><th>均温 ℃</th><th>降水 mm</th></tr>' +
-      rows.map(v => `<tr><td>${v.month} 月</td><td>${v.temperature}</td><td>${v.rain} <progress max="${Math.max(...rows.map(r=>r.rain))}" value="${v.rain}" aria-label="相对月降水量"></progress></td></tr>`).join('') + '</table>';
-  } catch { out.textContent = '气候数据加载失败，可从下方日值链接查看。'; }
+    if (!weatherRows) {
+      out.textContent = '正在加载气象数据…';
+      const response = await fetch('climate-2020-2025.json');
+      if (!response.ok) throw new Error('气象文件加载失败');
+      weatherRows = await response.json();
+    }
+    const year = Number($('#weather-year').value);
+    const rows = weatherRows.filter(row => row.year === year);
+    const maxRain = Math.max(...weatherRows.map(row => row.rain));
+    out.innerHTML = `<table><caption>${year} 年月度气候记录</caption><thead><tr><th>月份</th><th>均温 ℃</th><th>降水 mm</th></tr></thead><tbody>` +
+      rows.map(row => `<tr><td>${row.month} 月</td><td>${row.temperature}</td><td>${row.rain} <progress max="${maxRain}" value="${row.rain}" aria-label="月降水量，六年使用同一刻度"></progress></td></tr>`).join('') + '</tbody></table>';
+  } catch {
+    out.textContent = '气象数据加载失败，请重新展开，或从下方查看原始日值。';
+  }
+}
+$('#weather-panel').ontoggle = function () {
+  if (this.open) renderWeather();
 };
+$('#weather-year').onchange = renderWeather;
 $('#analyse').onclick = () => {
   const lines = $('#reviews').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   const tally = [0,0,0], words = new Map();
