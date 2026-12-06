@@ -1,0 +1,60 @@
+(() => {
+
+const base='./';
+const catalog=['项目四季橙期 · 参考上市期及品种说明',base+'#data'];
+const feedback=['京东消费决策中心 · 平台口碑摘要','https://dir.jd.com/guide/jd-geo-guide-zi-gui-qi-cheng-v1'];
+const poem=['汨罗市政府网站 · 《橘颂》相关资料','https://www.miluo.gov.cn/28041/28046/31065/content_2295868.html'];
+const fruits=varieties.map(({name,time,flavor})=>[name,time,flavor]);
+const period=fruits.map(([n,t,f])=>[n+'什么时候上市？',n+'参考上市期为'+t+'。',f+'。月份沿用产业数据智览，实际到货以当季供应为准。',catalog,'查看四季橙期','data']);
+const rows=[
+['几月买什么橙？','春选伦晚，夏看蜜奈，秋看九月红，冬看纽荷尔。',fruits.map(([n,t])=>n+' '+t).join(' · ')+'。2月和8月未被本项目四款代表品种的参考月份覆盖。',catalog,'查看四季橙期','data'],
+...period,
+['九月红口碑如何？','平台反馈提到皮薄多汁，也有买家觉得果实偏小。','平台摘要未披露逐条评价和样本量，无法据此推断所有消费者的评价。',feedback,'查看产业资料','data'],
+['伦晚是什么口味？','项目把伦晚描述为晚熟甘醇、带蜜香。','风味描述供比较，实际甜酸感受会随成熟度和批次变化。',catalog,'查看品种对比','data'],
+['纽荷尔口味怎么样？','项目将纽荷尔描述为橙香浓、滋味浓郁。','同一品种的口感也会随成熟度和批次变化。',catalog,'查看品种对比','data'],
+['喜欢多汁的橙该看哪款？','可先看九月红，项目资料将它描述为汁多、脆甜。','九月红参考上市期为9—11月。',catalog,'进入智能选橙','selection'],
+['四个品种有什么区别？','先看上市月份，再比较各款风味。',fruits.map(([n,t,f])=>n+'（'+t+'）'+f).join('；')+'。',catalog,'查看品种对比','data'],
+['《橘颂》和秭归有什么关系？','秭归是项目讲述屈原故里文化的起点，《橘颂》是其中的文化线索。','屈原借橘树表达扎根故土的品格，项目用这一意象串联四季鲜橙和包装。',poem,'看橙乡产地','origin'],
+['《橘颂》里的橘树寓意什么？','橘树寄托了扎根故土、坚守品格的志向。','可以从橘树与生长之地的关系，理解作品如何以物写志。',poem,'回到品牌首页','home']
+];
+const groups={'上市':[0,1,2,3,4],'口味与口碑':[5,6,7,8],'品种区别':[9],'橘文化':[10,11]};
+const root=document.querySelector('#knowledge-guide');
+const $=s=>root.querySelector(s), q=$('#q');
+function button(text,action){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b}
+function match(raw){
+ const t=raw.replace(/[\s？?，。！]/g,'');
+ if(/下单|多少钱|价格|配送|运费|发货|保质|病|药|天气|坐标|地址|怎么种/.test(t))return -1;
+ if(/橘颂|屈原/.test(t))return /寓意|象征|品格|精神/.test(t)?11:10;
+ if(/区别|对比|比较|差别/.test(t))return 9;
+ const i=fruits.findIndex(([n])=>t.includes(n));
+ if(i>=0){
+  if(/上市|几月|月份|时候|哪月|季节|能吃|有卖|能买|买到|熟/.test(t))return i+1;
+  if(/口碑|评价|反馈|好评/.test(t))return i===2?5:-1;
+  if(/口味|风味|甜|酸|好吃|味道|口感|多汁/.test(t))return [6,-1,5,7][i];
+  return -1;
+ }
+ if(/几月买什么|哪个月买什么|什么季节买什么|每个月.*橙|当季.*橙|几月份.*什么/.test(t))return 0;
+ if(/多汁|汁多/.test(t))return 8;
+ return -1;
+}
+function link(label,url){const a=document.createElement('a');a.textContent=label+' ↗';a.href=url;a.target='_blank';a.rel='noopener';return a}
+function show(question,i){
+ const host=$('#result');host.replaceChildren();
+ const user=document.createElement('p');user.className='question';user.textContent=question;host.append(user);
+ const box=document.createElement('div');box.className='answer';host.append(box);
+ const answer=document.createElement('strong');box.append(answer);
+ if(i<0){
+  answer.textContent='现有资料还答不了这个问题。';
+  const p=document.createElement('p');p.textContent='可以继续问上市时间或消费者反馈。';box.append(p);
+  const next=document.createElement('div');next.className='chips';[1,5].forEach(n=>next.append(button(rows[n][0],()=>show(rows[n][0],n))));box.append(next);return;
+ }
+ const [,text,detail,source,label,route]=rows[i];answer.textContent=text;
+ const p=document.createElement('p');p.textContent=detail;box.append(p);
+ const src=document.createElement('div');src.className='meta';src.append('出处 · ',link(...source));box.append(src);
+ const links=document.createElement('div');links.className='links';links.append(link(label,base+'#'+route));box.append(links);
+}
+Object.keys(groups).forEach((name,i)=>{const b=button(name,()=>topic(name));b.dataset.topic=name;$('.tabs').append(b)});
+function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));$('.list').replaceChildren(...groups[name].map(i=>button(rows[i][0],()=>{show(rows[i][0],i);$('#result').scrollIntoView({block:'nearest'});})));}
+$('form').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t){show(t,match(t));q.value=''}};
+topic('上市');show(rows[1][0],1);
+})();

@@ -38,42 +38,6 @@ evidenceButtons.forEach(button => {
 });
 $('#climate-tab').innerHTML = `<section class="card" id="weather-panel" aria-labelledby="weather-heading"><h4 id="weather-heading">六年气象与伦晚物候</h4><div id="zigui-climate"><p>正在加载六年气象数据…</p></div><a href="${weatherUrl}">来源：Open-Meteo ERA5 · 查看原始日值</a><p class="source">伦晚参考物候：<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">湖北省农业农村厅转载报道</a></p></section>`;
 
-document.querySelectorAll('[data-ask]').forEach(button => button.onclick = () => {
-  $('#chatform input').value = button.dataset.ask;
-  $('#chatform').requestSubmit();
-});
-// Retrieve only relevant published records. Browser model support varies by device.
-const evidenceCards = [
-  {terms:['产业','产量','面积','产值'],text:'湖北省农业农村厅 2025 年 2 月报道，秭归县脐橙种植规模 40 万亩，产量 100 万吨，综合产值近 200 亿元。',url:industryUrl},
-  {terms:['四季橙','四季脐橙','四季品种','橙子品种','脐橙品种','不同品种','有哪些品种'],text:varieties.map(v=>v.season+'季'+v.name).join('、')+'。',url:seasonsUrl},
-  {terms:['橘颂','屈原'],text:'《橘颂》借橘树表达扎根故土的品格。项目将这一文化主题与四季品种、峡江摄影和包装展示相连。',url:'https://www.miluo.gov.cn/28041/28046/31065/content_2295868.html'},
-  ...varieties.map((v,i)=>({terms:[v.name,v.season+'季'],text:v.name+'的项目参考上市期为'+v.time+'，'+v.flavor+'。',url:seasonPaths[i]+'/'+seasonPaths[i]+'.html'}))
-];
-$('#chatform').onsubmit = async e => {
-  e.preventDefault();
-  const input = $('#chatform input'), q = input.value.trim();
-  if (!q) return;
-  input.value = '';
-  const records = evidenceCards.map(card=>({card,score:card.terms.filter(t=>q.includes(t)).length})).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,3).map(r=>r.card);
-  
-  const box = $('#messages'), question = document.createElement('div'), reply = document.createElement('div');
-  question.className = 'bubble user'; question.textContent = q;
-  reply.className = 'bubble'; const body = document.createElement('p'); body.textContent=records.length ? records.map(c=>c.text).join(' ') : '当前资料未收录这个问题。可以查询具体品种的上市期、秭归脐橙产量或《橘颂》文化。';
-  reply.append(body); box.append(question,reply);
-  records.forEach((c,i)=>{const link=document.createElement('a');link.href=c.url;link.textContent='资料 '+(i+1)+' ';reply.append(link);});
-  reply.scrollIntoView({block:'nearest'});
-  if (!records.length) return;
-  let session;
-  try {
-    if (globalThis.LanguageModel && await LanguageModel.availability({expectedOutputs:[{type:'text',languages:['zh']}]})==='available') {
-      session=await LanguageModel.create({expectedOutputs:[{type:'text',languages:['zh']}]});
-      const answer=await session.prompt('仅依据以下资料用中文简短回答，资料不足请说明。资料：'+records.map(c=>c.text).join('\n')+'\n问题：'+q);
-      body.textContent='本机 AI 生成 · '+answer;
-    }
-  } catch { /* Retrieved records remain readable when the device model is unavailable. */ }
-  finally { session?.destroy(); }
-};
-document.querySelector('.chat > .source').textContent='优先显示可核对的知识资料；支持中文本机模型的浏览器可生成回答。';
 const purchaseMonth = document.createElement('label');
 purchaseMonth.className='field';
 purchaseMonth.innerHTML='精确到购买月份 <select id="month-choice"><option value="">按上方季节</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')+'</select>';
