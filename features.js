@@ -4,6 +4,7 @@ const seasonsUrl = 'https://www.forestry.gov.cn/c/www/dfdt/660027.jhtml';
 const weatherUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=30.82&longitude=110.98&start_date=2024-01-01&end_date=2024-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FShanghai&models=era5';
 $('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与气象</h3>
 <details open><summary>县域产业规模</summary><p>种植规模 <strong>40 万亩</strong> · 产量 <strong>100 万吨</strong></p><p>综合产值近 200 亿元。以上采用同一篇报道口径。</p><a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a></details>
+<details><summary>伦晚从开花到成熟</summary><p>湖北省农业农村厅转载的 2022 年报道记载，秭归伦晚在 3 月开花，9 月初转黄，果实到次年 3 月成熟。具体果园和年份可能有差异。</p><p>这条时间线用于了解生长过程。上方橙历按项目参考上市期展示。</p><a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">阅读报道《大器晚“橙”分外甜》</a></details>
 <details id="weather-panel"><summary>2024 年逐月气温与降水</summary><p>秭归县城附近网格，ERA5 再分析。日均温按月平均，日降水按月求和。</p><div id="weather-data"></div><a href="${weatherUrl}">Open-Meteo 历史数据 · 查看日值</a></details>
 <details><summary>评论样本分析</summary><label>粘贴已获授权的匿名评价，每行一条<textarea id="reviews" maxlength="12000"></textarea></label><button class="suggestion" id="analyse">分析当前样本</button><p id="review-result" aria-live="polite">本地词典统计，仅分析本次输入。</p></details></section>`;
 $('#weather-panel').ontoggle = async function () {
