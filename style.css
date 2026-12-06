@@ -95,8 +95,8 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .season-ring .dim{opacity:.82}
 .season-ring .center-title{font-size:20px}
 .season-ring .center-caption{font-size:12px;fill:#476773}
-.season-ring .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:0;margin:0 0 14px;list-style:none;font-size:12px}
-.season-ring .legend li{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
-.season-ring .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.season-ring .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;width:min(100%,360px);padding:0;margin:0 auto 14px;list-style:none;color:#123943;font-size:14px;font-weight:650}
+.season-ring .legend li{display:flex;align-items:center;justify-content:center;gap:4px 6px;flex-wrap:wrap;text-align:center}
+.season-ring .legend strong{font-weight:800}.season-ring .legend i{width:11px;height:11px;flex:0 0 11px;border-radius:50%;display:inline-block}
 #season-ring-detail{min-height:78px;padding:10px 12px;border:1px solid #d9ebeb;border-radius:12px;background:#edf7f6}
 #season-ring-summary{margin:4px 0;font-size:13px}
