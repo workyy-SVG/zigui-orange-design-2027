@@ -33,14 +33,19 @@ $('#analyse').onclick = () => {
   $('#review-result').textContent = lines.length ? `共 ${lines.length} 条：正向 ${tally[2]}，负向 ${tally[0]}，中性或未判定 ${tally[1]}。命中词：${top.join('、')||'无'}。` : '请先输入至少一条匿名评价。';
 };
 let countyMap;
+document.querySelectorAll('[data-ask]').forEach(button => button.onclick = () => {
+  $('#chatform input').value = button.dataset.ask;
+  $('#chatform').requestSubmit();
+});
 $('#open-map').onclick = () => {
   const el = $('#county-map');
   el.hidden = !el.hidden;
   $('#open-map').textContent = el.hidden ? '打开交互地图' : '收起交互地图';
   if (el.hidden) return;
+  if (!window.L) { $('#map-status').textContent = '地图组件未能加载，请刷新页面或阅读下方产区资料。'; return; }
   if (!countyMap) {
     countyMap = L.map(el).setView([30.82,110.98],10);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(countyMap);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileerror', () => { $('#map-status').textContent = '部分底图未能加载。可刷新页面重试，或直接阅读下方产区资料。'; }).addTo(countyMap);
     L.circleMarker([30.82,110.98],{radius:9,color:'#bd5b10',fillOpacity:.85}).addTo(countyMap).bindPopup('秭归县城附近 · 气象数据查询参考点（30.82°N，110.98°E）').openPopup();
   }
   countyMap.invalidateSize();
@@ -48,7 +53,8 @@ $('#open-map').onclick = () => {
 // Retrieve only relevant published records. Browser model support varies by device.
 const evidenceCards = [
   {terms:['产业','产量','面积','产值'],text:'湖北省农业农村厅 2025 年 2 月报道，秭归县脐橙种植规模 40 万亩，产量 100 万吨，综合产值近 200 亿元。',url:industryUrl},
-  {terms:['四季','哪些','区别'],text:varieties.map(v=>v.season+'季'+v.name).join('、')+'。',url:seasonsUrl},
+  {terms:['四季橙','四季脐橙','四季品种','橙子品种','脐橙品种','不同品种','有哪些品种'],text:varieties.map(v=>v.season+'季'+v.name).join('、')+'。',url:seasonsUrl},
+  {terms:['橘颂','屈原'],text:'《橘颂》借橘树表达扎根故土的品格。项目将这一文化主题与四季品种、峡江摄影和包装展示相连。',url:'https://www.miluo.gov.cn/28041/28046/31065/content_2295868.html'},
   ...varieties.map((v,i)=>({terms:[v.name,v.season+'季'],text:v.name+'的项目参考上市期为'+v.time+'，'+v.flavor+'。',url:seasonPaths[i]+'/'+seasonPaths[i]+'.html'}))
 ];
 $('#chatform').onsubmit = async e => {
@@ -57,13 +63,14 @@ $('#chatform').onsubmit = async e => {
   if (!q) return;
   input.value = '';
   const records = evidenceCards.map(card=>({card,score:card.terms.filter(t=>q.includes(t)).length})).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,3).map(r=>r.card);
-  if (!records.length) { ask(q); return; }
+  
   const box = $('#messages'), question = document.createElement('div'), reply = document.createElement('div');
   question.className = 'bubble user'; question.textContent = q;
-  reply.className = 'bubble'; const body = document.createElement('p'); body.textContent=records.map(c=>c.text).join(' ');
+  reply.className = 'bubble'; const body = document.createElement('p'); body.textContent=records.length ? records.map(c=>c.text).join(' ') : '当前资料未收录这个问题。可以查询具体品种的上市期、秭归脐橙产量或《橘颂》文化。';
   reply.append(body); box.append(question,reply);
   records.forEach((c,i)=>{const link=document.createElement('a');link.href=c.url;link.textContent='资料 '+(i+1)+' ';reply.append(link);});
   reply.scrollIntoView({block:'nearest'});
+  if (!records.length) return;
   let session;
   try {
     if (globalThis.LanguageModel && await LanguageModel.availability({expectedOutputs:[{type:'text',languages:['zh']}]})==='available') {
