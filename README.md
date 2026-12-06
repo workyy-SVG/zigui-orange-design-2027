@@ -4,7 +4,7 @@
 
 ## 访问入口
 
-[打开手机H5](https://workyy-svg.github.io/zigui-orange-design-2027/?v=20261206-2)
+[打开手机H5](https://workyy-svg.github.io/zigui-orange-design-2027/?v=83d9369)
 
 ![扫码访问](assets/visit-qr.png)
 
