@@ -41,3 +41,8 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 #zc-plot svg{display:block;width:100%}
 #zc-plot svg text{fill:#234b54;font-size:11px}
 #zc-plot [data-cell],#zc-plot [data-year]{cursor:pointer}
+#weather-panel{margin:16px 0;padding-top:12px;border-top:1px solid #dceef3}
+#weather-heading{margin:0;color:#074957}
+#zc-view-buttons{display:flex;flex-wrap:wrap;gap:6px}
+#zc-view-buttons button{min-height:44px;padding:6px 11px;border:1px solid #bcd9dd;border-radius:9px;background:#eff8fa;font-size:14px;color:#174651}
+#zc-view-buttons button[aria-pressed="true"]{background:#11765c;color:white;border-color:#11765c;font-weight:700}

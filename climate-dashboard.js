@@ -15,8 +15,14 @@ try {
 const {elevation: elevationGrid, boxes: temperatureSummary} = window.ziguiClimateDetail;
 root.innerHTML = `
 
+<div id="zc-view-buttons" role="group" aria-label="选择气象图表">
+  <button type="button" data-view="stats" aria-pressed="true">降水统计</button>
+  <button type="button" data-view="3d" aria-pressed="false">三维地形</button>
+  <button type="button" data-view="heat" aria-pressed="false">热力图</button>
+  <button type="button" data-view="delta" aria-pressed="false">距平图</button>
+  <button type="button" data-view="season" aria-pressed="false">物候时间轴</button>
+</div>
 <div class="viz-controls">
-<label class="form-label">视图 <select class="form-select" id="zc-view"><option value="3d">峡江三维高程</option><option value="stats">降水统计看板</option><option value="heat">六年热力图</option><option value="delta">气象距平图</option><option value="season">物候与气象时间轴</option></select></label>
 <label class="form-label">指标 <select class="form-select" id="zc-metric"><option value="rain">累计降水</option><option value="temperature">平均气温</option></select></label>
 <label class="form-label">年份 <select class="form-select" id="zc-year"></select></label>
 <label class="form-label">月份 <select class="form-select" id="zc-month"></select></label>
@@ -34,7 +40,7 @@ const years = [2020,2021,2022,2023,2024,2025];
 const months = Array.from({length:12},(_,i)=>i+1);
 q('year').innerHTML = years.map(y=>'<option>'+y+'</option>').join('');
 q('month').innerHTML = months.map(m=>'<option>'+m+'</option>').join('');
-q('view').value = 'stats'; q('year').value = '2025'; q('month').value = '7';
+let activeView = 'stats'; q('year').value = '2025'; q('month').value = '7';
 const format = n => Number(n.toFixed(2)).toString();
 const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 const label=(x,y,s,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
@@ -110,7 +116,7 @@ function temperatureBoxes(w,month,year) {
 }
 
 function draw() {
- const mode=q('view').value, key=q('metric').value;
+ const mode=activeView, key=q('metric').value;
  const year=+q('year').value, month=+q('month').value;
  const unit=key==='rain'?'mm':'℃', metric=key==='rain'?'累计降水':'平均气温';
  const baseline=months.map(m=>data.filter(r=>r.month===m).reduce((s,r)=>s+r[key],0)/6);
@@ -167,11 +173,20 @@ function draw() {
      marks+=`<line x1="${x(m)}" x2="${x(m)}" y1="199" y2="211" stroke="#b46820"/>`+label(x(m),226,t,'middle');
    }
  }
- q('plot').innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="${q('view').selectedOptions[0].textContent}">${marks}</svg>`;
+ q('plot').innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="${q('view-buttons').querySelector('[aria-pressed=true]').textContent}">${marks}</svg>`;
  q('terrain-source').hidden=mode!=='3d';
  q('note').textContent=mode==='3d'?'高程：Mapzen Terrain Tiles。林绿、土褐、岩灰为示意配色，蓝绿色为低海拔水域近似着色。气象只对应查询网格。':mode==='stats'?'橙线：选中年份。竖线：六年同月最小至最大。箱线中央白线为逐日气温中位数，箱体为中间 50%，细线为最小至最大。':mode==='season'?'物候为报道中的参考阶段：3 月开花、9 月初转色、次年 3 月成熟。叠加所选年的气象记录。':'Open-Meteo ERA5 · 2020–2025 年 · 秭归附近网格（30.75°N，111.00°E）';
 }
-for(const id of ['view','metric','year','month','angle']) q(id).addEventListener('input',draw);
+for(const id of ['metric','year','month','angle']) q(id).addEventListener('input',draw);
+q('view-buttons').addEventListener('click', event => {
+  const selected = event.target.closest('button[data-view]');
+  if (!selected || selected.dataset.view === activeView) return;
+  activeView = selected.dataset.view;
+  for (const button of q('view-buttons').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === selected));
+  }
+  draw();
+});
 q('plot').addEventListener('click',e=>{
  const yearMark=e.target.closest('[data-year]');
  if(yearMark){q('year').value=yearMark.dataset.year;draw();return;}
@@ -182,7 +197,7 @@ q('plot').addEventListener('click',e=>{
 });
 let drag;
 q('plot').addEventListener('pointerdown',event=>{
- if(q('view').value!=='3d')return;
+ if(activeView!=='3d')return;
  drag={x:event.clientX,angle:Number(q('angle').value)};
  q('plot').setPointerCapture(event.pointerId);
 });
