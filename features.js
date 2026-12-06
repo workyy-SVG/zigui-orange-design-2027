@@ -37,24 +37,11 @@ evidenceButtons.forEach(button => {
   };
 });
 $('#climate-tab').innerHTML = `<section class="card" id="weather-panel" aria-labelledby="weather-heading"><h4 id="weather-heading">六年气象与伦晚物候</h4><div id="zigui-climate"><p>正在加载六年气象数据…</p></div><a href="${weatherUrl}">来源：Open-Meteo ERA5 · 查看原始日值</a><p class="source">伦晚参考物候：<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">湖北省农业农村厅转载报道</a></p></section>`;
-let countyMap;
+
 document.querySelectorAll('[data-ask]').forEach(button => button.onclick = () => {
   $('#chatform input').value = button.dataset.ask;
   $('#chatform').requestSubmit();
 });
-$('#open-map').onclick = () => {
-  const el = $('#county-map');
-  el.hidden = !el.hidden;
-  $('#open-map').textContent = el.hidden ? '打开交互地图' : '收起交互地图';
-  if (el.hidden) return;
-  if (!window.L) { $('#map-status').textContent = '地图组件未能加载，请刷新页面或阅读下方产区资料。'; return; }
-  if (!countyMap) {
-    countyMap = L.map(el).setView([30.82,110.98],10);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).on('tileerror', () => { $('#map-status').textContent = '部分底图未能加载。可刷新页面重试，或直接阅读下方产区资料。'; }).addTo(countyMap);
-    L.circleMarker([30.82,110.98],{radius:9,color:'#bd5b10',fillOpacity:.85}).addTo(countyMap).bindPopup('秭归县城附近 · 气象数据查询参考点（30.82°N，110.98°E）').openPopup();
-  }
-  countyMap.invalidateSize();
-};
 // Retrieve only relevant published records. Browser model support varies by device.
 const evidenceCards = [
   {terms:['产业','产量','面积','产值'],text:'湖北省农业农村厅 2025 年 2 月报道，秭归县脐橙种植规模 40 万亩，产量 100 万吨，综合产值近 200 亿元。',url:industryUrl},
