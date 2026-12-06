@@ -11,3 +11,4 @@
 素材：orchard.png、orange.png、farmers.png、gorge.png由项目用户提供；作者、拍摄地与授权范围待补充。visual-reference.png仅保留在docs用于设计参考，不在产品界面展示。
 
 网站：https://workyy-svg.github.io/zigui-orange-design-2027/
+夏季卡片采用鲜橙静物摄影（https://images.unsplash.com/photo-1547514701-42782101795e），作为消费场景配图。其余首页摄影来自项目提供素材。
