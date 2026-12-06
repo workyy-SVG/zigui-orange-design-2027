@@ -59,7 +59,7 @@ function go(i,update=true){
  document.title=titles[i]+' · 橘颂数绘';
  if(update&&location.hash!=='#'+routes[i])history.pushState(null,'','#'+routes[i]);
 }
-function restoreRoute(){const i=routes.indexOf(location.hash.slice(1));go(i<0?0:i,false)}
+function restoreRoute(){if ($('#modal').open) $('#modal').close();const i=routes.indexOf(location.hash.slice(1));go(i<0?0:i,false)}
 addEventListener('popstate',restoreRoute);addEventListener('hashchange',restoreRoute);
 function openMenu() {
   const current = Number($('.app-page.focus').dataset.page);
