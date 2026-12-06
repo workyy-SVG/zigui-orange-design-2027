@@ -82,3 +82,21 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .orchard-gallery img{aspect-ratio:1;object-fit:cover}
 .orchard-gallery figcaption{display:grid;gap:3px;margin-top:7px;line-height:1.4}
 .orchard-gallery figcaption small{color:#476873}
+
+.season-ring h3{margin:0;font-size:18px}
+.season-ring header p,.season-ring footer{color:#476773;font-size:13px;margin:5px 0}
+.season-ring svg{display:block;width:100%;max-width:420px;margin:auto;overflow:visible}
+.season-ring svg text{fill:#102f38;font-size:14px;font-weight:750;pointer-events:none}
+.season-ring .mark{cursor:pointer;outline:none}
+.season-ring .month-hit{fill:#dfedee;stroke:#89a8ab}
+.season-ring .mark[aria-pressed=true] .month-hit,.season-ring .mark:focus-visible .month-hit{fill:#ffc477;stroke:#8a3a0e;stroke-width:2}
+.season-ring .sector{transition:opacity .12s}
+.season-ring .sector.active,.season-ring .sector:focus-visible{stroke:#102e34;stroke-width:2.6}
+.season-ring .dim{opacity:.82}
+.season-ring .center-title{font-size:20px}
+.season-ring .center-caption{font-size:12px;fill:#476773}
+.season-ring .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;padding:0;margin:0 0 14px;list-style:none;font-size:12px}
+.season-ring .legend li{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.season-ring .legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+#season-ring-detail{min-height:78px;padding:10px 12px;border:1px solid #d9ebeb;border-radius:12px;background:#edf7f6}
+#season-ring-summary{margin:4px 0;font-size:13px}

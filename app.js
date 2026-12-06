@@ -54,7 +54,6 @@ const home = `<div class="hero"><div class="herotitle"><h2>橘颂数绘 · 智�
     <div class="feature-menu home-directory">${titles.slice(1).map((_, i) => directoryButton(i + 1, false, 0)).join('')}</div>
   </section>
 </div>`;
-const timeline=()=>`<div class="months">${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join('')}</div><div class="timeline">${varieties.map(v=>`<span>${v.name}</span><div class="track">${Array.from({length:12},(_,i)=>`<i class="${v.months.includes(i+1)?'on':''}" title="${v.name}：${i+1}月${v.months.includes(i+1)?'上市':''}"></i>`).join('')}</div>`).join('')}</div>`;
 const data=head('产业数据智览','读懂四时物候，发现橙乡之美')+`<div class="pad"><div class="tabs" id="datatabs"><button class="active" data-tab="0">时序橙期</button><button data-tab="1">品种对比</button><button data-tab="2">气象与物候</button></div><div id="dataview"></div><div id="climate-tab" hidden></div><div id="evidence"></div></div>`;
 const map=head('橙源寻踪','三峡产区 · 生态橙园')+`<div class="pad"><section class="card"><h3 class="chart-title">从峡江到枝头</h3><div class="orchard-gallery">
 <figure>${photo('xiling-photo')}<figcaption><strong>产区风光</strong><small>秭归西陵峡实景</small></figcaption></figure>
@@ -86,7 +85,7 @@ function openMenu() {
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go!==undefined)go(+b.dataset.go);if(b.dataset.variety!==undefined)showVariety(+b.dataset.variety);if(b.dataset.menuPage!==undefined){$('#modal').close();go(+b.dataset.menuPage)}if(b.classList.contains('menu')||b.hasAttribute('data-more'))openMenu();});
 function showVariety(i){let v=varieties[i];modal(`<h2>${v.season} · ${v.name}</h2>${photo(v.image,'','max-height:350px')}<p>上市参考：${v.time}<br>${v.flavor}</p><p class="caption">资料：专项赛赛事策略单。图片为季节场景配图。</p>${packageLabel(i)}`)}
-function dataTab(i){document.querySelectorAll('#datatabs button').forEach((b,n)=>b.classList.toggle('active',n===i));$('#dataview').innerHTML=i===0?`<div class="card"><h3 class="chart-title">四季品种上市时间轴</h3>${timeline()}<p class="source">单位：月份；依据赛事策略单的上市窗口。非产量图。</p></div><div class="card"><h3 class="chart-title">四时接力，一年有橙</h3>${varieties.map(v=>`<p class="caption">${v.season} · ${v.name}　${v.time}</p>`).join('')}<p class="source">上市期为参考窗口，实际采收随气候与产地变化。</p></div>`:'';$('#climate-tab').hidden=i!==2; if(i===1)mountVarietyCompare($('#dataview'),varieties);}
+function dataTab(i){document.querySelectorAll('#datatabs button').forEach((b,n)=>b.classList.toggle('active',n===i));const view = $('#dataview'); view.replaceChildren(); $('#climate-tab').hidden = i !== 2; if (i === 0) mountSeasonRing(view, varieties); if(i===1)mountVarietyCompare(view,varieties);}
 $('#datatabs').onclick=e=>{if(e.target.dataset.tab!==undefined)dataTab(+e.target.dataset.tab)};const initialDataView=new URLSearchParams(location.search).get('view');
 dataTab(initialDataView==='climate'?2:initialDataView==='varieties'?1:0);
 $('#mapinfo').onclick=()=>modal('<h2>产区地理信息</h2><p>西陵峡照片摄于湖北秭归。橙园和采摘照片的具体用途见组图说明。</p><p>通过本页交互地图可查看县城附近的气象参考点。</p>');
