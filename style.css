@@ -46,3 +46,25 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 #zc-view-buttons{display:flex;flex-wrap:wrap;gap:6px}
 #zc-view-buttons button{min-height:44px;padding:6px 11px;border:1px solid #bcd9dd;border-radius:9px;background:#eff8fa;font-size:14px;color:#174651}
 #zc-view-buttons button[aria-pressed="true"]{background:#11765c;color:white;border-color:#11765c;font-weight:700}
+
+
+#orange-season-bars{display:grid;gap:14px;position:relative}
+#osb-tooltip{position:absolute;z-index:2;width:min(264px,100%);background:var(--background,#fff);pointer-events:none;box-sizing:border-box}
+#osb-tooltip p{margin-top:5px}
+#osb-tracks [data-month]{cursor:pointer}
+#orange-season-bars .osb-track{touch-action:pan-y}
+#orange-season-bars .osb-ticks{display:flex;justify-content:space-between}
+#orange-season-bars #osb-tracks{display:grid;gap:16px}
+#orange-season-bars .osb-header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:5px}
+#orange-season-bars .osb-track{height:40px;position:relative;background:#eaf1f0;border-radius:6px;overflow:hidden}
+#orange-season-bars .osb-bar{height:100%;position:absolute;border-radius:5px}
+#orange-season-bars .osb-marker{height:100%;position:absolute;width:3px;background:#1b302d;outline:1px solid white;transform:translateX(-50%)}
+#orange-season-bars .osb-match{font-weight:500;color:#176b55}
+
+#orange-season-bars h3{margin:0}
+#orange-season-bars .viz-row{display:flex;align-items:center;gap:8px}
+#orange-season-bars select{min-height:40px;padding:4px 10px;border:1px solid #bcd9dd;border-radius:7px;background:#fff;color:#174651}
+#osb-result{margin:0;background:#e5f4ef;color:#145744}
+#osb-tooltip{margin:0;border:1px solid #94bfb6;box-shadow:0 4px 16px #123c3b29}
+#osb-tooltip[hidden]{display:none}
+#orange-season-bars .text-muted{color:#4e6870;font-size:13px}
