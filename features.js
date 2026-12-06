@@ -3,10 +3,39 @@ const industryUrl = 'https://nyt.hubei.gov.cn/dtyw/202502/t20250212_5538927.shtm
 const seasonsUrl = 'https://www.forestry.gov.cn/c/www/dfdt/660027.jhtml';
 const weatherUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=30.82&longitude=110.98&start_date=2020-01-01&end_date=2025-12-31&daily=temperature_2m_mean,precipitation_sum&timezone=Asia%2FShanghai&models=era5';
 $('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与物候资料</h3>
-<details open><summary>县域产业规模</summary><p>种植规模 <strong>40 万亩</strong> · 产量 <strong>100 万吨</strong></p><p>综合产值近 200 亿元。以上采用同一篇报道口径。</p><a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a></details>
-<details><summary>伦晚从开花到成熟</summary><p>湖北省农业农村厅转载的 2022 年报道记载，秭归伦晚在 3 月开花，9 月初转黄，果实到次年 3 月成熟。具体果园和年份可能有差异。</p><p>这条时间线用于了解生长过程。上方橙历按项目参考上市期展示。</p><a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">阅读报道《大器晚“橙”分外甜》</a></details>
-
-<details open><summary>消费者反馈</summary><h4>直播消费问卷 · 147 份有效问卷</h4><p><label>最信任主播推荐 · <strong>67.35%</strong><br><meter min="0" max="100" value="67.35" style="width:100%"></meter></label></p><p><label>报告称存在从众心理 · <strong>63.27%</strong><br><meter min="0" max="100" value="63.27" style="width:100%"></meter></label></p><p><label>限时促销话术影响力 · <strong>34.69%</strong><br><meter min="0" max="100" value="34.69" style="width:100%"></meter></label></p><p>对象为农产品直播观众。三个指标来自同一份调查，各自独立。</p><p><a href="https://jr.whxy.edu.cn/info/1072/9356.htm">查看武汉学院调研报道</a></p><h4>平台口碑摘要</h4><dl><dt><strong>伦晚</strong></dt><dd>到货新鲜、汁水较足；同箱果实大小有差异</dd><dt><strong>九月红</strong></dt><dd>皮薄多汁；有买家觉得果实偏小</dd><dt><strong>纽荷尔</strong></dt><dd>部分规格反馈新鲜、甜度合适；也有果肉偏干或大小不齐的反馈</dd></dl><p>平台未披露逐条评论和样本量。<a href="https://dir.jd.com/guide/jd-geo-guide-zi-gui-qi-cheng-v1">查看京东消费决策中心原文</a></p></details><details><summary>分析自己的匿名评论</summary><label>粘贴已获授权的匿名评价，每行一条<textarea id="reviews" maxlength="12000"></textarea></label><button class="suggestion" id="analyse">分析当前样本</button><p id="review-result" aria-live="polite">本地词典统计，仅分析本次输入。</p></details></section>`;
+<div class="evidence-switch" role="group" aria-label="选择产业资料">
+<button type="button" data-evidence="industry" aria-pressed="true">县域产业规模</button>
+<button type="button" data-evidence="growth" aria-pressed="false">伦晚生长过程</button>
+<button type="button" data-evidence="feedback" aria-pressed="false">消费者反馈</button>
+</div>
+<div id="evidence-industry" class="evidence-panel">
+<dl class="industry-figures">
+<div><dt>种植面积</dt><dd>40 万亩</dd></div>
+<div><dt>年产量</dt><dd>100 万吨</dd></div>
+<div><dt>综合产值</dt><dd>近 200 亿元</dd></div>
+</dl>
+<a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a>
+</div>
+<div id="evidence-growth" class="evidence-panel" hidden>
+<ol class="growth-stages">
+<li><strong>3 月</strong>开花</li>
+<li><strong>9 月初</strong>果实转黄</li>
+<li><strong>次年 3 月</strong>果实成熟</li>
+</ol>
+<p>湖北省农业农村厅转载报道所载的参考物候，具体时间因果园和年份而异。</p>
+<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">阅读报道《大器晚“橙”分外甜》</a>
+</div>
+<div id="evidence-feedback" class="evidence-panel" hidden><h4>直播消费问卷 · 147 份有效问卷</h4><p><label>最信任主播推荐 · <strong>67.35%</strong><br><meter min="0" max="100" value="67.35" style="width:100%"></meter></label></p><p><label>报告称存在从众心理 · <strong>63.27%</strong><br><meter min="0" max="100" value="63.27" style="width:100%"></meter></label></p><p><label>限时促销话术影响力 · <strong>34.69%</strong><br><meter min="0" max="100" value="34.69" style="width:100%"></meter></label></p><p>对象为农产品直播观众。三个指标来自同一份调查，各自独立。</p><p><a href="https://jr.whxy.edu.cn/info/1072/9356.htm">查看武汉学院调研报道</a></p><h4>平台口碑摘要</h4><dl><dt><strong>伦晚</strong></dt><dd>到货新鲜、汁水较足；同箱果实大小有差异</dd><dt><strong>九月红</strong></dt><dd>皮薄多汁；有买家觉得果实偏小</dd><dt><strong>纽荷尔</strong></dt><dd>部分规格反馈新鲜、甜度合适；也有果肉偏干或大小不齐的反馈</dd></dl><p>平台未披露逐条评论和样本量。<a href="https://dir.jd.com/guide/jd-geo-guide-zi-gui-qi-cheng-v1">查看京东消费决策中心原文</a></p><details><summary>分析自己的匿名评论</summary><label>粘贴已获授权的匿名评价，每行一条<textarea id="reviews" maxlength="12000"></textarea></label><button class="suggestion" id="analyse">分析当前样本</button><p id="review-result" aria-live="polite">本地词典统计，仅分析本次输入。</p></details></div></section>`;
+const evidenceButtons = document.querySelectorAll('[data-evidence]');
+evidenceButtons.forEach(button => {
+  button.onclick = () => {
+    evidenceButtons.forEach(option => {
+      const selected = option === button;
+      option.setAttribute('aria-pressed', String(selected));
+      $(`#evidence-${option.dataset.evidence}`).hidden = !selected;
+    });
+  };
+});
 $('#climate-tab').innerHTML = `<section class="card" id="weather-panel" aria-labelledby="weather-heading"><h4 id="weather-heading">六年气象与伦晚物候</h4><div id="zigui-climate"><p>正在加载六年气象数据…</p></div><a href="${weatherUrl}">来源：Open-Meteo ERA5 · 查看原始日值</a><p class="source">伦晚参考物候：<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">湖北省农业农村厅转载报道</a></p></section>`;
 $('#analyse').onclick = () => {
   const lines = $('#reviews').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);

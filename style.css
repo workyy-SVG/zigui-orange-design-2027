@@ -69,3 +69,11 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 #osb-tooltip[hidden]{display:none}
 #orange-season-bars .text-muted{color:#4e6870;font-size:13px}
 #climate-tab[hidden]{display:none}
+
+.evidence-switch,.industry-figures,.growth-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.evidence-switch button{padding:8px 2px;min-height:44px;border:1px solid #c5e0e5;border-radius:9px;background:#eef8fa;color:#07505b;font:inherit;font-size:.85rem;font-weight:650;cursor:pointer}
+.evidence-switch button[aria-pressed="true"]{border-color:#eb9b47;background:#fff0dd;color:#824004}
+.evidence-panel[hidden]{display:none}
+.industry-figures,.growth-stages{margin:12px 0;padding:0;text-align:center}
+.industry-figures div,.growth-stages li{padding:10px 3px;border-radius:9px;background:#eef8fa;color:#07505b;list-style:none}
+.industry-figures dd,.growth-stages strong{display:block;margin:4px 0;font-weight:700}
