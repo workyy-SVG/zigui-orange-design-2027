@@ -1,18 +1,93 @@
-const cacheName = "zigui-origin-v4";
-const resources = ["knowledge-guide.js?v=1", "./", "index.html", "origin-guide.html?v=origin-offline-3", "origin-offline.html", "style.css?v=knowledge-1", "vendor/leaflet/leaflet.css", "variety-compare.js?v=2", "season-ring.js?v=1", "app.js?v=knowledge-1", "vendor/leaflet/leaflet.js", "features.js?v=knowledge-1", "climate-detail-data.js?v=1", "climate-dashboard.js?v=2", "assets/origin-flow/%E9%80%90%E6%9D%91-0-0.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-0-1.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-0-2.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-1-0.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-1-1.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-1-2.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-2-0.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-2-1.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-2-2.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-3-0.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-3-1.webp", "assets/origin-flow/%E9%80%90%E6%9D%91-3-2.webp"];
-self.addEventListener("install", event => {
+// Increment this version whenever a precached resource changes.
+const cacheName = 'zigui-app-reliability-1';
+const resources = [
+  "./",
+  "app.js",
+  "assets/autumn-slices.jpg",
+  "assets/crate.jpg",
+  "assets/farmers.webp",
+  "assets/four-seasons-orchard.webp",
+  "assets/gorge.webp",
+  "assets/harvest-photo.jpg",
+  "assets/juice-photo.jpg",
+  "assets/juice.jpg",
+  "assets/market-photo.jpg",
+  "assets/orange.webp",
+  "assets/orchard-photo.jpg",
+  "assets/orchard.webp",
+  "assets/origin-flow/流程-分选.webp",
+  "assets/origin-flow/流程-外运.webp",
+  "assets/origin-flow/流程-挂果.webp",
+  "assets/origin-flow/流程-采摘.webp",
+  "assets/origin-flow/逐村-0-0.webp",
+  "assets/origin-flow/逐村-0-1.webp",
+  "assets/origin-flow/逐村-0-2.webp",
+  "assets/origin-flow/逐村-1-0.webp",
+  "assets/origin-flow/逐村-1-1.webp",
+  "assets/origin-flow/逐村-1-2.webp",
+  "assets/origin-flow/逐村-2-0.webp",
+  "assets/origin-flow/逐村-2-1.webp",
+  "assets/origin-flow/逐村-2-2.webp",
+  "assets/origin-flow/逐村-3-0.webp",
+  "assets/origin-flow/逐村-3-1.webp",
+  "assets/origin-flow/逐村-3-2.webp",
+  "assets/poster.jpg",
+  "assets/spring-branch.jpg",
+  "assets/studio-drink.jpg",
+  "assets/summer-branch.jpg",
+  "assets/summer.jpg",
+  "assets/table-photo.jpg",
+  "assets/table.jpg",
+  "assets/visit-qr.png",
+  "assets/winter-branch.jpg",
+  "assets/xiling-photo.jpg",
+  "autumn/autumn.html",
+  "autumn/index.html",
+  "autumn/qr.png",
+  "autumn/style.css",
+  "climate-2020-2025.json",
+  "climate-2024.json",
+  "climate-dashboard.js",
+  "climate-detail-data.js",
+  "features.js",
+  "index.html",
+  "knowledge-guide.js",
+  "offline-worker.js",
+  "origin-guide.html",
+  "origin-offline.html",
+  "photo-credits.html",
+  "season-ring.js",
+  "spring/index.html",
+  "spring/qr.png",
+  "spring/spring.html",
+  "style.css",
+  "summer/index.html",
+  "summer/qr.png",
+  "summer/summer.html",
+  "variety-compare.js",
+  "vendor/leaflet/leaflet.css",
+  "vendor/leaflet/leaflet.js",
+  "winter/index.html",
+  "winter/qr.png",
+  "winter/winter.html"
+];
+self.addEventListener('install', event => {
+  // Activate only when every resource is available; keep the previous cache on failure.
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(resources)).then(() => self.skipWaiting()));
 });
-self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("zigui-origin-") && key !== cacheName).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
+    /^(zigui-origin-|zigui-app-)/.test(key) && key !== cacheName
+  ).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
-self.addEventListener("fetch", event => {
-  const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(request).catch(async error => {
+self.addEventListener('fetch', event => {
+  const request = event.request, url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const response = await cache.match(request) || (request.mode === "navigate" && await cache.match(request, {ignoreSearch:true}));
-    if (response) return response;
-    throw error;
-  }));
+    const cached = await cache.match(request, {ignoreSearch: true});
+    // Serve one complete cached version, including HTML and versioned script URLs.
+    if (cached) return cached;
+    return fetch(request);
+  })());
 });

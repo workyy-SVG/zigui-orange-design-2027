@@ -39,7 +39,7 @@ function match(raw){
 }
 function link(label,url){const a=document.createElement('a');a.textContent=label+' ↗';a.href=url;a.target='_blank';a.rel='noopener';return a}
 function show(question,i){
- const host=$('#result');host.replaceChildren();
+ const host=$('#knowledge-result');host.replaceChildren();
  const user=document.createElement('p');user.className='question';user.textContent=question;host.append(user);
  const box=document.createElement('div');box.className='answer';host.append(box);
  const answer=document.createElement('strong');box.append(answer);
@@ -54,7 +54,7 @@ function show(question,i){
  const links=document.createElement('div');links.className='links';links.append(link(label,base+'#'+route));box.append(links);
 }
 Object.keys(groups).forEach((name,i)=>{const b=button(name,()=>topic(name));b.dataset.topic=name;$('.tabs').append(b)});
-function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));$('.list').replaceChildren(...groups[name].map(i=>button(rows[i][0],()=>{show(rows[i][0],i);$('#result').scrollIntoView({block:'nearest'});})));}
+function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));$('.list').replaceChildren(...groups[name].map(i=>button(rows[i][0],()=>{show(rows[i][0],i);$('#knowledge-result').scrollIntoView({block:'nearest'});})));}
 $('form').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t){show(t,match(t));q.value=''}};
 topic('上市');show(rows[1][0],1);
 })();

@@ -49,7 +49,7 @@ $('#recommend').onclick = () => {
   const candidates=varieties.filter(v=>v.months.includes(month));
   const rank=v=>taste==='浓郁' ? Number(/浓郁|馥郁/.test(v.flavor)) : taste==='清甜' ? Number(/甜|甘醇/.test(v.flavor)) : 0;
   candidates.sort((a,b)=>rank(b)-rank(a));
-  $('#result').innerHTML=candidates.length ? `<h3>${month} 月可选品种</h3><p>口味偏好：${taste}。按上市窗口筛选，再按档案风味文字匹配。用途建议：${{送礼:'提前确认礼盒规格和到货时间',家庭食用:'按家庭食用量选择份量',办公分享:'按分享人数选择果数'}[use]}。</p>`+candidates.map(v=>`<p><b>${v.name}</b> · ${v.time}<br>${v.flavor}</p><button class="suggestion" data-variety="${varieties.indexOf(v)}">查看${v.name}档案</button>`).join('') : `<p>${month} 月没有落在这四个品种的项目参考上市窗口内，可更换月份。</p>`;
+  $('#selection-result').innerHTML=candidates.length ? `<h3>${month} 月可选品种</h3><p>口味偏好：${taste}。按上市窗口筛选，再按档案风味文字匹配。用途建议：${{送礼:'提前确认礼盒规格和到货时间',家庭食用:'按家庭食用量选择份量',办公分享:'按分享人数选择果数'}[use]}。</p>`+candidates.map(v=>`<p><b>${v.name}</b> · ${v.time}<br>${v.flavor}</p><button class="suggestion" data-variety="${varieties.indexOf(v)}">查看${v.name}档案</button>`).join('') : `<p>${month} 月没有落在这四个品种的项目参考上市窗口内，可更换月份。</p>`;
 };
 document.querySelector('[data-group="1"]').addEventListener('click',()=>{$('#month-choice').value='';});
 const studioForm=document.createElement('details');
