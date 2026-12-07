@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-variety-profile-5';
+const cacheName = 'zigui-app-bottom-nav-1';
 const resources = [
   "./",
   "gift-card.css",
@@ -101,9 +101,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(request, {ignoreSearch: true});
-    const archivePath = url.pathname.slice(new URL(self.registration.scope).pathname.length);
-    const archivePage = /^(spring|summer|autumn|winter)\/(?:index\.html|spring\.html|summer\.html|autumn\.html|winter\.html)?$/.test(archivePath);
-    if (request.mode === 'navigate' && archivePage) {
+    if (request.mode === 'navigate') {
       try {
         const fresh = await fetch(request, {cache: 'no-store'});
         if (fresh.ok || !cached) return fresh;

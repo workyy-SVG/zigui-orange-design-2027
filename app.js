@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const varieties=[{season:'春',name:'伦晚',months:[3,4,5],time:'3—5月',flavor:'晚熟甘醇，蜜香萦绕',image:'spring-branch'},{season:'夏',name:'蜜奈',months:[5,6,7],time:'5—7月',flavor:'清暑生津，适合夏日鲜食',image:'summer-branch'},{season:'秋',name:'九月红',months:[9,10,11],time:'9—11月',flavor:'汁多化渣，脆甜醇厚',image:'autumn-slices'},{season:'冬',name:'纽荷尔',months:[11,12,1],time:'11月—次年1月',flavor:'橙香馥郁，滋味浓郁',image:'winter-branch'}];
 const titles=['品牌首页','产业数据智览','橙源寻踪','问橙知识助手','智能选橙','橙乡创意工坊','数字包装体验'];
 const paths=['M3 10 12 3l9 7v11h-6v-7H9v7H3Z','M4 21V10h4v11m3 0V3h4v18m3 0V7h4v14','M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM9 10a3 3 0 1 0 6 0 3 3 0 0 0-6 0','M8 4h8l5 6-3 9-6 3-6-3-3-9ZM8 12l3 3 5-6','M4 22c0-9 16-9 16 0M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0'];
-function nav(active){return '<nav class="bottomnav">'+['首页','数据','问橙','选橙','更多'].map((s,i)=>`<button ${i===4?'data-more':`data-go="${[0,1,3,4][i]}"`} class="${i===active?'selected':''}"><svg viewBox="0 0 24 24"><path d="${paths[i]}"/></svg>${s}</button>`).join('')+'</nav>'}
+function nav(active){return '<nav class="bottomnav">'+['首页','数据','问橙','选橙','更多'].map((s,i)=>`<button ${i===4?'data-more':`data-go="${[0,1,3,4][i]}"`} class="${i===active?'selected':''}"><svg viewBox="0 0 24 24"><path d="${paths[i]}"/></svg><span>${s}</span></button>`).join('')+'</nav>'}
 function head(title,sub){return `<div class="pagehead"><h2>${title}</h2><p>${sub}</p></div>`}
 const photoDescriptions = {
   'spring-branch': '阳光下枝头的一枚熟橙',
@@ -107,3 +107,12 @@ window.addEventListener('message',event=>{
   if(event.data==='origin-map-open')frame.classList.add('origin-map-full');
   if(event.data==='origin-map-close')frame.classList.remove('origin-map-full');
 });
+
+const visibleViewport = window.visualViewport;
+if (visibleViewport) {
+  const updateViewportHeight = () => {
+    if (visibleViewport.scale === 1) document.documentElement.style.setProperty('--app-visible-height', visibleViewport.height + 'px');
+  };
+  visibleViewport.addEventListener('resize', updateViewportHeight);
+  updateViewportHeight();
+}
