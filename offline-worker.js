@@ -1,8 +1,9 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-gift-card-1';
+const cacheName = 'zigui-app-variety-profile-1';
 const resources = [
   "./",
   "gift-card.css",
+  "variety-profile.css",
   "app.js",
   "selection-guide.js",
   "assets/orange-shopping-accent.webp",
