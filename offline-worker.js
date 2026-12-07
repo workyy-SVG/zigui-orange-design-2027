@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-unsplash-gallery-4';
+const cacheName = 'zigui-app-studio-gallery-3';
 const resources = [
   "./",
   "gift-card.css",
