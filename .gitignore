@@ -1,0 +1,7 @@
+# Local credentials must never be published by GitHub Pages.
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.local.js
+.wrangler/

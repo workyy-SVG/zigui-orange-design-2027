@@ -1,0 +1,11 @@
+name = "zigui-orange-map-proxy"
+main = "amap-proxy.mjs"
+compatibility_date = "2026-12-01"
+account_id = "1c36be6caa50d1810fc9b326cd5957b5"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://workyy-svg.github.io"
+
+# Set AMAP_JS_KEY and AMAP_SECURITY_JSCODE as encrypted Worker Secrets.
+# Never add secret values here or commit a .dev.vars file.

@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-reliability-1';
+const cacheName = 'zigui-app-amap-1';
 const resources = [
   "./",
   "app.js",
@@ -54,6 +54,9 @@ const resources = [
   "knowledge-guide.js",
   "offline-worker.js",
   "origin-guide.html",
+  "map-config.js",
+  "origin-map.js",
+  "origin-map.css",
   "origin-offline.html",
   "photo-credits.html",
   "season-ring.js",
