@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>橙乡创意工坊 · 数字橙园横向选题</title><style>
+*{box-sizing:border-box}body{margin:0;background:#e9f1f2;color:#163e42;font:16px/1.5 system-ui,sans-serif}main{max-width:740px;margin:auto}.art{position:relative}.art>img{width:100%;height:auto;display:block}.hot{position:absolute;background:transparent;border:0;border-radius:12px;cursor:pointer}.hot:focus-visible{outline:3px solid #086d5b;background:#cdf6ee45}.hot.selected{outline:2px solid #007d69;background:#d1f8ee20}.tools{display:flex;justify-content:space-around;gap:6px;padding:10px 4px;background:#f7fcfa;font-size:13px}.tools a{color:#135b51;padding:8px 3px}.tools a[aria-current]{font-weight:800}dialog{max-width:min(90vw,390px);border:1px solid #c4d9d8;border-radius:16px;padding:18px;background:#fcfffd;color:inherit}dialog::backdrop{background:#12343b70}dialog h2{margin:0;font-size:20px}dialog button{min-height:44px;border:0;border-radius:9px;background:#176353;color:white;padding:0 14px;font:inherit;cursor:pointer}.preview{width:100%;border-radius:10px;margin-bottom:10px;display:none}.preview.visible{display:block}
+.theme-strip{display:flex;gap:7px;overflow:auto;background:#edf9f8;padding:9px;scroll-snap-type:x mandatory}.theme-strip button{min-height:44px;flex:0 0 29%;scroll-snap-align:start;border:1px solid #9ec6c0;border-radius:9px;background:#fff;color:#173f42}.theme-strip button[aria-pressed=true]{background:#185f53;color:#fff}.art-top,.art-bottom{overflow:hidden}.art-top{aspect-ratio:1184 / 1540}.art-bottom{aspect-ratio:1184 / 380}.art-bottom>img{position:absolute;left:0;bottom:0}
+ .atlas{margin:12px 4%;padding:15px 10px 10px;isolation:isolate;background:radial-gradient(ellipse at 50% 55%,#fff 0%,transparent 68%),linear-gradient(145deg,#f6fcff,#d9efed);color:#173e4a;border-radius:16px;border:1px solid #fff;box-shadow:0 7px 22px #205b6722}
+.atlas-heading{text-align:center}.atlas-heading h2{font-size:clamp(20px,5vw,28px);letter-spacing:.04em;margin:0}.atlas-heading span{font-size:12px;color:#486a71}
+
+.atlas-wheel{width:min(100%,390px);aspect-ratio:19/21;position:relative;margin:10px auto 4px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#faffff 4%,#d9efef74 55%,transparent 78%)}
+.atlas-core-light{position:absolute;left:50%;top:48%;width:61%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#fff9d4 4%,#80ded5a1 38%,#60d9d75c 56%,transparent 72%);filter:blur(8px);pointer-events:none}
+.atlas-hud{z-index:1;position:absolute;inset:0;width:100%;height:100%}
+.atlas img{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:45%;height:auto;aspect-ratio:1;object-fit:contain;z-index:2;filter:drop-shadow(0 8px 10px #476f5540)}
+.atlas-sweep{z-index:1;position:absolute;left:50%;top:44%;width:76%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent 326deg,#56c8d066 352deg,#ebffff 359deg,transparent 360deg);mask:radial-gradient(transparent 52%,black 54%,black 69%,transparent 71%);transform:translate(-50%,-50%);animation:atlas-scan 9s linear infinite;pointer-events:none}
+@keyframes atlas-scan{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.atlas-controls{position:absolute;inset:0;z-index:3;pointer-events:none}
+.atlas-controls button{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:4px;min-height:38px;padding:4px 7px;background:#edfafaec;color:#235564;border:1px solid #7fb8c0;border-radius:7px;font:inherit;font-size:12px;font-weight:700;box-shadow:0 0 8px #49adb729;transform:translate(-50%,-50%);white-space:nowrap}
+.atlas-controls i{font-style:normal;font-size:12px;color:#276a77;background:#d7f2f1;min-width:17px;text-align:center;border-radius:50%}
+.atlas-controls button:nth-child(1){left:50%;top:7%}.atlas-controls button:nth-child(2){left:16%;top:24%}.atlas-controls button:nth-child(3){left:83%;top:67%}.atlas-controls button:nth-child(4){left:18%;top:67%}.atlas-controls button:nth-child(5){left:50%;top:94%}
+.atlas-controls button:nth-child(1){--signal:#c8792f;--tint:#fff0dc;--label:#704213}
+.atlas-controls button:nth-child(2){--signal:#1d8b9d;--tint:#ddf5f7;--label:#155567}
+.atlas-controls button:nth-child(3){--signal:#367bc5;--tint:#e1eeff;--label:#234d7f}
+.atlas-controls button:nth-child(4){--signal:#398c70;--tint:#e0f4e9;--label:#205944}
+.atlas-controls button:nth-child(5){--signal:#8065aa;--tint:#efe7fb;--label:#523a75}
+.atlas-controls button{background:var(--tint);border-color:var(--signal);color:var(--label)}
+.atlas-controls i{background:#ffffffad;color:var(--signal)}
+.atlas-controls button[aria-pressed=true]{background:var(--label);color:#fff;border-color:var(--signal);box-shadow:0 0 0 2px #fff8,0 0 15px var(--signal)}
+@media(prefers-reduced-motion:reduce){.atlas-sweep{animation:none}}
+#atlas-copy{margin:9px 3px 3px;padding:9px 10px;background:#ffffffb5;border:1px solid #bddbd9;border-radius:8px;color:#284c54;font-size:13px;min-height:59px}
+
+.motion-scene{position:absolute;left:4%;right:4%;top:44%;height:48%;overflow:hidden;border-radius:12px;background:#e5f2f2}
+.motion-scene img,.motion-scene canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.motion-scene img{object-fit:fill}.motion-scene canvas{pointer-events:none}
+.motion-toggle{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 9px;border:1px solid #e8ffff;border-radius:8px;background:#163d42e8;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+
+.atlas-wheel{border-radius:17px;background:linear-gradient(180deg,#183e4bde 0%,#264f5ca8 40%,#102e3bcb 100%),url('../assets/gorge.webp') center 57%/cover;box-shadow:inset 0 0 36px #0a273824}
+.atlas-core-light{background:radial-gradient(ellipse,#fff2c47f 1%,#31dcdc66 43%,#5fe4fa20 59%,transparent 73%)}
+.atlas-sweep{background:conic-gradient(transparent 306deg,#71e4ed17 324deg,#65e8ffb9 357deg,#f1ffff 359deg,transparent 360deg)}
+.atlas-controls button{background:#102f3be8;color:#eafcff;border-color:color-mix(in srgb,var(--signal),white 36%);box-shadow:0 1px 9px #15374070}
+.atlas-controls button i{color:#173f4a;background:#d8f4f5}
+.atlas-controls button[aria-pressed=true]{background:var(--label);color:white;box-shadow:0 0 0 2px #eaffff35,0 0 16px var(--signal)}
+.atlas-wheel .atlas-sweep{width:51%}.atlas-wheel .atlas-core-light{width:45%}.atlas-wheel img{width:33%}
+.atlas-controls button:nth-child(1){left:50%;top:7%}.atlas-controls button:nth-child(2){left:15%;top:20%;--signal:#ff837b}.atlas-controls button:nth-child(3){left:85%;top:73%}.atlas-controls button:nth-child(4){left:15%;top:73%}.atlas-controls button:nth-child(5){left:50%;top:90%}
+</style></head><body><main><div class="art art-top"><img src="4.webp" alt="AI 数字橙园与主题选择">
+<div class="motion-scene"><img src="orchard-motion-source.webp" alt="峡江云雾、江水与两岸橙林"><canvas width="780" height="540" aria-hidden="true"></canvas><button class="motion-toggle" type="button">暂停动效</button></div></div>
+<section class="atlas" aria-labelledby="atlas-title">
+<div class="atlas-heading"><h2 id="atlas-title">脐橙基因图谱</h2><span>创作素材图谱</span></div>
+<div class="atlas-wheel">
+<canvas class="atlas-hud" width="760" height="840" aria-hidden="true"></canvas><div class="atlas-sweep" aria-hidden="true"></div><div class="atlas-core-light" aria-hidden="true"></div>
+<img src="atlas-orange.webp" width="260" height="260" alt="一颗带叶的完整脐橙">
+<div class="atlas-controls" role="group" aria-label="图谱维度"><button><i>◷</i>上市期</button><button><i>☼</i>温度</button><button><i>◈</i>降水</button><button><i>△</i>海拔</button><button><i>文</i>文化语义</button></div>
+</div><p id="atlas-copy" aria-live="polite"></p></section>
+<div class="art art-bottom"><img src="4.webp" alt="创意海报操作区"></div><div class="theme-strip" aria-label="横滑选择主题"></div></main><dialog><h2></h2><p></p><img class="preview" alt="项目橙园示例"><button>关闭</button></dialog><script>
+const points=[[4, 20, 17, 13, "山水橙乡"], [23, 20, 17, 13, "四季橙园"], [41, 20, 17, 13, "峡江果韵"], [59, 20, 18, 13, "枝头橙香"], [78, 20, 17, 13, "脐橙物语"], [34, 87, 32, 6, "生成创意海报"]];
+const art=document.querySelector('.art'),dialog=document.querySelector('dialog');
+const themes=points.filter(x=>!['AI 创作助手','生成创意海报','换一版','保存草稿'].includes(x[4])).map(x=>x[4]);
+let theme=themes[0];
+function select(label){theme=label;document.querySelectorAll('.theme-strip button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===label)));art.querySelectorAll('[aria-pressed]').forEach(b=>{const on=b.ariaLabel===theme;b.setAttribute('aria-pressed',on);b.classList.toggle('selected',on)})}
+function show(label,copy,image=false){dialog.querySelector('h2').textContent=label;dialog.querySelector('p').textContent=copy;const preview=dialog.querySelector('img');preview.classList.toggle('visible',image);if(image)preview.src='../assets/orchard-photo.jpg';dialog.showModal()}
+for(const [x,y,w,h,label] of points){const b=document.createElement('button');b.className='hot';b.setAttribute('aria-label',label);const cut=100*1540/1920,lower=y>=cut,section=lower?document.querySelector('.art-bottom'):art;const scale=lower?100-cut:cut;Object.assign(b.style,{left:x+'%',top:(y-(lower?cut:0))*100/scale+'%',width:w+'%',height:h*100/scale+'%'});if(themes.includes(label))b.setAttribute('aria-pressed',String(label===theme));b.onclick=()=>{
+if(themes.includes(label)){select(label);return}
+if(label==='换一版'){select(themes[(themes.indexOf(theme)+1)%themes.length]);return}
+if(label==='AI 创作助手')show(label,'当前主题：'+theme+'。标题示例：一树橙香，四季可期。这里用于预览交互。');
+else if(label==='保存草稿'){localStorage.setItem('workshop-1',theme);show(label,'已在当前浏览器保存主题：'+theme+'。')}
+else show(label,'当前主题：'+theme+'。这是海报预览流程示例。',true);
+};section.append(b)}
+for(const name of themes){const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(name);document.querySelector('.theme-strip').append(b)}
+const atlasNotes=['以项目档案里的参考上市月份制作四季橙历。','温度是风土故事的素材，可搭配项目的气象资料。','降水可搭配果园物候资料。环形刻度为概念示意。','峡江地形与橙园影像可用于地理主题海报。','用屈原《橘颂》的诗句为橙乡海报补充文化出处。'];
+const atlasButtons=[...document.querySelectorAll('.atlas-controls button')];
+const hud=document.querySelector('.atlas-hud').getContext('2d');
+const nodes=[[50,7,50,18],[16,24,25,28],[83,67,75,61],[18,67,25,61],[50,94,50,85]];
+const signals=['#ffb34e','#ff837b','#68c8ff','#63e7ac','#d6a5ff'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let activeNode=0;
+function drawHud(time){
+ const cx=380,cy=370;
+ hud.clearRect(0,0,760,840);hud.save();hud.translate(cx,cy);hud.scale(.67,.67);hud.translate(-cx,-cy);
+ const path=(points,color,width=1)=>{hud.beginPath();points.forEach(([x,y],i)=>i?hud.lineTo(x,y):hud.moveTo(x,y));hud.strokeStyle=color;hud.lineWidth=width;hud.stroke()};
+ for(const [r,color] of [[151,'#85a7a8'],[170,'#a6cfd0'],[199,'#5b9aac'],[220,'#74a9b3'],[238,'#98c2c7'],[264,'#abcbcd'],[284,'#b2d6d9']]){
+  hud.beginPath();hud.arc(cx,cy,r,0,2*Math.PI);hud.strokeStyle=color;hud.lineWidth=r===238?2:1;hud.stroke();
+ }
+ for(let i=0;i<180;i++){
+  const a=i*Math.PI/90,co=Math.cos(a),si=Math.sin(a),long=i%9===0,heat=i%13<4;
+  const r=199-(long?26:i%3===0?17:8);
+  path([[cx+co*r,cy+si*r],[cx+co*199,cy+si*199]],heat?'#d9863e':'#48a0a7',long?3:1.5);
+  path([[cx+co*268,cy+si*268],[cx+co*(long?281:274),cy+si*(long?281:274)]],'#75aeb7');
+ }
+ const atmosphere=hud.createRadialGradient(cx,681,8,cx,681,265);
+ atmosphere.addColorStop(0,'#bdfdff90');atmosphere.addColorStop(.29,'#64d0e63c');atmosphere.addColorStop(1,'#64d0e600');
+ hud.save();hud.translate(cx,681);hud.scale(1,.14);hud.translate(-cx,-681);hud.fillStyle=atmosphere;hud.beginPath();hud.arc(cx,681,265,0,Math.PI*2);hud.fill();hud.restore();
+ hud.beginPath();hud.ellipse(cx,681,198,28,0,0,Math.PI);hud.strokeStyle='#a0f6ff91';hud.lineWidth=2;hud.stroke();
+ // One filled sector marks the active topic; its color never encodes a measurement.
+ const angle=[-Math.PI/2,-2.45,.67,2.45,Math.PI/2][activeNode];
+ hud.beginPath();hud.arc(cx,cy,231,angle-.29,angle+.29);hud.arc(cx,cy,211,angle+.29,angle-.29,true);hud.closePath();hud.fillStyle=signals[activeNode]+'d9';hud.fill();
+ hud.restore();
+ const canvas=hud.canvas.getBoundingClientRect();if(!canvas.width){if(!reduced.matches)requestAnimationFrame(drawHud);return;}
+ atlasButtons.forEach((button,i)=>{
+  const bounds=button.getBoundingClientRect();
+  const dx=(bounds.x+bounds.width/2-canvas.x)*760/canvas.width-cx;
+  const dy=(bounds.y+bounds.height/2-canvas.y)*840/canvas.height-cy;
+  const dist=Math.hypot(dx,dy),ux=dx/dist,uy=dy/dist;
+  const rim=Math.min(bounds.width*380/canvas.width/Math.abs(ux),bounds.height*420/canvas.height/Math.abs(uy));
+  const finish=dist-rim-5,start=152,signal=signals[i],on=i===activeNode;
+  const pt=r=>[cx+ux*r,cy+uy*r];
+  const tip=pt(finish),base=pt(finish-14);
+  path([pt(start),tip],'#0d2936',on?12:10);
+  path([pt(start),tip],signal,on?6:4);
+  path([[base[0]-uy*8,base[1]+ux*8],tip,[base[0]+uy*8,base[1]-ux*8]],signal,5);
+  for(let k=0;k<4;k++){
+   const t=((reduced.matches?0:time/1480)+k/4+i*.13)%1;
+   const [x,y]=pt(start+t*(finish-start-12));
+   hud.shadowColor=signal;hud.shadowBlur=on?18:10;
+   hud.beginPath();hud.arc(x,y,on?8:6.5,0,Math.PI*2);hud.fillStyle=signal;hud.fill();
+   hud.shadowBlur=0;hud.beginPath();hud.arc(x,y,on?3.8:2.6,0,Math.PI*2);hud.fillStyle='#fff';hud.fill();
+  }
+ });
+ if(!reduced.matches)requestAnimationFrame(drawHud);
+}
+function selectAtlas(n){activeNode=n;atlasButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));document.querySelector('#atlas-copy').textContent=atlasNotes[n];if(reduced.matches)drawHud(0)}
+atlasButtons.forEach((b,i)=>b.onclick=()=>selectAtlas(i));selectAtlas(0);if(!reduced.matches)requestAnimationFrame(drawHud);
+
+const scene=document.querySelector('.motion-scene canvas'),sceneCtx=scene.getContext('2d');
+const motionButton=document.querySelector('.motion-toggle');
+const sceneImage=document.querySelector('.motion-scene img');
+let sceneEnabled=!reduced.matches,last=0,elapsed=0,sceneFrame=0;
+const river=[[.54,.51],[.50,.56],[.60,.61],[.63,.66],[.56,.73],[.46,.80],[.35,.87],[.34,.96]];
+function riverAt(t){
+ const index=t*(river.length-1),i=Math.floor(index),f=index-i;
+ const start=river[i],end=river[Math.min(i+1,river.length-1)];
+ return [start[0]+(end[0]-start[0])*f,start[1]+(end[1]-start[1])*f];
+}
+function paintLandscape(now){
+ if(last)elapsed+=Math.min(50,now-last);last=now;
+ const w=scene.width,h=scene.height,t=elapsed;
+ sceneCtx.clearRect(0,0,w,h);
+ for(const [x,y,rx,ry,phase] of [[.27,.34,.27,.041,0],[.63,.40,.27,.034,2],[.78,.31,.19,.026,3]]){
+  sceneCtx.save();sceneCtx.translate(w*(x+Math.sin(t/4500+phase)*.052),h*y);sceneCtx.scale(w*rx,h*ry);
+  const fog=sceneCtx.createRadialGradient(0,0,0,0,0,1);
+  fog.addColorStop(0,'rgba(246,255,255,.42)');fog.addColorStop(.5,'rgba(237,254,255,.20)');fog.addColorStop(1,'rgba(237,254,255,0)');
+  sceneCtx.fillStyle=fog;sceneCtx.fillRect(-1,-1,2,2);sceneCtx.restore();
+ }
+ for(let j=0;j<12;j++){
+  const step=(t/4200+j/12)%1;
+  const track=riverAt(step);const x=track[0]*w,y=track[1]*h;
+  const width=1.5+step*4;
+  sceneCtx.save();sceneCtx.translate(x+Math.sin(j*12)*width*3,y);sceneCtx.rotate(-.31);
+  const glow=sceneCtx.createLinearGradient(-width*3,0,width*3,0);
+  glow.addColorStop(0,'#a9f3ff00');glow.addColorStop(.6,'#dcffffc9');glow.addColorStop(1,'#65dce000');
+  sceneCtx.fillStyle=glow;sceneCtx.fillRect(-width*3,-1,width*6,2);sceneCtx.restore();
+ }
+ for(let i=0;i<47;i++){
+  const x=((i*73)%467)/467+.008*Math.sin(t/1500+i),y=.34+((i*29)%317)/317*.59+.009*Math.cos(t/1900+i);
+  const blink=(Math.sin(t/500+i*2)+1)/2;
+  sceneCtx.fillStyle=i%4===0?'rgba(255,211,132,'+(.16+.68*blink)+')':'rgba(186,254,250,'+(.14+.72*blink)+')';
+  sceneCtx.shadowColor=i%4===0?'#ffd980':'#9cfff9';sceneCtx.shadowBlur=6;
+  sceneCtx.beginPath();sceneCtx.arc(x*w,y*h,1+blink*1.5,0,Math.PI*2);sceneCtx.fill();
+ }
+ sceneCtx.shadowBlur=0;
+ if(sceneEnabled)sceneFrame=requestAnimationFrame(paintLandscape);
+}
+function setScene(on){sceneEnabled=on;cancelAnimationFrame(sceneFrame);last=0;motionButton.textContent=on?'暂停动效':'播放动效';if(on)sceneFrame=requestAnimationFrame(paintLandscape);else paintLandscape(performance.now())}
+motionButton.onclick=()=>setScene(!sceneEnabled);setScene(sceneEnabled);
+dialog.querySelector('button').onclick=()=>dialog.close();
+new ResizeObserver(()=>{if(window.frameElement&&document.querySelector('main').offsetHeight)window.frameElement.style.height=document.querySelector('main').offsetHeight+'px'}).observe(document.querySelector('main'));
+</script></body></html>

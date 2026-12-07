@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-bottom-nav-1';
+const cacheName = 'zigui-app-studio-atlas-1';
 const resources = [
   "./",
   "gift-card.css",
@@ -10,6 +10,11 @@ const resources = [
   "assets/winter-icon.webp",
 
   "app.js",
+  "studio-atlas/4.webp",
+  "studio-atlas/atlas-orange.webp",
+  "studio-atlas/index.html",
+  "studio-atlas/orchard-motion-source.webp",
+
   "selection-guide.js",
   "assets/orange-shopping-accent.webp",
   "assets/autumn-slices.jpg",
