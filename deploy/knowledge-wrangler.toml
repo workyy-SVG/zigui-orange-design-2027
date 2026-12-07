@@ -1,0 +1,30 @@
+name = "zigui-orange-knowledge"
+main = "knowledge-api.mjs"
+compatibility_date = "2026-12-01"
+account_id = "1c36be6caa50d1810fc9b326cd5957b5"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://workyy-svg.github.io"
+QWEN_BASE_URL = "https://ws-e7o9liloqevea9jm.cn-beijing.maas.aliyuncs.com/compatible-mode/v1"
+QWEN_MODEL = "qwen3.7-plus"
+# Keep disabled until the exact model's free quota and stop switch are verified.
+FREE_ONLY_CONFIRMED = "true"
+FREE_ONLY_MODEL = "qwen3.7-plus"
+FREE_QUOTA_EXPIRES_AT = "2026-12-18T00:00:00+08:00"
+
+[[ratelimits]]
+name = "USER_LIMIT"
+namespace_id = "20271201"
+[ratelimits.simple]
+limit = 6
+period = 60
+
+[[ratelimits]]
+name = "SITE_LIMIT"
+namespace_id = "20271202"
+[ratelimits.simple]
+limit = 20
+period = 60
+
+# Add DASHSCOPE_API_KEY via Wrangler secret, never as a plaintext var.

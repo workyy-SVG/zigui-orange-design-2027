@@ -20,6 +20,14 @@ const rows=[
 const groups={'上市':[0,1,2,3,4],'口味与口碑':[5,6,7,8],'品种区别':[9],'橘文化':[10,11]};
 const root=document.querySelector('#knowledge-guide');
 const $=s=>root.querySelector(s), q=$('#q');
+const endpoint=window.orangeKnowledgeConfig?.endpoint || '';
+const status=document.createElement('p');status.className='meta';status.id='knowledge-status';status.setAttribute('role','status');
+const privacy=document.createElement('p');privacy.className='meta';
+privacy.textContent=endpoint?'输入问题后将发送至阿里云生成回答，请勿输入个人隐私。主题知识卡片可离线查看。':'当前使用本地知识卡片，联网问答准备中。';
+$('form').after(status,privacy);
+let pending=null,serial=0;
+function cancelPending(){serial++;pending?.abort();pending=null;$('.send').disabled=false;root.removeAttribute('aria-busy');}
+function resetStatus(){status.textContent=!navigator.onLine?'离线 · 本地知识卡片':endpoint?'联网问答 · 根据项目资料回答':'本地知识卡片';}
 function button(text,action){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b}
 function match(raw){
  const t=raw.replace(/[\s？?，。！]/g,'');
@@ -39,6 +47,7 @@ function match(raw){
 }
 function link(label,url){const a=document.createElement('a');a.textContent=label+' ↗';a.href=url;a.target='_blank';a.rel='noopener';return a}
 function show(question,i){
+ cancelPending();resetStatus();
  const host=$('#knowledge-result');host.replaceChildren();
  const user=document.createElement('p');user.className='question';user.textContent=question;host.append(user);
  const box=document.createElement('div');box.className='answer';host.append(box);
@@ -55,6 +64,42 @@ function show(question,i){
 }
 Object.keys(groups).forEach((name,i)=>{const b=button(name,()=>topic(name));b.dataset.topic=name;$('.tabs').append(b)});
 function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));$('.list').replaceChildren(...groups[name].map(i=>button(rows[i][0],()=>{show(rows[i][0],i);$('#knowledge-result').scrollIntoView({block:'nearest'});})));}
-$('form').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t){show(t,match(t));q.value=''}};
+async function ask(question){
+ show(question,match(question));
+ if(!endpoint||!navigator.onLine)return;
+ const current=serial,controller=new AbortController();pending=controller;
+ const timer=setTimeout(()=>controller.abort(),30000);
+ $('.send').disabled=true;root.setAttribute('aria-busy','true');status.textContent='正在根据项目资料整理回答…';
+ try{
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:controller.signal});
+  if(!response.ok)throw new Error('service');
+  const data=await response.json();
+  if(typeof data.answer!=='string'||data.answer.length>1800||!Array.isArray(data.sources))throw new Error('response');
+  if(!data.sources.every(source=>source&&typeof source.url==='string'&&typeof source.title==='string'&&['http:','https:'].includes(new URL(source.url,location.href).protocol)))throw new Error('source');
+  if(current!==serial)return;
+  const box=$('.answer');box.replaceChildren();
+  const title=document.createElement('strong');title.textContent=data.mode==='ai'?'问橙助手 · AI 回答':'项目资料范围提示';
+  const content=document.createElement('p');content.textContent=data.answer;content.style.whiteSpace='pre-wrap';box.append(title,content);
+  if(data.sources.length){
+   const sources=document.createElement('div');sources.className='meta';sources.append('依据资料 · ');
+   const seen=new Set();
+   data.sources.forEach(source=>{
+    if(typeof source.url!=='string'||typeof source.title!=='string'||seen.has(source.url))return;
+    const url=new URL(source.url,location.href);if(!['http:','https:'].includes(url.protocol))return;
+    seen.add(source.url);sources.append(link(source.title,url.href),document.createElement('br'));
+   });box.append(sources);
+  }
+  const note=document.createElement('p');note.className='meta';note.textContent=data.mode==='ai'?'AI 根据项目资料整理，具体上市情况以当季供应为准。':'可选择上方主题继续查看资料。';box.append(note);
+  status.textContent=data.mode==='ai'?'已根据项目资料生成回答':'资料不足，未调用模型生成事实性回答';
+ }catch{
+  if(current===serial)status.textContent='联网问答暂不可用，已保留本地资料回答。';
+ }finally{
+  clearTimeout(timer);
+  if(current===serial){pending=null;$('.send').disabled=false;root.removeAttribute('aria-busy');}
+ }
+}
+$('form').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t){ask(t);q.value=''}};
+window.addEventListener('offline',()=>{cancelPending();resetStatus();});
+window.addEventListener('online',resetStatus);
 topic('上市');show(rows[1][0],1);
 })();
