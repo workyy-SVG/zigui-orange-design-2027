@@ -17,3 +17,5 @@ figcaption,.portrait figcaption{display:block;text-align:left;padding:9px 16px;c
 .scene{margin:16px 14px;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
 .scene figcaption{background:var(--wash)}
 .source{padding:16px 18px;background:#fffefa}
+
+.botanical-icon{display:block;width:clamp(78px,25vw,118px);height:82px;object-fit:contain;object-position:center;flex-shrink:0}
