@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-studio-gallery-3';
+const cacheName = 'zigui-app-studio-real-ai-pending-5';
 const resources = [
   "./",
   "gift-card.css",
