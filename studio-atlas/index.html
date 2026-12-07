@@ -38,30 +38,60 @@
 .atlas-controls button[aria-pressed=true]{background:var(--label);color:white;box-shadow:0 0 0 2px #eaffff35,0 0 16px var(--signal)}
 .atlas-wheel .atlas-sweep{width:51%}.atlas-wheel .atlas-core-light{width:45%}.atlas-wheel img{width:33%}
 .atlas-controls button:nth-child(1){left:50%;top:7%}.atlas-controls button:nth-child(2){left:15%;top:20%;--signal:#ff837b}.atlas-controls button:nth-child(3){left:85%;top:73%}.atlas-controls button:nth-child(4){left:15%;top:73%}.atlas-controls button:nth-child(5){left:50%;top:90%}
-</style></head><body><main><div class="art art-top"><img src="4.webp" alt="AI 数字橙园与主题选择">
-<div class="motion-scene"><img src="orchard-motion-source.webp" alt="峡江云雾、江水与两岸橙林"><canvas width="780" height="540" aria-hidden="true"></canvas><button class="motion-toggle" type="button">暂停动效</button></div></div>
-<section class="atlas" aria-labelledby="atlas-title">
+
+html,body{margin:0;overflow:hidden;background:#edf7f8}main{width:100%;max-width:none;margin:0}
+.studio-head{text-align:center;padding:12px 8px 4px;color:#143f46}.studio-head h1{margin:0;font-size:clamp(24px,6vw,34px);line-height:1.25}.studio-head p{margin:3px 0;color:#486a70}
+.theme-picker{padding:8px 10px 12px}.theme-picker h2{margin:0 0 7px;font-size:16px}.theme-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.theme-cards button{min-width:0;padding:0;overflow:hidden;border-radius:8px;border:2px solid transparent;background:#fff;color:#19464a;font:600 13px/1.4 system-ui,sans-serif;cursor:pointer}.theme-cards img{display:block;width:100%;height:clamp(48px,10vw,72px);object-fit:cover}.theme-cards span{display:block;padding:4px 0}.theme-cards [aria-pressed=true]{border-color:#d78a31;background:#fff2da}
+@media(max-width:420px){.theme-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.motion-scene{position:relative;inset:auto;display:block;width:100%;height:auto;border-radius:0;overflow:hidden}
+.motion-scene img{position:static;display:block;width:100%;height:auto;object-fit:contain}
+.create-panel{padding:12px;text-align:center;background:#e3f2ee}.create-panel p{margin:0 0 8px}.create-panel button{border:0;border-radius:12px;background:#a84b16;color:white;font:700 16px system-ui;min-height:46px;padding:8px 24px;cursor:pointer}
+
+.atlas{margin:12px 0;padding:12px 4px 9px;border-radius:14px}
+.atlas-wheel{width:100%;max-width:none;aspect-ratio:19/21;border-radius:12px;background:radial-gradient(ellipse at 50% 44%,#0b293c9e 0%,#0b293c70 40%,#112c3c26 76%),url('misty-orchard-atlas.webp') center 53%/cover no-repeat;box-shadow:inset 0 0 36px #0a273824}
+.atlas-wheel img{width:37%}
+.atlas-wheel .atlas-sweep{width:58%}
+.atlas-wheel .atlas-core-light{width:53%}
+.atlas-controls button{font-size:clamp(11px,3vw,15px);padding:4px 5px;gap:3px;min-height:40px;min-width:0}
+.atlas-controls button:nth-child(1){left:50%;top:8%}
+.atlas-controls button:nth-child(2){left:15%;top:32.9%}
+.atlas-controls button:nth-child(3){left:85%;top:32.9%}
+.atlas-controls button:nth-child(4){left:28.4%;top:73.1%}
+.atlas-controls button:nth-child(5){left:71.6%;top:73.1%}
+</style></head><body><main><header class="studio-head"><h1>橙乡创意工坊</h1><p>以橙为题，智绘秭归</p></header>
+<section class="theme-picker"><h2>选择主题</h2><div class="theme-cards" role="group" aria-label="选择主题"></div></section>
+<div class="motion-scene"><img src="orchard-motion-source.webp" alt="峡江云雾、江水与两岸橙林"><canvas width="780" height="540" aria-hidden="true"></canvas><button class="motion-toggle" type="button">暂停动效</button></div>
+<section id="atlas" class="atlas" aria-labelledby="atlas-title">
 <div class="atlas-heading"><h2 id="atlas-title">脐橙基因图谱</h2><span>创作素材图谱</span></div>
 <div class="atlas-wheel">
 <canvas class="atlas-hud" width="760" height="840" aria-hidden="true"></canvas><div class="atlas-sweep" aria-hidden="true"></div><div class="atlas-core-light" aria-hidden="true"></div>
 <img src="atlas-orange.webp" width="260" height="260" alt="一颗带叶的完整脐橙">
 <div class="atlas-controls" role="group" aria-label="图谱维度"><button><i>◷</i>上市期</button><button><i>☼</i>温度</button><button><i>◈</i>降水</button><button><i>△</i>海拔</button><button><i>文</i>文化语义</button></div>
 </div><p id="atlas-copy" aria-live="polite"></p></section>
-<div class="art art-bottom"><img src="4.webp" alt="创意海报操作区"></div><div class="theme-strip" aria-label="横滑选择主题"></div></main><dialog><h2></h2><p></p><img class="preview" alt="项目橙园示例"><button>关闭</button></dialog><script>
-const points=[[4, 20, 17, 13, "山水橙乡"], [23, 20, 17, 13, "四季橙园"], [41, 20, 17, 13, "峡江果韵"], [59, 20, 18, 13, "枝头橙香"], [78, 20, 17, 13, "脐橙物语"], [34, 87, 32, 6, "生成创意海报"]];
-const art=document.querySelector('.art'),dialog=document.querySelector('dialog');
-const themes=points.filter(x=>!['AI 创作助手','生成创意海报','换一版','保存草稿'].includes(x[4])).map(x=>x[4]);
-let theme=themes[0];
-function select(label){theme=label;document.querySelectorAll('.theme-strip button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===label)));art.querySelectorAll('[aria-pressed]').forEach(b=>{const on=b.ariaLabel===theme;b.setAttribute('aria-pressed',on);b.classList.toggle('selected',on)})}
-function show(label,copy,image=false){dialog.querySelector('h2').textContent=label;dialog.querySelector('p').textContent=copy;const preview=dialog.querySelector('img');preview.classList.toggle('visible',image);if(image)preview.src='../assets/orchard-photo.jpg';dialog.showModal()}
-for(const [x,y,w,h,label] of points){const b=document.createElement('button');b.className='hot';b.setAttribute('aria-label',label);const cut=100*1540/1920,lower=y>=cut,section=lower?document.querySelector('.art-bottom'):art;const scale=lower?100-cut:cut;Object.assign(b.style,{left:x+'%',top:(y-(lower?cut:0))*100/scale+'%',width:w+'%',height:h*100/scale+'%'});if(themes.includes(label))b.setAttribute('aria-pressed',String(label===theme));b.onclick=()=>{
-if(themes.includes(label)){select(label);return}
-if(label==='换一版'){select(themes[(themes.indexOf(theme)+1)%themes.length]);return}
-if(label==='AI 创作助手')show(label,'当前主题：'+theme+'。标题示例：一树橙香，四季可期。这里用于预览交互。');
-else if(label==='保存草稿'){localStorage.setItem('workshop-1',theme);show(label,'已在当前浏览器保存主题：'+theme+'。')}
-else show(label,'当前主题：'+theme+'。这是海报预览流程示例。',true);
-};section.append(b)}
-for(const name of themes){const b=document.createElement('button');b.textContent=name;b.onclick=()=>select(name);document.querySelector('.theme-strip').append(b)}
+<section class="create-panel"><p id="current-theme"></p><button id="make-poster">生成创意海报</button></section></main><dialog><h2></h2><p></p><img class="preview" alt="项目橙园示例"><button>关闭</button></dialog><script>
+const dialog=document.querySelector('dialog');
+const themes=[['山水橙乡','gorge.webp'],['四季橙园','four-seasons-orchard.webp'],['峡江果韵','orchard-photo.jpg'],['枝头橙香','winter-branch.jpg'],['脐橙物语','orange.webp']];
+let chosen=0;
+const cards=document.querySelector('.theme-cards');
+function choose(i){
+ chosen=i;
+ [...cards.children].forEach((el,n)=>el.setAttribute('aria-pressed',String(n===i)));
+ document.querySelector('#current-theme').textContent='当前主题 · '+themes[i][0];
+}
+themes.forEach(([label,asset],i)=>{
+ const button=document.createElement('button'),image=document.createElement('img'),name=document.createElement('span');
+ image.src='../assets/'+asset;image.alt='';name.textContent=label;
+ button.append(image,name);button.onclick=()=>choose(i);cards.append(button);
+});
+choose(0);
+document.querySelector('#make-poster').onclick=()=>{
+ const [label,asset]=themes[chosen];
+ dialog.querySelector('h2').textContent=label;
+ dialog.querySelector('p').textContent='主题预览 · 可在下方摄影海报制作区继续排版和保存。';
+ const img=dialog.querySelector('img');img.src='../assets/'+asset;img.alt=label;img.classList.add('visible');
+ dialog.showModal();
+};
 const atlasNotes=['以项目档案里的参考上市月份制作四季橙历。','温度是风土故事的素材，可搭配项目的气象资料。','降水可搭配果园物候资料。环形刻度为概念示意。','峡江地形与橙园影像可用于地理主题海报。','用屈原《橘颂》的诗句为橙乡海报补充文化出处。'];
 const atlasButtons=[...document.querySelectorAll('.atlas-controls button')];
 const hud=document.querySelector('.atlas-hud').getContext('2d');
@@ -71,7 +101,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let activeNode=0;
 function drawHud(time){
  const cx=380,cy=370;
- hud.clearRect(0,0,760,840);hud.save();hud.translate(cx,cy);hud.scale(.67,.67);hud.translate(-cx,-cy);
+ hud.clearRect(0,0,760,840);hud.save();hud.translate(cx,cy);hud.scale(.76,.76);hud.translate(-cx,-cy);
  const path=(points,color,width=1)=>{hud.beginPath();points.forEach(([x,y],i)=>i?hud.lineTo(x,y):hud.moveTo(x,y));hud.strokeStyle=color;hud.lineWidth=width;hud.stroke()};
  for(const [r,color] of [[151,'#85a7a8'],[170,'#a6cfd0'],[199,'#5b9aac'],[220,'#74a9b3'],[238,'#98c2c7'],[264,'#abcbcd'],[284,'#b2d6d9']]){
   hud.beginPath();hud.arc(cx,cy,r,0,2*Math.PI);hud.strokeStyle=color;hud.lineWidth=r===238?2:1;hud.stroke();
@@ -87,7 +117,7 @@ function drawHud(time){
  hud.save();hud.translate(cx,681);hud.scale(1,.14);hud.translate(-cx,-681);hud.fillStyle=atmosphere;hud.beginPath();hud.arc(cx,681,265,0,Math.PI*2);hud.fill();hud.restore();
  hud.beginPath();hud.ellipse(cx,681,198,28,0,0,Math.PI);hud.strokeStyle='#a0f6ff91';hud.lineWidth=2;hud.stroke();
  // One filled sector marks the active topic; its color never encodes a measurement.
- const angle=[-Math.PI/2,-2.45,.67,2.45,Math.PI/2][activeNode];
+ const angle=[-90,-162,-18,126,54][activeNode]*Math.PI/180;
  hud.beginPath();hud.arc(cx,cy,231,angle-.29,angle+.29);hud.arc(cx,cy,211,angle+.29,angle-.29,true);hud.closePath();hud.fillStyle=signals[activeNode]+'d9';hud.fill();
  hud.restore();
  const canvas=hud.canvas.getBoundingClientRect();if(!canvas.width){if(!reduced.matches)requestAnimationFrame(drawHud);return;}
@@ -97,7 +127,7 @@ function drawHud(time){
   const dy=(bounds.y+bounds.height/2-canvas.y)*840/canvas.height-cy;
   const dist=Math.hypot(dx,dy),ux=dx/dist,uy=dy/dist;
   const rim=Math.min(bounds.width*380/canvas.width/Math.abs(ux),bounds.height*420/canvas.height/Math.abs(uy));
-  const finish=dist-rim-5,start=152,signal=signals[i],on=i===activeNode;
+  const finish=dist-rim-5,start=171,signal=signals[i],on=i===activeNode;
   const pt=r=>[cx+ux*r,cy+uy*r];
   const tip=pt(finish),base=pt(finish-14);
   path([pt(start),tip],'#0d2936',on?12:10);
@@ -159,4 +189,5 @@ function setScene(on){sceneEnabled=on;cancelAnimationFrame(sceneFrame);last=0;mo
 motionButton.onclick=()=>setScene(!sceneEnabled);setScene(sceneEnabled);
 dialog.querySelector('button').onclick=()=>dialog.close();
 new ResizeObserver(()=>{if(window.frameElement&&document.querySelector('main').offsetHeight)window.frameElement.style.height=document.querySelector('main').offsetHeight+'px'}).observe(document.querySelector('main'));
+if(location.hash==='#atlas')window.addEventListener('load',()=>document.querySelector('#atlas').scrollIntoView());
 </script></body></html>
