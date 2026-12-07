@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-variety-profile-4';
+const cacheName = 'zigui-app-variety-profile-5';
 const resources = [
   "./",
   "gift-card.css",
@@ -88,7 +88,7 @@ const resources = [
 ];
 self.addEventListener('install', event => {
   // Activate only when every resource is available; keep the previous cache on failure.
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(resources)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(resources.map(path => new Request(path, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
@@ -101,6 +101,17 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(request, {ignoreSearch: true});
+    const archivePath = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+    const archivePage = /^(spring|summer|autumn|winter)\/(?:index\.html|spring\.html|summer\.html|autumn\.html|winter\.html)?$/.test(archivePath);
+    if (request.mode === 'navigate' && archivePage) {
+      try {
+        const fresh = await fetch(request, {cache: 'no-store'});
+        if (fresh.ok || !cached) return fresh;
+      } catch (error) {
+        if (!cached) throw error;
+      }
+      return cached;
+    }
     // Serve one complete cached version, including HTML and versioned script URLs.
     if (cached) return cached;
     return fetch(request);
