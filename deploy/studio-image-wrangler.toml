@@ -1,0 +1,37 @@
+name = "zigui-orange-studio-images"
+main = "studio-image-api.mjs"
+compatibility_date = "2026-12-01"
+account_id = "1c36be6caa50d1810fc9b326cd5957b5"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://workyy-svg.github.io"
+IMAGE_API_BASE = "https://ws-e7o9liloqevea9jm.cn-beijing.maas.aliyuncs.com"
+IMAGE_MODEL = "qwen-image-2.1-turbo"
+# Enable only after this exact image model's remaining free quota and stop switch are verified.
+FREE_ONLY_CONFIRMED = "true"
+FREE_ONLY_MODEL = "qwen-image-2.1-turbo"
+FREE_QUOTA_EXPIRES_AT = "2026-12-31T00:00:00+08:00"
+
+[[ratelimits]]
+name = "CREATE_USER_LIMIT"
+namespace_id = "20271211"
+[ratelimits.simple]
+limit = 2
+period = 60
+
+[[ratelimits]]
+name = "CREATE_SITE_LIMIT"
+namespace_id = "20271212"
+[ratelimits.simple]
+limit = 4
+period = 60
+
+[[ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "20271213"
+[ratelimits.simple]
+limit = 40
+period = 60
+
+# Encrypted Secrets: DASHSCOPE_API_KEY and TASK_SIGNING_KEY.
