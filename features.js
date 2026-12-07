@@ -38,20 +38,6 @@ evidenceButtons.forEach(button => {
 });
 $('#climate-tab').innerHTML = `<section class="card" id="weather-panel" aria-labelledby="weather-heading"><h4 id="weather-heading">六年气象与伦晚物候</h4><div id="zigui-climate"><p>正在加载六年气象数据…</p></div><a href="${weatherUrl}">来源：Open-Meteo ERA5 · 查看原始日值</a><p class="source">伦晚参考物候：<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">湖北省农业农村厅转载报道</a></p></section>`;
 
-const purchaseMonth = document.createElement('label');
-purchaseMonth.className='field';
-purchaseMonth.innerHTML='精确到购买月份 <select id="month-choice"><option value="">按上方季节</option>'+Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')+'</select>';
-$('#recommend').before(purchaseMonth);
-$('#recommend').onclick = () => {
-  const month=Number($('#month-choice').value);
-  if (!month) { recommendOrange(); return; }
-  const taste=$('[data-group="0"] .active').textContent, use=$('[data-group="2"] .active').textContent;
-  const candidates=varieties.filter(v=>v.months.includes(month));
-  const rank=v=>taste==='浓郁' ? Number(/浓郁|馥郁/.test(v.flavor)) : taste==='清甜' ? Number(/甜|甘醇/.test(v.flavor)) : 0;
-  candidates.sort((a,b)=>rank(b)-rank(a));
-  $('#selection-result').innerHTML=candidates.length ? `<h3>${month} 月可选品种</h3><p>口味偏好：${taste}。按上市窗口筛选，再按档案风味文字匹配。用途建议：${{送礼:'提前确认礼盒规格和到货时间',家庭食用:'按家庭食用量选择份量',办公分享:'按分享人数选择果数'}[use]}。</p>`+candidates.map(v=>`<p><b>${v.name}</b> · ${v.time}<br>${v.flavor}</p><button class="suggestion" data-variety="${varieties.indexOf(v)}">查看${v.name}档案</button>`).join('') : `<p>${month} 月没有落在这四个品种的项目参考上市窗口内，可更换月份。</p>`;
-};
-document.querySelector('[data-group="1"]').addEventListener('click',()=>{$('#month-choice').value='';});
 const studioForm=document.createElement('details');
 studioForm.className='card research';
 studioForm.innerHTML='<summary>按品种制作插画提示词</summary><label>品种 <select id="art-fruit">'+varieties.map((v,i)=>`<option value="${i}">${v.name}</option>`).join('')+'</select></label> <label>文化主题 <select id="art-culture"><option>峡江山水</option><option>橘颂文脉</option><option>山地橙园</option></select></label><p><label>插画提示词<textarea id="art-prompt" readonly></textarea></label></p>';

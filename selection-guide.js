@@ -1,0 +1,73 @@
+(()=>{
+const root=document.querySelector('#selection-guide').attachShadow({mode:'open'});
+root.innerHTML=`<style>
+*{box-sizing:border-box}:host{display:block;margin:0;background:#e4f2f4;color:#153f42;font:15px/1.55 "Microsoft YaHei",sans-serif}.shell{max-width:100%;margin:auto;min-height:100%;background:#edf8fb}header{padding:13px 16px;text-align:center;font-weight:800;background:#f9fdfc;border-bottom:1px solid #d4e7e7}main{padding:0 14px 20px}h1,h2,h3,p{margin:0}h1{font-size:31px}h2{font-size:20px}h3{font-size:18px}.hero{position:relative;isolation:isolate;display:grid;align-content:center;min-height:124px;margin:0 -14px 6px;padding:17px min(29vw,130px) 17px 16px;background:#edf8fb}.hero::after{content:'';position:absolute;z-index:-1;right:13px;top:12px;bottom:12px;width:min(25vw,116px);background:url('assets/orange-shopping-accent.webp') right center/contain no-repeat}.muted,small{color:#476467}.panel{background:#fffefa;border:1px solid #d0e4df;border-radius:16px;padding:12px}.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.top strong{font-size:18px}.switch{display:flex;background:#e8f3ed;border-radius:10px;padding:2px;gap:2px}.switch button{min-height:44px;border:0;padding:0 8px}.switch button[aria-pressed=true]{background:#19584b;color:white}
+button,summary{font:inherit;cursor:pointer}button{min-height:44px;background:#f3f9f6;border:1px solid #cedfdb;border-radius:8px;color:#184946;font-weight:650}button[aria-pressed=true]{background:#e0f0e6;border-color:#51866e;color:#194b3e}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #a25d1d;outline-offset:2px}.time-options{display:grid;gap:5px;grid-template-columns:repeat(6,minmax(0,1fr))}.time-options.seasons{grid-template-columns:repeat(4,minmax(0,1fr))}.time-options button{padding:0 2px}
+.results{margin-top:13px}.cards{display:grid;gap:7px}.card{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:center;padding:8px;text-decoration:none;color:inherit}.card img{width:74px;height:69px;object-fit:cover;border-radius:9px}.period{display:inline-block;font-size:12px;font-weight:600;color:#754618;background:#fff0d7;border-radius:5px;padding:1px 5px;margin-left:5px}.note{margin:8px 0;font-size:13px}.analysis{padding:0;margin-top:9px;background:#f9fdf8;border-color:#a8cdbd}.analysis summary{list-style:none;min-height:52px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:750;color:#194d40}.analysis summary::-webkit-details-marker{display:none}.analysis summary::after{content:'+';font-size:21px}.analysis[open] summary::after{content:'−'}.analysis summary small{font-size:12px;margin-left:5px;font-weight:500}.analysis-content{border-top:1px solid #d4e6dc;padding:10px 12px 13px}.analysis-content p+p{margin-top:6px}.analysis-content a{display:inline-block;margin-top:7px;color:#19584b}.analysis-content .source{font-size:13px}.preferences{margin-top:12px}.pref{display:grid;grid-template-columns:38px repeat(3,minmax(0,1fr));align-items:center;gap:5px;margin-top:6px}.pref button{padding:0 2px;font-size:13px}.empty{color:#486468}.shell[hidden]{display:none}
+</style><div class="shell"><main>
+<div class="hero"><h1>智能选橙</h1><p class="muted">按购买时间，看看哪些脐橙当季</p></div>
+<section class="panel"><div class="top"><strong>购买时间</strong><div class="switch" role="group" aria-label="时间选择方式"><button data-mode="season" aria-pressed="false">按季节</button><button data-mode="month" aria-pressed="true">按月份</button></div></div><div class="time-options" role="group" aria-label="购买时间"></div></section>
+<section class="results" aria-label="候选品种"><div class="top"><h2 id="result-title"></h2><small id="count"></small></div><div class="cards"></div>
+
+<p class="note muted">上市期为项目参考，实际到货以当季供应为准。</p></section>
+<section class="panel preferences"><div class="top"><strong>选购偏好</strong><small>选填 · 用于比较</small></div><div class="pref" data-pref="taste" role="group" aria-label="口味偏好"></div><div class="pref" data-pref="use" role="group" aria-label="使用场景"></div></section>
+<details class="panel analysis"><summary><span id="analysis-label"></span><small>分析示例</small></summary><div class="analysis-content" aria-live="polite"></div></details>
+</main></div>`;
+
+const crops=[
+ {name:'伦晚脐橙',season:'春季',months:[3,4,5],period:'3—5 月',flavor:'晚熟甘醇，蜜香萦绕',pic:'spring-branch.jpg',path:'spring/'},
+ {name:'蜜奈夏橙',season:'夏季',months:[5,6,7],period:'5—7 月',flavor:'清暑生津，适合夏日鲜食',pic:'summer-branch.jpg',path:'summer/'},
+ {name:'九月红脐橙',season:'秋季',months:[9,10,11],period:'9—11 月',flavor:'汁多化渣，脆甜醇厚',pic:'autumn-slices.jpg',path:'autumn/'},
+ {name:'纽荷尔脐橙',season:'冬季',months:[11,12,1],period:'11 月—次年 1 月',flavor:'橙香馥郁，滋味浓郁',pic:'winter-branch.jpg',path:'winter/'}
+];
+const site='https://workyy-svg.github.io/zigui-orange-design-2027/';
+const preferences={taste:['清甜','酸甜','浓郁'],use:['家庭食用','送礼','办公分享']};
+const uses={'家庭食用':'家庭食用可以先买少量试口味。','送礼':'送礼时可以再确认礼盒规格和到货时间。','办公分享':'办公分享时可以按人数确认果数。'};
+const state={mode:'month',month:5,season:'春季',taste:'清甜',use:'家庭食用'};
+const $=selector=>root.querySelector(selector);
+function button(label,selected,action){
+ const item=document.createElement('button');item.textContent=label;item.setAttribute('aria-pressed',String(selected));item.onclick=action;return item;
+}
+function renderControls(){
+ for(const item of root.querySelectorAll('[data-mode]'))item.setAttribute('aria-pressed',String(item.dataset.mode===state.mode));
+ const month=state.mode==='month';
+ const choices=month?Array.from({length:12},(_,i)=>i+1):crops.map(crop=>crop.season);
+ $('.time-options').classList.toggle('seasons',!month);
+ $('.time-options').replaceChildren(...choices.map(choice=>button(month?choice+'月':choice,choice===state[state.mode],()=>{
+  state[state.mode]=choice;renderControls();renderResults();
+  $('.time-options [aria-pressed=true]').focus({preventScroll:true});
+ })));
+}
+function renderPreferences(){
+ for(const [key,choices] of Object.entries(preferences)){
+  const row=$('[data-pref='+key+']');
+  const label=document.createElement('b');label.textContent=key==='taste'?'口味':'用途';
+  row.replaceChildren(label,...choices.map(choice=>button(choice,choice===state[key],()=>{
+   state[key]=state[key]===choice?'':choice;renderPreferences();renderResults();
+   [...row.querySelectorAll('button')].find(item=>item.textContent===choice).focus({preventScroll:true});
+  })));
+ }
+}
+function renderResults(){
+ const month=state.mode==='month';
+ const label=month?state.month+' 月':state.season;
+ const matches=crops.filter(crop=>month?crop.months.includes(state.month):crop.season===state.season);
+ $('#result-title').textContent=label+'可选品种';
+ $('#count').textContent=matches.length?matches.length+' 个参考品种':'';
+ $('.cards').innerHTML=matches.length?matches.map(crop=>'<a class="panel card" href="'+site+crop.path+'" target="_blank" rel="noopener"><img src="assets/'+crop.pic+'" alt=""><div><h3>'+crop.name+'<span class="period">'+crop.period+'</span></h3><p class="muted">'+crop.flavor+'</p></div></a>').join(''):'<p class="panel empty">项目收录的四款代表品种均未覆盖这个月份。可以换一个月份看看。</p>';
+ $('.analysis').hidden=!matches.length;
+ $('#analysis-label').textContent='查看 AI 推荐理由';
+ const copy=$('.analysis-content');
+ copy.replaceChildren();
+ if(!matches.length)return;
+ const add=(prefix,text)=>{const p=document.createElement('p'),b=document.createElement('strong');b.textContent=prefix;p.append(b,text);copy.append(p)};
+ add('购买时间 · ',month?matches.map(crop=>crop.name).join('和')+'的参考上市期'+(matches.length>1?'都':'')+'覆盖 '+label+'。':matches[0].name+'是项目的'+label+'代表品种，参考上市期为 '+matches[0].period+'。');
+ add('口味对比 · ',(state.taste?'你偏好'+state.taste+'。':'')+matches.map(crop=>crop.name+'：'+crop.flavor).join('；')+'。档案中的风味描述可作比较。');
+ if(state.use)add('选购用途 · ',uses[state.use]);
+ const source=document.createElement('a');source.className='source';source.href=site+'#data';source.target='_blank';source.rel='noopener';source.textContent='查看四季橙期与品种档案 ↗';copy.append(source);
+ const note=document.createElement('p');note.className='muted source';note.textContent='演示分析基于项目资料，当前由本地规则生成。';copy.append(note);
+}
+for(const item of root.querySelectorAll('[data-mode]'))item.onclick=()=>{state.mode=item.dataset.mode;renderControls();renderResults()};
+renderControls();renderPreferences();renderResults();
+
+})();
