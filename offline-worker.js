@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-question-picker-1';
+const cacheName = 'zigui-app-knowledge-orchard-1';
 const resources = [
   "./",
   "app.js",
@@ -9,6 +9,8 @@ const resources = [
   "assets/four-seasons-orchard.webp",
   "assets/gorge.webp",
   "assets/harvest-photo.jpg",
+  "assets/orchard-art-refined.webp",
+  "assets/picking-sample.webp",
   "assets/juice-photo.jpg",
   "assets/juice.jpg",
   "assets/market-photo.jpg",

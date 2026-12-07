@@ -101,12 +101,19 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 #season-ring-detail{min-height:78px;padding:10px 12px;border:1px solid #d9ebeb;border-radius:12px;background:#edf7f6}
 #season-ring-summary{margin:4px 0;font-size:13px}
 
-#knowledge-guide{display:grid;gap:10px;width:min(100%,440px);margin:0 auto;padding:0 14px 20px}
+.pagehead.knowledge-hero{display:grid;place-content:center;min-height:175px;padding:24px 12px;background:linear-gradient(180deg,#edf8fb 0%,transparent 40%),linear-gradient(90deg,transparent 8%,#edf8fbf2 25%,#edf8fbf2 75%,transparent 92%),#edf8fb url('assets/orchard-art-refined.webp') center bottom/100% auto no-repeat}
+.pagehead.knowledge-hero h2{font-size:clamp(30px,7vw,44px);line-height:1.25;color:#153f42}
+.pagehead.knowledge-hero p{font-size:16px;color:#345c60;font-weight:600}
+#knowledge-guide{display:grid;gap:12px;width:100%;margin:0 auto;padding:12px clamp(12px,3vw,22px) 24px}
 #knowledge-guide .knowledge-panel{padding:13px;background:#fff;border:1px solid #d2e7eb;border-radius:15px;min-width:0}
-#knowledge-guide h2{margin:0;font-size:16px}
+#knowledge-guide h2,#knowledge-guide label{margin:0;font-size:20px}
+#knowledge-guide .tabs{gap:7px}
+#knowledge-guide .tabs button{flex:1 1 20%;min-width:0;padding-inline:2px}
+@media(max-width:360px){#knowledge-guide .tabs button{flex-basis:45%}}
+#knowledge-guide .knowledge-hint{font-size:14px;color:#4c707b;margin:8px 0}
 #knowledge-guide :is(.tabs,.chips,.links){display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
-#knowledge-guide button,#knowledge-guide input{min-height:44px;border:1px solid #b6d5da;border-radius:10px;padding:6px 9px}
-#knowledge-guide button{background:#eff8f5;font-size:14px}
+#knowledge-guide button,#knowledge-guide input{min-height:49px;border:1px solid #b6d5da;border-radius:10px;padding:6px 9px}
+#knowledge-guide button{background:#eff8f5;font-size:16px}
 #knowledge-guide button[aria-pressed=true]{background:#074957;color:#fff}
 #knowledge-guide .question-entry{position:relative;display:flex;flex:1;min-width:0}
 #knowledge-guide .question-entry input{width:100%;padding-right:50px}
@@ -116,12 +123,20 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 #knowledge-guide .suggestion-list{position:absolute;z-index:2;top:calc(100% + 5px);left:0;right:0;background:#fff;border:1px solid #b6d5da;border-radius:10px;box-shadow:0 6px 16px #07495720}
 #knowledge-guide .suggestion-list button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #dcebed}
 #knowledge-guide .suggestion-list button:last-child{border-bottom:0}
-#knowledge-guide form{display:flex;gap:8px;margin-top:6px}
-#knowledge-guide input{min-width:0;flex:1;background:#f5fafc;color:#074957}
+#knowledge-guide form{display:grid;gap:8px;margin-top:6px}
+#knowledge-guide input{min-width:0;flex:1;font-size:16px;background:#f5fafc;color:#074957}
 #knowledge-guide .send{background:#086453;color:#fff}
 #knowledge-guide .question{background:#e1f4ee;border-radius:12px;padding:9px 12px;margin:12px 0 7px;overflow-wrap:anywhere}
 #knowledge-guide .answer{border-top:1px solid #d7e8eb;padding-top:12px}
 #knowledge-guide .answer strong{font-size:19px}
-#knowledge-guide .answer p{margin:6px 0;font-size:14px}
+#knowledge-guide .answer p{margin:6px 0;font-size:16px}
+#knowledge-guide figure{margin:12px 0}
+#knowledge-guide figure img{display:block;width:100%;border-radius:12px}
+#knowledge-guide figcaption{font-size:14px;color:#4c707b;margin-top:6px}
+#knowledge-guide .knowledge-months,#knowledge-guide .knowledge-month-row{display:grid;grid-template-columns:4em repeat(12,minmax(0,1fr));align-items:center;gap:2px;margin-top:5px}
+#knowledge-guide .knowledge-months span{text-align:center;font-size:11px}
+#knowledge-guide .knowledge-month-row strong{font-size:14px}
+#knowledge-guide .knowledge-month-row i{height:13px;border-radius:3px;background:#e8f0ed}
+#knowledge-guide .knowledge-month-row i.active{background:#2c7c65}
 #knowledge-guide .meta{color:#4c707b;font-size:13px}
 #knowledge-guide a{color:#086453}
