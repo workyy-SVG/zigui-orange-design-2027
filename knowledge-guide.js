@@ -20,10 +20,11 @@ const rows=[
 const groups={'上市':[0,1,2,3,4],'口味与口碑':[5,6,7,8],'品种区别':[9],'橘文化':[10,11]};
 const root=document.querySelector('#knowledge-guide');
 const $=s=>root.querySelector(s), q=$('#q');
+const suggestions=$('.suggestions');
 const endpoint=window.orangeKnowledgeConfig?.endpoint || '';
 const status=document.createElement('p');status.className='meta';status.id='knowledge-status';status.setAttribute('role','status');
 const privacy=document.createElement('p');privacy.className='meta';
-privacy.textContent=endpoint?'输入问题后将发送至阿里云生成回答，请勿输入个人隐私。主题知识卡片可离线查看。':'当前使用本地知识卡片，联网问答准备中。';
+privacy.textContent=endpoint?'提问后将发送至阿里云生成回答，请勿输入个人隐私。主题知识卡片可离线查看。':'当前使用本地知识卡片，联网问答准备中。';
 $('form').after(status,privacy);
 let pending=null,serial=0;
 function cancelPending(){serial++;pending?.abort();pending=null;$('.send').disabled=false;root.removeAttribute('aria-busy');}
@@ -62,10 +63,27 @@ function show(question,i){
  const src=document.createElement('div');src.className='meta';src.append('出处 · ',link(...source));box.append(src);
  const links=document.createElement('div');links.className='links';links.append(link(label,base+'#'+route));box.append(links);
 }
-Object.keys(groups).forEach((name,i)=>{const b=button(name,()=>topic(name));b.dataset.topic=name;$('.tabs').append(b)});
-function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));$('.list').replaceChildren(...groups[name].map(i=>button(rows[i][0],()=>{show(rows[i][0],i);$('#knowledge-result').scrollIntoView({block:'nearest'});})));}
-async function ask(question){
- show(question,match(question));
+Object.keys(groups).forEach(name=>{const b=button(name,()=>topic(name));b.dataset.topic=name;$('.tabs').append(b)});
+function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));suggestions.open=false;
+ $('.suggestion-list').replaceChildren(...groups[name].map(i=>button(rows[i][0],()=>{
+  suggestions.open=false;
+  suggestions.querySelector('summary').focus({preventScroll:true});
+  ask(rows[i][0],i);
+ })));}
+suggestions.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&suggestions.open){
+  suggestions.open=false;
+  suggestions.querySelector('summary').focus();
+ }
+});
+root.addEventListener('focusout',event=>{
+ if(event.relatedTarget&&!suggestions.contains(event.relatedTarget))suggestions.open=false;
+});
+document.addEventListener('click',event=>{
+ if(!suggestions.contains(event.target))suggestions.open=false;
+});
+async function ask(question,card=match(question)){
+ show(question,card);
  if(!endpoint||!navigator.onLine)return;
  const current=serial,controller=new AbortController();pending=controller;
  const timer=setTimeout(()=>controller.abort(),30000);
