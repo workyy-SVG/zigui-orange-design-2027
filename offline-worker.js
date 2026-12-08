@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-season-layers-v1';
+const cacheName = 'zigui-season-layers-v2';
 const resources = [
   "./",
   "gift-card.css",
@@ -9,6 +9,7 @@ const resources = [
   "assets/autumn-icon.webp",
   "assets/winter-icon.webp",
 
+  "season-layers.app.js",
   "app.js",
   "studio-atlas/4.webp",
   "studio-atlas/atlas-orange.webp",
@@ -83,6 +84,7 @@ const resources = [
   "spring/index.html",
   "spring/qr.png",
   "spring/spring.html",
+  "season-layers.style.css",
   "style.css",
   "summer/index.html",
   "summer/qr.png",
@@ -108,7 +110,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const cached = await cache.match(request, {ignoreSearch: true});
+    const cached = await cache.match(request, {ignoreSearch: false});
     if (request.mode === 'navigate') {
       try {
         const fresh = await fetch(request, {cache: 'no-store'});
