@@ -8,6 +8,29 @@
   note.textContent='输入图片创意并设置参数，每次生成一张 AI 图片，可预览、保存。仅使用已核验免费额度，用完即停。创意及参数将发送至阿里云，请勿输入隐私信息。';
   const label=document.createElement('label'),input=document.createElement('input');
   label.textContent='图片创意';input.id='image-prompt';input.maxLength=600;input.required=true;input.placeholder='例如：雨后秭归橙园，枝头鲜橙挂着水珠，远处青山云雾，上方留白';label.append(input);note.after(label);
+  input.placeholder='自己写下画面，或点选下方创意';
+  const ideas=document.createElement('div');
+  ideas.setAttribute('role','group');
+  ideas.setAttribute('aria-label','预设图片创意');
+  ideas.style.cssText='display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 1rem';
+  const presets=[
+    ['雨后橙园','雨后的秭归橙园，枝头挂着水珠，远处山间浮着薄雾。'],
+    ['鲜橙切面','微距拍摄刚切开的鲜橙，透亮的果肉上凝着果汁。'],
+    ['橙汁餐桌','一杯鲜榨橙汁放在木桌上，旁边是半颗橙子，窗边晨光投下柔和的影子。'],
+    ['采摘瞬间','一双手轻轻托起枝头的橙子，背景是虚化的果树和透过枝叶的阳光。']
+  ];
+  for(const [title,prompt] of presets){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=title;
+    button.setAttribute('aria-controls',input.id);
+    button.addEventListener('click',()=>{
+      input.value=prompt;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    ideas.append(button);
+  }
+  label.after(ideas);
   const resume=document.createElement('button');resume.type='button';resume.textContent='继续查看生成结果';resume.hidden=true;status.after(resume);
   let busy=false,pending=null,count=0;const results=[];
   const messages={free_quota:'免费额度已用完或到期，已停止生成，不会转为付费调用。',free_only_not_ready:'免费生图服务尚未启用或已到期，请联系项目维护者。',busy:'请求较多，请稍后再试。',content:'图片创意未通过内容审核，请调整后重新生成。',generation_failed:'本次生成失败，请调整创意后再试。',invalid_input:'请填写图片创意并检查创作参数。',invalid_task:'任务凭证已失效，请重新生成。',task_expired:'该任务已过期，请重新生成。',not_ready:'生图服务暂未配置完成。',unavailable:'生图服务暂时不可用，请稍后再试。'};
