@@ -62,8 +62,14 @@ const studio='<iframe loading="lazy" title="橙乡创意工坊" src="studio-atla
 const face=(cls)=>`<div class="boxface ${cls}">${['front','back'].includes(cls)?'<strong>橘颂 · 春橙</strong><small>秭归脐橙　四季鲜礼</small>'+photo(varieties[0].image):''}</div>`;
 const giftPath=(i,part)=>`assets/season-gifts/${i}-${part}.webp`;
 const packaging=`<div class="gift-view"><h1>数字包装体验</h1><div id="packseasons">${varieties.map((v,i)=>`<button data-pack="${i}" aria-pressed="${i===0}">${v.season}·${v.name}</button>`).join('')}</div>
-<img class="gift-title" alt=""><div id="gift-stage"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','lid','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}</div><img class="gift-hero" alt="完整礼盒，左右拖动可旋转" draggable="false"></div>
-<img class="gift-detail" alt="开盒、侧面、背面与工艺特写"><div class="gift-tools"><button id="rotate">360° 旋转查看</button><button id="details">包装细节</button><button id="archive">品种档案</button></div><div id="pack-label"></div></div>`;
+<img class="gift-title" alt=""><div id="gift-stage"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','lid','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}</div><img class="gift-hero" alt="完整礼盒，左右拖动旋转，上下拖动翻看盒顶和盒底" draggable="false"></div>
+<div class="gift-guide">
+<p>左右拖动旋转 · 上下拖动翻看</p>
+<section><h2>六面展示</h2><img class="gift-views" alt="六面包装外观"><div class="gift-captions">${['正面','背面','左侧','右侧','顶面','底面'].map(x=>`<span>${x}</span>`).join('')}</div></section>
+<section><h2>结构分解</h2><div class="gift-layers"><div><img class="gift-assembly" alt="礼盒五层结构及对应引线"></div><ol><li class="gift-cover-label"></li><li>防护缓冲层<small>珍珠棉 / 环保纸托</small></li><li>秭归脐橙<small>精选果</small></li><li>内托<small>定制果托</small></li><li>盒身<small class="gift-body-label"></small></li></ol></div><p>将内托放进盒身，逐颗放入脐橙，覆上防护缓冲层，再合上盒盖。</p></section>
+<section><h2>包装组合展示</h2><img class="gift-set" alt="当季礼盒、开盒内装、手提礼袋与鲜橙"><div class="gift-captions"><span>闭合礼盒</span><span>开盒与果托</span><span>配套手提礼袋</span></div></section>
+<div class="gift-legend">${['360° 旋转查看','六面高清展示','结构分解','组合陈列'].map((label,i)=>`<span><img src="assets/season-gifts/legend-${i}.webp" alt="">${label}</span>`).join('')}</div>
+</div><div class="gift-tools"><button id="rotate">360° 旋转查看</button><button id="details">包装细节</button><button id="archive">品种档案</button></div><div id="pack-label"></div></div>`;
 $('#screens').innerHTML=[home,data,map,chat,recommend,studio,packaging].map((html,i)=>`<section class="app-page ${i===0?'focus':''}" data-page="${i}" aria-label="${titles[i]}" ${i===0?'':'inert'}><div class="topnav"><button data-go="0" aria-label="返回首页">‹</button>${i===0?'<span class="wordmark"><em>◉</em> 秭归脐橙</span>':'<span class="mini-brand">橘颂数绘 · 智绘橙乡</span>'}<button class="menu" aria-label="打开功能导航">☰</button></div><div class="content">${html}</div>${stepNavigation(i)}${nav([0,1,4,2,3,4,4][i])}</section>`).join('');
 function modal(html){$('#modalbody').innerHTML=html;$('#modal').showModal()}
 $('.close').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});
@@ -99,26 +105,29 @@ if(preview){
 }}catch(e){modal('<p>当前浏览器无法保存图片，请在系统浏览器中打开本网站后重试。</p>')}};
 $('#download').onclick=()=>exportPoster(false);
 $('#preview-poster').onclick=()=>exportPoster(true);
-let pack=0, giftAngle=0, giftPointer=null;
+let pack=0, giftAngle=0, giftPitch=0, giftPointer=null;
 const giftStage=$('#gift-stage');
-function rotateGift(delta){
+function rotateGift(delta, vertical=0){
+ giftPitch=(giftPitch+vertical)%360;
  giftAngle=(giftAngle+delta)%360;
- giftStage.classList.toggle('turned',Math.abs(giftAngle)>0.01);
- $('.gift-solid').style.transform=`rotateX(-3deg) rotateY(${giftAngle+12}deg)`;
+ giftStage.classList.toggle('turned',Math.abs(giftAngle)+Math.abs(giftPitch)>0.01);
+ $('.gift-solid').style.transform=`rotateX(${giftPitch-3}deg) rotateY(${giftAngle+12}deg)`;
 }
 function selectGift(i){
- pack=i;giftAngle=0;rotateGift(0);
+ pack=i;giftAngle=0;giftPitch=0;rotateGift(0);
  const view=$('.gift-view');
  view.style.setProperty('--gift-color',['#52623a','#147884','#a34f17','#8f2525'][i]);
- for(const part of ['front','side','right','back'])view.style.setProperty('--gift-'+part,`url("${giftPath(i,part)}")`);
- for(const part of ['scene','hero','detail','title'])$('.gift-'+part).src=giftPath(i,part);
+ for(const part of ['front','side','right','back','lid','base'])view.style.setProperty('--gift-'+part,`url("${giftPath(i,part)}")`);
+ for(const part of ['scene','hero','views','assembly','set','title'])$('.gift-'+part).src=giftPath(i,part);
+ $('.gift-cover-label').innerHTML='上盖<small>'+['磁吸开合','手提结构 / 磁吸','磁吸开合 / 拉带','磁吸开合'][i]+'</small>';
+ $('.gift-body-label').textContent=i===2?'高强度礼盒 / 拉带':'高强度礼盒';
  $('.gift-title').alt=varieties[i].season+'·'+varieties[i].name+' · '+['峡江春韵','峡江清夏','峡山丰颂','橘颂岁礼'][i];
  $('#pack-label').innerHTML=packageLabel(i);
  document.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pack)===i));
 }
 document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>selectGift(Number(b.dataset.pack)));
-giftStage.onpointerdown=e=>{if(!e.isPrimary)return;giftPointer=e.clientX;giftStage.setPointerCapture(e.pointerId)};
-giftStage.onpointermove=e=>{if(!e.isPrimary||giftPointer===null)return;rotateGift((e.clientX-giftPointer)*0.7);giftPointer=e.clientX};
+giftStage.onpointerdown=e=>{if(!e.isPrimary)return;giftPointer={x:e.clientX,y:e.clientY};giftStage.setPointerCapture(e.pointerId)};
+giftStage.onpointermove=e=>{if(!e.isPrimary||giftPointer===null)return;rotateGift((e.clientX-giftPointer.x)*0.7,(giftPointer.y-e.clientY)*0.7);giftPointer={x:e.clientX,y:e.clientY}};
 giftStage.onlostpointercapture=()=>giftPointer=null;
 $('#rotate').onclick=()=>{giftStage.scrollIntoView({block:'center'});rotateGift(90)};
 $('#archive').onclick=()=>showVariety(pack);
