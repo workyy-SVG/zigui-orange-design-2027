@@ -1,6 +1,27 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-season-layers-v2';
+const cacheName = 'zigui-gift-hd-v1';
 const resources = [
+  "assets/gift-hd/0-4k.webp",
+  "assets/gift-hd/0-assembly.webp",
+  "assets/gift-hd/0-bag.webp",
+  "assets/gift-hd/0-boxes.webp",
+  "assets/gift-hd/0-views.webp",
+  "assets/gift-hd/1-4k.webp",
+  "assets/gift-hd/1-assembly.webp",
+  "assets/gift-hd/1-bag.webp",
+  "assets/gift-hd/1-boxes.webp",
+  "assets/gift-hd/1-views.webp",
+  "assets/gift-hd/2-4k.webp",
+  "assets/gift-hd/2-assembly.webp",
+  "assets/gift-hd/2-bag.webp",
+  "assets/gift-hd/2-boxes.webp",
+  "assets/gift-hd/2-views.webp",
+  "assets/gift-hd/3-4k.webp",
+  "assets/gift-hd/3-assembly.webp",
+  "assets/gift-hd/3-bag.webp",
+  "assets/gift-hd/3-boxes.webp",
+  "assets/gift-hd/3-views.webp",
+
   "./",
   "gift-card.css",
   "variety-profile.css",
