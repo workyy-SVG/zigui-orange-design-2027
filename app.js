@@ -60,7 +60,10 @@ const chat=`<div class="pagehead knowledge-hero"><h2>问橙知识助手</h2><p>�
 const recommend='<div id="selection-guide"></div>';
 const studio='<iframe loading="lazy" title="橙乡创意工坊" src="studio-atlas/index.html?v=harvest-12" style="display:block;width:100%;height:1100px;border:0"></iframe><div hidden>'+head('摄影海报制作','选择主题并保存摄影海报')+`<div class="pad"><h3 class="chart-title">选择主题</h3><div class="theme-grid">${[['orchard-photo','山水橙乡'],['summer-branch','四季丰收'],['studio-drink','夏日鲜饮'],['winter-branch','枝头橙香']].map((x,i)=>`<button class="theme ${i===0?'active':''}" data-theme="${i}">${photo(x[0])}<span>${x[1]}</span></button>`).join('')}</div><div class="creative-preview" id="creative"></div><button class="primary green" id="generate">生成创意排版</button><button class="suggestion" id="download">保存摄影海报</button><button class="suggestion" id="preview-poster">打开海报大图 · 长按保存</button><p class="source">摄影主题排版与保存 · AI生图暂未开放</p></div></div>`;
 const face=(cls)=>`<div class="boxface ${cls}">${['front','back'].includes(cls)?'<strong>橘颂 · 春橙</strong><small>秭归脐橙　四季鲜礼</small>'+photo(varieties[0].image):''}</div>`;
-const packaging=head('数字包装体验','四季礼盒 · 交互展示')+`<div class="pad"><div class="packstage" id="packstage"><div class="box3d" id="box">${['front','back','side','left','top','bottom'].map(face).join('')}</div></div><div class="navhint">拖动礼盒查看不同角度</div><div class="packactions"><button id="rotate"><b>◇</b>旋转查看</button><button id="details"><b>⌕</b>包装细节</button><button id="archive"><b>▣</b>品种档案</button></div><div class="chips" id="packseasons">${varieties.map((v,i)=>`<button data-pack="${i}" class="${i===0?'active':''}">${v.season}·${v.name}</button>`).join('')}</div><div id="pack-label">${packageLabel(0)}</div><figure class="scene-photo">${photo('market-photo')}<figcaption>集市陈列 · 鲜果零售场景参考</figcaption></figure><p class="source">采用实拍照片贴图的概念盒型；尚未完成结构打样与包装标识合规验证。</p></div>`;
+const giftPath=(i,part)=>`assets/season-gifts/${i}-${part}.webp`;
+const packaging=`<div class="gift-view"><h1>数字包装体验</h1><div id="packseasons">${varieties.map((v,i)=>`<button data-pack="${i}" aria-pressed="${i===0}">${v.season}·${v.name}</button>`).join('')}</div>
+<div id="gift-stage"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','lid','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}</div><img class="gift-hero" alt="完整礼盒，左右拖动可旋转" draggable="false"></div>
+<img class="gift-detail" alt="开盒、侧面、背面与工艺特写"><div class="gift-tools"><button id="rotate">360° 旋转查看</button><button id="details">包装细节</button><button id="archive">品种档案</button></div><div id="pack-label"></div></div>`;
 $('#screens').innerHTML=[home,data,map,chat,recommend,studio,packaging].map((html,i)=>`<section class="app-page ${i===0?'focus':''}" data-page="${i}" aria-label="${titles[i]}" ${i===0?'':'inert'}><div class="topnav"><button data-go="0" aria-label="返回首页">‹</button>${i===0?'<span class="wordmark"><em>◉</em> 秭归脐橙</span>':'<span class="mini-brand">橘颂数绘 · 智绘橙乡</span>'}<button class="menu" aria-label="打开功能导航">☰</button></div><div class="content">${html}</div>${stepNavigation(i)}${nav([0,1,4,2,3,4,4][i])}</section>`).join('');
 function modal(html){$('#modalbody').innerHTML=html;$('#modal').showModal()}
 $('.close').onclick=()=>$('#modal').close();$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').close()});
@@ -96,9 +99,30 @@ if(preview){
 }}catch(e){modal('<p>当前浏览器无法保存图片，请在系统浏览器中打开本网站后重试。</p>')}};
 $('#download').onclick=()=>exportPoster(false);
 $('#preview-poster').onclick=()=>exportPoster(true);
-let pack=0,angle=-24;function setAngle(){ $('#box').style.transform=`rotateX(-8deg) rotateY(${angle}deg)`;}$('#rotate').onclick=()=>{angle+=90;setAngle()};let start=null;$('#packstage').onpointerdown=e=>{start=e.clientX;$('#packstage').setPointerCapture(e.pointerId)};$('#packstage').onpointermove=e=>{if(start!==null){angle+=(e.clientX-start)*.7;start=e.clientX;setAngle()}};$('#packstage').onpointerup=()=>start=null;$('#packstage').onpointercancel=()=>start=null;
-document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>{pack=+b.dataset.pack;$('#pack-label').innerHTML=packageLabel(pack);document.querySelectorAll('[data-pack]').forEach(x=>x.classList.toggle('active',x===b));const v=varieties[pack];document.querySelectorAll('.boxface strong').forEach(x=>x.textContent=`橘颂 · ${v.season}橙`);document.querySelectorAll('.boxface img').forEach(x=>x.src=`${photoUrl(v.image)}`)});
-$('#archive').onclick=()=>showVariety(pack);$('#details').onclick=()=>modal('<h2>四季鲜礼 · 包装概念</h2><p>以云白纸盒承载真实峡江摄影，通过春、夏、秋、冬主题形成系列。当前盒体用于观察视觉应用与旋转效果。</p><p>正式开发需继续确定装果规格、缓冲内托、透气孔、材料克重与运输测试，并依据T/HBAS 009、T/HBAS 010核验母子商标及标识。具体装果规格与标识以完成打样验证后的版本为准。</p>');
+let pack=0, giftAngle=0, giftPointer=null;
+const giftStage=$('#gift-stage');
+function rotateGift(delta){
+ giftAngle=(giftAngle+delta)%360;
+ giftStage.classList.toggle('turned',Math.abs(giftAngle)>0.01);
+ $('.gift-solid').style.transform=`rotateX(-3deg) rotateY(${giftAngle+12}deg)`;
+}
+function selectGift(i){
+ pack=i;giftAngle=0;rotateGift(0);
+ const view=$('.gift-view');
+ view.style.setProperty('--gift-color',['#52623a','#147884','#a34f17','#8f2525'][i]);
+ for(const part of ['front','side','back'])view.style.setProperty('--gift-'+part,`url("${giftPath(i,part)}")`);
+ for(const part of ['scene','hero','detail'])$('.gift-'+part).src=giftPath(i,part);
+ $('#pack-label').innerHTML=packageLabel(i);
+ document.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pack)===i));
+}
+document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>selectGift(Number(b.dataset.pack)));
+giftStage.onpointerdown=e=>{if(!e.isPrimary)return;giftPointer=e.clientX;giftStage.setPointerCapture(e.pointerId)};
+giftStage.onpointermove=e=>{if(!e.isPrimary||giftPointer===null)return;rotateGift((e.clientX-giftPointer)*0.7);giftPointer=e.clientX};
+giftStage.onlostpointercapture=()=>giftPointer=null;
+$('#rotate').onclick=()=>{giftStage.scrollIntoView({block:'center'});rotateGift(90)};
+$('#archive').onclick=()=>showVariety(pack);
+$('#details').onclick=()=>modal(`<h2>${varieties[pack].name} · 包装细节</h2><img style="width:100%" src="${giftPath(pack,'detail')}" alt="礼盒开盒与工艺细节">`);
+selectGift(0);
 restoreRoute();
 
 window.addEventListener('message',event=>{
