@@ -62,7 +62,7 @@ const studio='<iframe loading="lazy" title="橙乡创意工坊" src="studio-atla
 const face=(cls)=>`<div class="boxface ${cls}">${['front','back'].includes(cls)?'<strong>橘颂 · 春橙</strong><small>秭归脐橙　四季鲜礼</small>'+photo(varieties[0].image):''}</div>`;
 const giftPath=(i,part)=>`assets/season-gifts/${i}-${part}.webp`;
 const packaging=`<div class="gift-view"><h1>数字包装体验</h1><div id="packseasons">${varieties.map((v,i)=>`<button data-pack="${i}" aria-pressed="${i===0}">${v.season}·${v.name}</button>`).join('')}</div>
-<div id="gift-stage"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','lid','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}</div><img class="gift-hero" alt="完整礼盒，左右拖动可旋转" draggable="false"></div>
+<img class="gift-title" alt=""><div id="gift-stage"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','lid','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}</div><img class="gift-hero" alt="完整礼盒，左右拖动可旋转" draggable="false"></div>
 <img class="gift-detail" alt="开盒、侧面、背面与工艺特写"><div class="gift-tools"><button id="rotate">360° 旋转查看</button><button id="details">包装细节</button><button id="archive">品种档案</button></div><div id="pack-label"></div></div>`;
 $('#screens').innerHTML=[home,data,map,chat,recommend,studio,packaging].map((html,i)=>`<section class="app-page ${i===0?'focus':''}" data-page="${i}" aria-label="${titles[i]}" ${i===0?'':'inert'}><div class="topnav"><button data-go="0" aria-label="返回首页">‹</button>${i===0?'<span class="wordmark"><em>◉</em> 秭归脐橙</span>':'<span class="mini-brand">橘颂数绘 · 智绘橙乡</span>'}<button class="menu" aria-label="打开功能导航">☰</button></div><div class="content">${html}</div>${stepNavigation(i)}${nav([0,1,4,2,3,4,4][i])}</section>`).join('');
 function modal(html){$('#modalbody').innerHTML=html;$('#modal').showModal()}
@@ -110,8 +110,9 @@ function selectGift(i){
  pack=i;giftAngle=0;rotateGift(0);
  const view=$('.gift-view');
  view.style.setProperty('--gift-color',['#52623a','#147884','#a34f17','#8f2525'][i]);
- for(const part of ['front','side','back'])view.style.setProperty('--gift-'+part,`url("${giftPath(i,part)}")`);
- for(const part of ['scene','hero','detail'])$('.gift-'+part).src=giftPath(i,part);
+ for(const part of ['front','side','right','back'])view.style.setProperty('--gift-'+part,`url("${giftPath(i,part)}")`);
+ for(const part of ['scene','hero','detail','title'])$('.gift-'+part).src=giftPath(i,part);
+ $('.gift-title').alt=varieties[i].season+'·'+varieties[i].name+' · '+['峡江春韵','峡江清夏','峡山丰颂','橘颂岁礼'][i];
  $('#pack-label').innerHTML=packageLabel(i);
  document.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pack)===i));
 }

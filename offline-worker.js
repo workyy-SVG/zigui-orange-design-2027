@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-harvest-12-gifts';
+const cacheName = 'zigui-harvest-12-gifts-type';
 const resources = [
   "./",
   "gift-card.css",
