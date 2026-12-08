@@ -29,17 +29,17 @@ const format=field('layout','海报比例',['3:4','1:1','9:16','16:9']),style=fi
 let current,photo,serial=0;
 function tab(isAI){$('galleryIntro').hidden=isAI;document.querySelector('.motion-scene').hidden=!isAI;setScene(isAI && wantsMotion);$('ai').setAttribute('aria-pressed',isAI);$('lib').setAttribute('aria-pressed',!isAI);if(isAI)$('maker').querySelector('details').open=true;window.scrollTo(0,0);$('library').hidden=isAI;$('maker').hidden=!isAI;$('ai').classList.toggle('active',isAI);$('lib').classList.toggle('active',!isAI)}
 $('startAI').onclick=()=>{tab(true);$('ai').focus({preventScroll:true})};$('ai').onclick=()=>tab(true);$('lib').onclick=()=>{tab(false);$('startAI').focus({preventScroll:true})};
-function card(parent,item,label,desc,aspect){const b=document.createElement('button'),i=new Image(),s=document.createElement('span');b.className='card';if(desc)b.title=desc;i.loading=parent.id==='orchardCards'?'lazy':'eager';i.src=assets[item[2]]||item[2];i.alt='';if(aspect)i.style.aspectRatio=aspect.replace(':','/');s.textContent=label;b.append(i,s);b.onclick=()=>parent.id==='cards' && item[0]==='果园一景'?showOrchard(true):openEditor(item,desc,aspect);parent.append(b)}
-function showOrchard(show){
+function card(parent,item,label,desc,aspect){const b=document.createElement('button'),i=new Image(),s=document.createElement('span');b.className='card';if(desc)b.title=desc;i.loading=parent.id==='orchardCards'?'lazy':'eager';i.src=assets[item[2]]||item[2];i.alt='';if(aspect)i.style.aspectRatio=aspect.replace(':','/');s.textContent=label;b.append(i,s);b.onclick=()=>parent.id==='cards' && ['果园一景','橙香入杯'].includes(item[0])?showOrchard(true,item[0]):openEditor(item,desc,aspect);parent.append(b)}
+function showOrchard(show,title){
  $('galleryIntro').hidden=show;
  for(const node of $('library').children)node.hidden=node.id==='orchardSet'?!show:show;
- if(show)$('orchardTitle').focus();
+ if(show){$('orchardTitle').textContent=title;$('orchardCards').replaceChildren();for(let i=1;i<=18;i++){
+ const name=title+' '+String(i).padStart(2,'0');
+ card($('orchardCards'),[name,'果园',(title==='橙香入杯'?'cup/':'orchard/')+String(i).padStart(2,'0')+'.webp'],name);
+}
+$('orchardTitle').focus();}
 }
 $('orchardBack').onclick=()=>{showOrchard(false);$('cards').firstElementChild?.focus()};
-for(let i=1;i<=18;i++){
- const name='果园一景 '+String(i).padStart(2,'0');
- card($('orchardCards'),[name,'果园','orchard/'+String(i).padStart(2,'0')+'.webp'],name);
-}
 function browse(tag){$('cards').replaceChildren();for(const b of $('filters').children)b.classList.toggle('active',b.dataset.tag===tag);photos.filter(p=>tag==='全部'||p[1]===tag).forEach(p=>card($('cards'),p,p[0]+' ↗'))}
 for(const tag of ['全部','果园','果实','餐桌']){const b=document.createElement('button');b.dataset.tag=tag;b.textContent=({全部:"全部图片",果园:"果园风景",果实:"脐橙特写",餐桌:"餐桌饮品"})[tag];b.onclick=()=>browse(tag);$('filters').append(b)}browse('全部');
 function stage(edit){setScene(!edit && !$('maker').hidden && wantsMotion);$('steps').hidden=!edit;$('pick').hidden=edit;$('edit').hidden=!edit;$('steps').innerHTML=edit?'选图　→　<strong>排版与保存</strong>':'<strong>选图</strong>　→　排版与保存';window.scrollTo(0,0)}
