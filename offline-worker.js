@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-season-photos-v1';
+const cacheName = 'zigui-season-photos-v2';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
@@ -30,7 +30,7 @@ const resources = [
   "assets/autumn-icon.webp",
   "assets/winter-icon.webp",
 
-  "season-layers.app.js",
+  "season-layers.app.js?v=season-photos-2",
   "app.js",
   "studio-atlas/4.webp",
   "studio-atlas/atlas-orange.webp",
@@ -40,9 +40,9 @@ const resources = [
   "studio-atlas/misty-orchard-atlas.webp",
   "studio-atlas/orchard-motion-source.webp",
 
-  "selection-guide.js",
+  "selection-guide.js?v=season-photos-2",
   "assets/orange-shopping-accent.webp",
-  "assets/autumn-slices.jpg",
+  "assets/autumn-jiuyuehong-v2.jpg",
   "assets/crate.jpg",
   "assets/farmers.webp",
   "assets/four-seasons-orchard.webp",
@@ -73,14 +73,14 @@ const resources = [
   "assets/origin-flow/逐村-3-1.webp",
   "assets/origin-flow/逐村-3-2.webp",
   "assets/poster.jpg",
-  "assets/spring-branch.jpg",
+  "assets/spring-lunwan-v2.jpg",
   "assets/studio-drink.jpg",
-  "assets/summer-branch.jpg",
+  "assets/summer-minai-v2.jpg",
   "assets/summer.jpg",
   "assets/table-photo.jpg",
   "assets/table.jpg",
   "assets/visit-qr.png",
-  "assets/winter-branch.jpg",
+  "assets/winter-newhall-cut-v2.jpg",
   "assets/xiling-photo.jpg",
   "autumn/autumn.html",
   "autumn/index.html",

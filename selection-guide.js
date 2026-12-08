@@ -27,10 +27,10 @@ button,summary{font:inherit;cursor:pointer}button{min-height:44px;background:#f3
 </main></div>`;
 
 const crops=[
- {name:'伦晚脐橙',season:'春季',months:[3,4,5],period:'3—5 月',flavor:'晚熟甘醇，蜜香萦绕',pic:'spring-branch.jpg',path:'spring/'},
- {name:'蜜奈夏橙',season:'夏季',months:[5,6,7],period:'5—7 月',flavor:'清暑生津，适合夏日鲜食',pic:'summer-branch.jpg',path:'summer/'},
- {name:'九月红脐橙',season:'秋季',months:[9,10,11],period:'9—11 月',flavor:'汁多化渣，脆甜醇厚',pic:'autumn-slices.jpg',path:'autumn/'},
- {name:'纽荷尔脐橙',season:'冬季',months:[11,12,1],period:'11 月—次年 1 月',flavor:'橙香馥郁，滋味浓郁',pic:'winter-branch.jpg',path:'winter/'}
+ {name:'伦晚脐橙',season:'春季',months:[3,4,5],period:'3—5 月',flavor:'晚熟甘醇，蜜香萦绕',pic:'spring-lunwan-v2.jpg',path:'spring/'},
+ {name:'蜜奈夏橙',season:'夏季',months:[5,6,7],period:'5—7 月',flavor:'清暑生津，适合夏日鲜食',pic:'summer-minai-v2.jpg',path:'summer/'},
+ {name:'九月红脐橙',season:'秋季',months:[9,10,11],period:'9—11 月',flavor:'汁多化渣，脆甜醇厚',pic:'autumn-jiuyuehong-v2.jpg',path:'autumn/'},
+ {name:'纽荷尔脐橙',season:'冬季',months:[11,12,1],period:'11 月—次年 1 月',flavor:'橙香馥郁，滋味浓郁',pic:'winter-newhall-cut-v2.jpg',path:'winter/'}
 ];
 const site='https://workyy-svg.github.io/zigui-orange-design-2027/';
 const preferences={taste:['清甜','酸甜','浓郁'],use:['家庭食用','送礼','办公分享']};
