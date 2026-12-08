@@ -1,93 +1,42 @@
-function mountSeasonRing(root, varieties) {
-  root.innerHTML = `<section class="card season-ring">
-<header><h3>四季橙期环形图</h3><p>鼠标移到月份或色块上查看说明，手机上轻点即可。</p></header>
-<svg id="season-ring-wheel" viewBox="0 0 400 400" role="group" aria-label="四季品种参考上市月份"></svg>
-<ul class="legend" id="season-ring-legend" aria-label="品种与参考上市期"></ul>
-<section id="season-ring-detail" aria-live="polite"><strong id="season-ring-heading"></strong><p id="season-ring-summary"></p></section>
-<footer>数据来源：专项赛赛事策略单。上市窗口供参考，实际时间随产地和气候变化。</footer>
-</section>`;
-  const wheel = root.querySelector('#season-ring-wheel');
-  const colors = ['#00624e', '#05547b', '#93410d', '#4b357d'];
-  varieties = varieties.map((variety, index) => ({...variety, color:colors[index]}));
-  const ns = 'http://www.w3.org/2000/svg';
-  function svg(tag, attrs = {}, content = '') {
-    const node = document.createElementNS(ns, tag);
-    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-    if (content) node.textContent = content;
-    return node;
-  }
-  function point(radius, degrees) {
-    const angle = (degrees - 90) * Math.PI / 180;
-    return [200 + radius * Math.cos(angle), 200 + radius * Math.sin(angle)];
-  }
-  function arc(inner, outer, degrees) {
-    const start = degrees - 13.7, end = degrees + 13.7;
-    return `M${point(outer,start)} A${outer},${outer} 0 0 1 ${point(outer,end)}
-            L${point(inner,end)} A${inner},${inner} 0 0 0 ${point(inner,start)} Z`;
-  }
-  const sectors = [], monthButtons = [];
-  let pinned = {month:5, variety:null};
-  function show({month, variety}) {
-    const matches = varieties.filter(item => item.months.includes(month));
-    root.querySelector('#season-ring-heading').textContent = variety ? `${month} 月 · ${variety.name}` : `${month} 月 · 参考上市`;
-    root.querySelector('#season-ring-summary').textContent = variety
-      ? `${variety.season}季代表品种，参考上市期为 ${variety.time}。`
-      : matches.length ? matches.map(item => `${item.name}（${item.time}）`).join('、')
-      : '四个品种在本资料中无参考上市记录。';
-    for (const item of sectors) {
-      const active = item.month === month && (!variety || item.variety === variety);
-      item.el.classList.toggle('active', active);
-      item.el.classList.toggle('dim', !active);
-      item.el.setAttribute('aria-pressed', String(pinned.month === item.month && pinned.variety === item.variety));
-    }
-    for (const item of monthButtons) {
-      item.el.setAttribute('aria-pressed', String(item.month === month));
-    }
-  }
-  function bind(el, month, variety, label) {
-    const choice = {month, variety};
-    el.classList.add('mark');
-    el.setAttribute('tabindex','0');
-    el.setAttribute('role','button');
-    el.setAttribute('aria-label',label);
-    function select() { pinned = choice; show(choice); }
-    el.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') show(choice); });
-    el.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') show(pinned); });
-    el.addEventListener('focus', () => show(choice));
-    el.addEventListener('blur', () => show(pinned));
-    el.addEventListener('click', select);
-    el.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); }
-    });
-  }
-  for (let month = 1; month <= 12; month++) {
-    const angle = (month - 1) * 30;
-    varieties.forEach((variety, index) => {
-      const found = variety.months.includes(month);
-      const inner = 56 + index * 25;
-      const el = svg('path',{d:arc(inner,inner+22,angle),fill:found ? variety.color : '#d8e6e7'});
-      if (found) {
-        el.classList.add('sector');
-        bind(el,month,variety,`${month} 月，${variety.name}，参考上市期 ${variety.time}`);
-        sectors.push({el,month,variety});
-      } else el.setAttribute('aria-hidden','true');
-      wheel.append(el);
-    });
-    const [x,y] = point(178,angle);
-    const el = svg('g');
-    el.append(svg('circle',{cx:x,cy:y,r:18,class:'month-hit'}),svg('text',{x,y:y+1,'text-anchor':'middle','dominant-baseline':'middle'},String(month)));
-    bind(el,month,null,`查看 ${month} 月上市品种`);
-    monthButtons.push({el,month});
-    wheel.append(el);
-  }
-  wheel.append(svg('text',{x:200,y:198,'text-anchor':'middle',class:'center-title'},'四季橙期'),svg('text',{x:200,y:220,'text-anchor':'middle',class:'center-caption'},'月份 · 上市期'));
-  const legend = root.querySelector('#season-ring-legend');
-  for (const item of varieties) {
-    const li = document.createElement('li'), key = document.createElement('i'), name = document.createElement('strong');
-    key.style.background = item.color;
-    name.textContent = item.name;
-    li.append(key,name,item.time);
-    legend.append(li);
-  }
-  show(pinned);
+function mountSeasonRing(root) {
+  const host = document.createElement('div');
+  root.replaceChildren(host);
+  const shadow = host.attachShadow({mode:'open'});
+  shadow.innerHTML = "<style>*{box-sizing:border-box}:host{display:block;margin:0;background:#faf6ec;color:#433524;font:16px system-ui,sans-serif}main{width:min(100%,480px);margin:0 auto;padding:24px;background:#fffdf7;border-radius:24px}h1{font: bold 28px serif;margin:0}p{font-size:14px;color:#716247}svg{width:100%;display:block}.month{cursor:pointer;outline:none}.month text{font:bold 17px system-ui;fill:#502400;text-anchor:middle;paint-order:stroke;stroke:#ffd483;stroke-width:3px}.month.on .pulp,.month:focus-visible .pulp{stroke:#92351a;stroke-width:3;fill:#f58428}.center{text-anchor:middle;fill:#92351a;pointer-events:none}footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:14px}footer span{padding:9px;border-bottom:1px solid #eadcc5}footer .active{color:#952e12;font-weight:bold;background:#fff0d4}footer button{font:inherit;text-align:left;padding:10px;border:1px solid #eadcc5;background:#fffaf0;color:#6e431f;border-radius:8px;cursor:pointer}footer button.active{background:#ffe2af;color:#793c12;border-color:#dd963f}.month text{fill:#834b21;stroke:#ffdb99}.month.on .pulp{fill:#f69a37;stroke:#bd6824;stroke-width:2}.month:focus-visible .pulp,footer button:focus-visible{outline:2px solid #794515;outline-offset:2px}</style><main><h1>四季橙期</h1><p>点月份看上市品种，点品种看它的上市月份。</p><svg viewBox=\"30 26 340 346\" aria-label=\"十二个月的脐橙上市期\"><defs><radialGradient id=\"f0\" cx=\".45\" cy=\".5\" r=\".7\"><stop stop-color=\"#ffe08b\"/><stop offset=\".8\" stop-color=\"#ffbb58\"/><stop offset=\"1\" stop-color=\"#ffb94f\"/></radialGradient><radialGradient id=\"f1\" cx=\".45\" cy=\".5\" r=\".7\"><stop stop-color=\"#ffce67\"/><stop offset=\".8\" stop-color=\"#ffb24c\"/><stop offset=\"1\" stop-color=\"#ffb94f\"/></radialGradient></defs><circle cx=\"200\" cy=\"200\" r=\"162\" fill=\"#ee8b17\"/><circle cx=\"200\" cy=\"200\" r=\"156\" fill=\"#fff1c7\"/><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"1月\" data-m=\"1\"><path class=\"pulp\" d=\"M184.76,138.87 L163.95,55.43 Q200.00,44.00 236.05,55.43 L215.24,138.87 Q200.00,141.00 184.76,138.87Z\" fill=\"url(#f0)\"/><path d=\"M187.15,127.12 Q184.69,91.07 174.65,56.22\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M192.26,126.41 Q192.33,90.27 184.74,54.80\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M197.42,126.05 Q200.00,90.00 194.90,54.09\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M202.58,126.05 Q207.67,90.27 205.10,54.09\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M207.74,126.41 Q215.31,91.07 215.26,54.80\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M212.85,127.12 Q222.87,92.40 225.35,56.22\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"200.00\" y=\"75.00\" dy=\".35em\">1</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"2月\" data-m=\"2\"><path class=\"pulp\" d=\"M217.37,139.44 L241.07,56.77 Q278.00,64.90 303.50,92.82 L243.76,154.68 Q229.50,148.90 217.37,139.44Z\" fill=\"url(#f1)\"/><path d=\"M225.31,130.46 Q241.21,98.01 249.93,62.80\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M230.10,132.40 Q248.22,101.13 259.38,66.62\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M234.74,134.66 Q255.00,104.74 268.54,71.09\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M239.21,137.24 Q261.51,108.81 277.37,76.18\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M243.50,140.13 Q267.72,113.32 285.82,81.88\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M247.57,143.31 Q273.60,118.25 293.85,88.16\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"262.50\" y=\"91.75\" dy=\".35em\">2</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"3月\" data-m=\"3\"><path class=\"pulp\" d=\"M245.32,156.24 L307.18,96.50 Q335.10,122.00 343.23,158.93 L260.56,182.63 Q251.10,170.50 245.32,156.24Z\" fill=\"url(#f0)\"/><path d=\"M256.69,152.43 Q286.68,132.28 311.84,106.15\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M259.87,156.50 Q291.19,138.49 318.12,114.18\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M262.76,160.79 Q295.26,145.00 323.82,122.63\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M265.34,165.26 Q298.87,151.78 328.91,131.46\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M267.60,169.90 Q301.99,158.79 333.38,140.62\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M269.54,174.69 Q304.62,166.01 337.20,150.07\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"308.25\" y=\"137.50\" dy=\".35em\">3</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"4月\" data-m=\"4\"><path class=\"pulp\" d=\"M261.13,184.76 L344.57,163.95 Q356.00,200.00 344.57,236.05 L261.13,215.24 Q259.00,200.00 261.13,184.76Z\" fill=\"url(#f1)\"/><path d=\"M272.88,187.15 Q308.93,184.69 343.78,174.65\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M273.59,192.26 Q309.73,192.33 345.20,184.74\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M273.95,197.42 Q310.00,200.00 345.91,194.90\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M273.95,202.58 Q309.73,207.67 345.91,205.10\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M273.59,207.74 Q308.93,215.31 345.20,215.26\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M272.88,212.85 Q307.60,222.87 343.78,225.35\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"325.00\" y=\"200.00\" dy=\".35em\">4</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"5月\" data-m=\"5\"><path class=\"pulp\" d=\"M260.56,217.37 L343.23,241.07 Q335.10,278.00 307.18,303.50 L245.32,243.76 Q251.10,229.50 260.56,217.37Z\" fill=\"url(#f0)\"/><path d=\"M269.54,225.31 Q301.99,241.21 337.20,249.93\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M267.60,230.10 Q298.87,248.22 333.38,259.38\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M265.34,234.74 Q295.26,255.00 328.91,268.54\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M262.76,239.21 Q291.19,261.51 323.82,277.37\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M259.87,243.50 Q286.68,267.72 318.12,285.82\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M256.69,247.57 Q281.75,273.60 311.84,293.85\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"308.25\" y=\"262.50\" dy=\".35em\">5</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"6月\" data-m=\"6\"><path class=\"pulp\" d=\"M243.76,245.32 L303.50,307.18 Q278.00,335.10 241.07,343.23 L217.37,260.56 Q229.50,251.10 243.76,245.32Z\" fill=\"url(#f1)\"/><path d=\"M247.57,256.69 Q267.72,286.68 293.85,311.84\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M243.50,259.87 Q261.51,291.19 285.82,318.12\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M239.21,262.76 Q255.00,295.26 277.37,323.82\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M234.74,265.34 Q248.22,298.87 268.54,328.91\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M230.10,267.60 Q241.21,301.99 259.38,333.38\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M225.31,269.54 Q233.99,304.62 249.93,337.20\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"262.50\" y=\"308.25\" dy=\".35em\">6</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"7月\" data-m=\"7\"><path class=\"pulp\" d=\"M215.24,261.13 L236.05,344.57 Q200.00,356.00 163.95,344.57 L184.76,261.13 Q200.00,259.00 215.24,261.13Z\" fill=\"url(#f0)\"/><path d=\"M212.85,272.88 Q215.31,308.93 225.35,343.78\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M207.74,273.59 Q207.67,309.73 215.26,345.20\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M202.58,273.95 Q200.00,310.00 205.10,345.91\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M197.42,273.95 Q192.33,309.73 194.90,345.91\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M192.26,273.59 Q184.69,308.93 184.74,345.20\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M187.15,272.88 Q177.13,307.60 174.65,343.78\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"200.00\" y=\"325.00\" dy=\".35em\">7</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"8月\" data-m=\"8\"><path class=\"pulp\" d=\"M182.63,260.56 L158.93,343.23 Q122.00,335.10 96.50,307.18 L156.24,245.32 Q170.50,251.10 182.63,260.56Z\" fill=\"url(#f1)\"/><path d=\"M174.69,269.54 Q158.79,301.99 150.07,337.20\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M169.90,267.60 Q151.78,298.87 140.62,333.38\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M165.26,265.34 Q145.00,295.26 131.46,328.91\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M160.79,262.76 Q138.49,291.19 122.63,323.82\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M156.50,259.87 Q132.28,286.68 114.18,318.12\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M152.43,256.69 Q126.40,281.75 106.15,311.84\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"137.50\" y=\"308.25\" dy=\".35em\">8</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"9月\" data-m=\"9\"><path class=\"pulp\" d=\"M154.68,243.76 L92.82,303.50 Q64.90,278.00 56.77,241.07 L139.44,217.37 Q148.90,229.50 154.68,243.76Z\" fill=\"url(#f0)\"/><path d=\"M143.31,247.57 Q113.32,267.72 88.16,293.85\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M140.13,243.50 Q108.81,261.51 81.88,285.82\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M137.24,239.21 Q104.74,255.00 76.18,277.37\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M134.66,234.74 Q101.13,248.22 71.09,268.54\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M132.40,230.10 Q98.01,241.21 66.62,259.38\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M130.46,225.31 Q95.38,233.99 62.80,249.93\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"91.75\" y=\"262.50\" dy=\".35em\">9</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"10月\" data-m=\"10\"><path class=\"pulp\" d=\"M138.87,215.24 L55.43,236.05 Q44.00,200.00 55.43,163.95 L138.87,184.76 Q141.00,200.00 138.87,215.24Z\" fill=\"url(#f1)\"/><path d=\"M127.12,212.85 Q91.07,215.31 56.22,225.35\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M126.41,207.74 Q90.27,207.67 54.80,215.26\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M126.05,202.58 Q90.00,200.00 54.09,205.10\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M126.05,197.42 Q90.27,192.33 54.09,194.90\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M126.41,192.26 Q91.07,184.69 54.80,184.74\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M127.12,187.15 Q92.40,177.13 56.22,174.65\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"75.00\" y=\"200.00\" dy=\".35em\">10</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"11月\" data-m=\"11\"><path class=\"pulp\" d=\"M139.44,182.63 L56.77,158.93 Q64.90,122.00 92.82,96.50 L154.68,156.24 Q148.90,170.50 139.44,182.63Z\" fill=\"url(#f0)\"/><path d=\"M130.46,174.69 Q98.01,158.79 62.80,150.07\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M132.40,169.90 Q101.13,151.78 66.62,140.62\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M134.66,165.26 Q104.74,145.00 71.09,131.46\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M137.24,160.79 Q108.81,138.49 76.18,122.63\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M140.13,156.50 Q113.32,132.28 81.88,114.18\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M143.31,152.43 Q118.25,126.40 88.16,106.15\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"91.75\" y=\"137.50\" dy=\".35em\">11</text></g><g class=\"month\" role=\"button\" tabindex=\"0\" aria-label=\"12月\" data-m=\"12\"><path class=\"pulp\" d=\"M156.24,154.68 L96.50,92.82 Q122.00,64.90 158.93,56.77 L182.63,139.44 Q170.50,148.90 156.24,154.68Z\" fill=\"url(#f1)\"/><path d=\"M152.43,143.31 Q132.28,113.32 106.15,88.16\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M156.50,140.13 Q138.49,108.81 114.18,81.88\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M160.79,137.24 Q145.00,104.74 122.63,76.18\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M165.26,134.66 Q151.78,101.13 131.46,71.09\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M169.90,132.40 Q158.79,98.01 140.62,66.62\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M174.69,130.46 Q166.01,95.38 150.07,62.80\" stroke=\"#fff6be\" opacity=\".46\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"137.50\" y=\"91.75\" dy=\".35em\">12</text></g><g class=\"center\"><text x=\"200\" y=\"187\" font-size=\"14\">四季橙期</text><text id=\"m\" x=\"200\" y=\"213\" font-size=\"24\" font-weight=\"bold\"></text><text id=\"v\" x=\"200\" y=\"234\" font-size=\"14\"></text></g></svg><footer><button>伦晚　3–5月</button><button>蜜奈　5–7月</button><button>九月红　9–11月</button><button>纽荷尔　11–次年1月</button></footer></main>";
+
+const varieties = [
+  {name:'伦晚', period:'3～5月', months:[3,4,5]},
+  {name:'蜜奈', period:'5～7月', months:[5,6,7]},
+  {name:'九月红', period:'9～11月', months:[9,10,11]},
+  {name:'纽荷尔', period:'11～次年1月', months:[11,12,1]}
+];
+const segments = [...shadow.querySelectorAll('.month')];
+const buttons = [...shadow.querySelectorAll('footer button')];
+function display(month, variety) {
+  const matches = variety ? [variety] : varieties.filter(v => v.months.includes(month));
+  shadow.querySelector('#m').textContent = variety ? variety.name : month+'月';
+  shadow.querySelector('#v').textContent = variety ? variety.period : matches.map(v=>v.name).join(' · ') || '暂无品种上市';
+  segments.forEach(segment => {
+    const n = Number(segment.dataset.m);
+    const active = variety ? variety.months.includes(n) : n===month;
+    segment.classList.toggle('on',active);
+    segment.setAttribute('aria-pressed',String(active));
+  });
+  buttons.forEach((button,i) => {
+    const active = matches.includes(varieties[i]);
+    button.classList.toggle('active',active);
+    button.setAttribute('aria-pressed',String(active));
+  });
+}
+let restore = ()=>display(5,null);
+segments.forEach(segment=>{
+  const show = ()=>display(Number(segment.dataset.m),null);
+  segment.onclick=()=>{restore=show;show()};
+  segment.onpointerenter=e=>{if(e.pointerType==='mouse')show()};
+  segment.onpointerleave=e=>{if(e.pointerType==='mouse')restore()};
+  segment.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();segment.onclick()}};
+});
+buttons.forEach((button,i)=>button.onclick=()=>{restore=()=>display(null,varieties[i]);restore()});
+restore();
+
 }
