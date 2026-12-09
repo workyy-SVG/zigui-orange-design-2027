@@ -16,8 +16,8 @@ button,summary{font:inherit;cursor:pointer}button{min-height:44px;background:#f3
 .month-rail button:before{content:'';width:10px;height:10px;margin-top:3px;background:#fff;border:2px solid #67897b;border-radius:50%}
 .month-rail button[aria-pressed=true]:before{background:#185947;border-color:#185947;outline:2px solid #c7dfcf}
 @media(max-width:355px){.hero p{font-size:13px}.hero{padding-inline:36px}.hero::after{width:33px;right:2px}}
-</style><div class="shell"><main>
-<div class="hero"><h1>智能选橙</h1><p class="muted">按购买时间，看看哪些脐橙当季</p></div>
+</style><link rel="stylesheet" href="citrus-heroes.css?v=1"><style>.citrus-art-hero{width:calc(100% + 28px)!important;margin-left:-14px!important}</style><div class="shell"><main>
+<div class="citrus-art-hero citrus-art-3"><h2>按喜好选橙</h2><p>随心挑选，遇见你的心仪橙味</p></div>
 <section class="panel"><div class="top"><strong>购买时间</strong><small>点季节，可细选月份</small></div><div class="season-strip" role="group" aria-label="选择季节"></div><div class="month-rail" role="group" aria-label="精确到月份"></div></section>
 <section class="results" aria-label="候选品种"><div class="top"><h2 id="result-title"></h2><small id="count"></small></div><div class="cards"></div>
 

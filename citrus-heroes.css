@@ -1,0 +1,12 @@
+/* Approved citrus lettering artwork; semantic headings remain available to assistive technology. */
+.citrus-art-hero{position:relative!important;display:block!important;width:100%!important;min-height:0!important;height:auto!important;aspect-ratio:887/286;margin:0 0 14px!important;padding:0!important;overflow:hidden;background:#e8f7fc url('assets/citrus-art-heroes-v1.png') center var(--hero-y)/100% auto no-repeat!important;border:0!important;border-radius:0!important;isolation:isolate}
+.citrus-art-hero::before,.citrus-art-hero::after{content:none!important}
+.citrus-art-hero>h1,.citrus-art-hero>h2,.citrus-art-hero>p{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
+.citrus-art-0{--hero-y:0.537996%}
+.citrus-art-1{--hero-y:20.376597%}
+.citrus-art-2{--hero-y:40.215198%}
+.citrus-art-3{--hero-y:60.053800%}
+.citrus-art-4{--hero-y:79.892401%}
+.citrus-art-5{--hero-y:99.731002%}
+
+#selection-guide .citrus-art-hero{width:calc(100% + 28px)!important;margin-left:-14px!important}
