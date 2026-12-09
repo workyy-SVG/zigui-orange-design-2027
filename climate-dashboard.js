@@ -28,6 +28,11 @@ root.innerHTML = `
 <label class="form-label">月份 <select class="form-select" id="zc-month"></select></label>
 <label class="form-label" id="zc-angle-label" style="display:none">三维旋转 <input type="range" min="-180" max="180" value="-30" id="zc-angle"></label>
 </div>
+<div id="zc-playback" hidden>
+  <button type="button" id="zc-play" style="min-height:40px;padding:6px 14px;border:1px solid #bfd4d6;border-radius:8px">播放</button>
+  <label for="zc-progress">月份进度</label>
+  <input id="zc-progress" type="range" min="0" step="1" style="display:block;width:100%;accent-color:#11765c">
+</div>
 <p id="zc-read" aria-live="polite"></p>
 <div id="zc-plot"></div>
 <p id="zc-note" class="source"></p><a id="zc-terrain-source" href="https://registry.opendata.aws/terrain-tiles/" hidden>查看公开高程数据来源</a>
@@ -41,6 +46,37 @@ const months = Array.from({length:12},(_,i)=>i+1);
 q('year').innerHTML = years.map(y=>'<option>'+y+'</option>').join('');
 q('month').innerHTML = months.map(m=>'<option>'+m+'</option>').join('');
 let activeView = 'stats'; q('year').value = '2025'; q('month').value = '7';
+const frames = [...data].sort((a,b)=>a.year-b.year || a.month-b.month);
+q('progress').max = String(frames.length - 1);
+let playbackTimer = null;
+function pausePlayback() {
+  clearInterval(playbackTimer);
+  playbackTimer = null;
+  q('play').textContent = '播放';
+  q('read').setAttribute('aria-live', 'polite');
+}
+function showFrame(index) {
+  const frame = frames[index];
+  q('year').value = String(frame.year);
+  q('month').value = String(frame.month);
+  draw();
+}
+q('progress').addEventListener('input', () => {
+  pausePlayback();
+  showFrame(Number(q('progress').value));
+});
+q('play').addEventListener('click', () => {
+  if (playbackTimer !== null) { pausePlayback(); return; }
+  if (+q('progress').value === frames.length - 1) showFrame(0);
+  q('play').textContent = '暂停';
+  q('read').setAttribute('aria-live', 'off');
+  playbackTimer = setInterval(() => {
+    if (document.hidden || !root.getClientRects().length) { pausePlayback(); return; }
+    const next = Number(q('progress').value) + 1;
+    showFrame(next);
+    if (next === frames.length - 1) pausePlayback();
+  }, 650);
+});
 const format = n => Number(n.toFixed(2)).toString();
 const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 const label=(x,y,s,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
@@ -130,6 +166,7 @@ const heatRamp = '<defs><linearGradient id="zc-heat-ramp">' +
 
 function draw() {
  const mode=activeView, key=q('metric').value;
+ q('playback').hidden = mode !== 'season';
  const isTerrain = mode === '3d';
  root.classList.toggle('demo-terrain-active', isTerrain);
  demoTerrain.hidden = !isTerrain;
@@ -143,6 +180,10 @@ function draw() {
  const delta=r=>r[key]-baseline[r.month-1];
  const selected=r=>r.year===year && r.month===month;
  const focus=data.find(selected);
+ if (mode === 'season') {
+   q('progress').value = String(frames.findIndex(selected));
+   q('progress').setAttribute('aria-valuetext', year+' 年 '+month+' 月');
+ }
  const value=r=>mode==='delta'?delta(r):r[key];
  const ref=mode==='delta'?Math.max(...data.map(r=>Math.abs(delta(r)))):Math.max(...data.map(r=>r[key]));
  const w=Math.floor(q('plot').clientWidth);
@@ -184,7 +225,8 @@ function draw() {
      marks+=`<line x1="45" x2="${w-16}" y1="${py}" y2="${py}" stroke="${neutral}"/>`+label(39,py+4,Math.round(v),'end');
    }
    marks+=label(12,25,unit);
-   marks+=`<polyline points="${yearRows.map(r=>[x(r.month),y(r[key])].join(',')).join(' ')}" fill="none" stroke="#278978" stroke-width="2"/>`;
+   marks+=`<polyline points="${yearRows.map(r=>[x(r.month),y(r[key])].join(',')).join(' ')}" fill="none" stroke="#aecdc7" stroke-width="2"/>`;
+   marks+=`<polyline points="${yearRows.filter(r=>r.month<=month).map(r=>[x(r.month),y(r[key])].join(',')).join(' ')}" fill="none" stroke="#278978" stroke-width="2.5"/>`;
    for(const r of yearRows){
      marks+=`<circle cx="${x(r.month)}" cy="${y(r[key])}" r="${selected(r)?6:4}" fill="${selected(r)?'#d47a26':'#278978'}" ${attr(r)}/>`;
      marks+=label(x(r.month),195,r.month,'middle');
@@ -197,10 +239,11 @@ function draw() {
  q('terrain-source').hidden=mode!=='3d';
  q('note').textContent=mode==='3d'?'高程：Mapzen Terrain Tiles。林绿、土褐、岩灰为示意配色，蓝绿色为低海拔水域近似着色。气象只对应查询网格。':mode==='stats'?'橙线：选中年份。竖线：六年同月最小至最大。箱线中央白线为逐日气温中位数，箱体为中间 50%，细线为最小至最大。':mode==='season'?'物候为报道中的参考阶段：3 月开花、9 月初转色、次年 3 月成熟。叠加所选年的气象记录。':'Open-Meteo ERA5 · 2020–2025 年 · 秭归附近网格（30.75°N，111.00°E）';
 }
-for(const id of ['metric','year','month','angle']) q(id).addEventListener('input',draw);
+for(const id of ['metric','year','month','angle']) q(id).addEventListener('input',()=>{pausePlayback();draw();});
 q('view-buttons').addEventListener('click', event => {
   const selected = event.target.closest('button[data-view]');
   if (!selected || selected.dataset.view === activeView) return;
+  pausePlayback();
   activeView = selected.dataset.view;
   for (const button of q('view-buttons').querySelectorAll('button')) {
     button.setAttribute('aria-pressed', String(button === selected));
@@ -212,6 +255,7 @@ q('plot').addEventListener('click',e=>{
  if(yearMark){q('year').value=yearMark.dataset.year;draw();return;}
  const cell=e.target.closest('[data-cell]');
  if(!cell)return;
+ pausePlayback();
  const [y,m]=cell.dataset.cell.split('-');
  q('year').value=y; q('month').value=m; draw();
 });

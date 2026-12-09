@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-orange-wheel-local-motion-1';
+const cacheName = 'zigui-phenology-playback-1';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
@@ -92,7 +92,7 @@ const resources = [
   "autumn/style.css",
   "climate-2020-2025.json",
   "climate-2024.json",
-  "climate-dashboard.js?v=demo-blue-heatmap-1",
+  "climate-dashboard.js?v=phenology-playback-1",
   "climate-detail-data.js?v=1",
   "features.js?v=selection-1",
   "index.html",
