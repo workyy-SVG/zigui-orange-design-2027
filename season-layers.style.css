@@ -164,12 +164,11 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .hero{overflow:hidden}
 .hero-v2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .herotitle{z-index:1;background:linear-gradient(#f2fbff55,transparent 42%);height:100%;pointer-events:none}
-.hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(72px,8px)}}
-.hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(49px,3px)}}
-.hero-v2 #river .move{animation:river 3.3s ease-in-out infinite alternate;transform-origin:center}@keyframes river{to{transform:translate(-35px,11px)}}
-.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1430px 270px}@keyframes branch{to{transform:rotate(3.2deg)}}
-.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(4.5deg)}}
-.hero-v2 .ripple{animation:current 3s linear infinite}
+.hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(19px,0)}}
+.hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(14px,0)}}
+.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1310px 385px}@keyframes branch{to{transform:rotate(.75deg)}}
+.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(1.5deg)}}
+.hero-v2 .ripple{animation:current 4.6s linear infinite}
 @keyframes current{from{transform:translate(65px,-27px)}to{transform:translate(-65px,27px)}}
 @media(prefers-reduced-motion:reduce){.hero-v2 .move,.hero-v2 .ripple{animation:none!important}.hero-v2 .ripple{display:none}}
 
