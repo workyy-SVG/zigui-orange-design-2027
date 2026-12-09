@@ -164,10 +164,10 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .hero{overflow:hidden}
 .hero-v2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .herotitle{z-index:1;background:linear-gradient(#f2fbff55,transparent 42%);height:100%;pointer-events:none}
-.hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(19px,0)}}
-.hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(14px,0)}}
-.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1310px 385px}@keyframes branch{to{transform:rotate(.75deg)}}
-.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(1.5deg)}}
+.hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(12px,0)}}
+.hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(9px,0)}}
+.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1310px 385px}@keyframes branch{to{transform:rotate(.38deg)}}
+.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(.95deg)}}
 .hero-v2 .ripple{animation:current 4.6s linear infinite}
 @keyframes current{from{transform:translate(65px,-27px)}to{transform:translate(-65px,27px)}}
 @media(prefers-reduced-motion:reduce){.hero-v2 .move,.hero-v2 .ripple{animation:none!important}.hero-v2 .ripple{display:none}}
@@ -181,3 +181,13 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .season-ring-fit #datatabs{flex:none;margin-bottom:7px}
 .season-ring-fit #dataview{flex:1;min-height:0}
 @media(max-height:620px){.season-ring-fit .step-navigation{display:none}.season-ring-fit .pagehead{padding:7px 12px}.season-ring-fit .pagehead h2{font-size:22px}}
+
+.industry-figures .industry-icon{display:block;width:44px;height:44px;margin:0 auto 5px;color:#11765c}
+.gift-solid .gift-base{background-image:linear-gradient(90deg,#0002,transparent 12%,transparent 88%,#0002);box-shadow:inset 0 0 0 1px #0004;border-radius:0}
+.gift-solid i{outline:1px solid transparent}
+.gift-unboxing{position:relative;overflow:hidden;perspective:850px;border-radius:12px;background:#f7f2e8}
+.gift-unboxing img{display:block;width:100%;height:auto}
+.gift-unboxing-cover{position:absolute;inset:0;background:#f7f2e8;transform-origin:top;animation:gift-reveal .85s ease-in-out both;pointer-events:none}
+.gift-unboxing-cover img{height:100%;object-fit:contain}
+@keyframes gift-reveal{0%,15%{transform:rotateX(0);opacity:1}85%,100%{transform:rotateX(83deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gift-unboxing-cover{display:none}}

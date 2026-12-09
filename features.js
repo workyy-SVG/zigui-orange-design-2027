@@ -10,9 +10,9 @@ $('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与�
 </div>
 <div id="evidence-industry" class="evidence-panel">
 <dl class="industry-figures">
-<div><dt>种植面积</dt><dd>40 万亩</dd></div>
-<div><dt>年产量</dt><dd>100 万吨</dd></div>
-<div><dt>综合产值</dt><dd>近 200 亿元</dd></div>
+<div><dt><svg class="industry-icon" viewBox="0 0 24 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l8-8 8 8-8 5Z M4 17l-2 3 10 5 10-5-2-3 M8 14l8 5 M12 11l7 6"/><path d="M12 10V3m0 4Q6 7 6 3q6 0 6 4m0 0q6 0 6-4-6 0-6 4"/></svg>种植面积</dt><dd>40 万亩</dd></div>
+<div><dt><svg class="industry-icon" viewBox="0 0 24 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18l-2 12H5Z M4 15h16 M5 19h14"/><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M16 5l2-3"/></svg>年产量</dt><dd>100 万吨</dd></div>
+<div><dt><svg class="industry-icon" viewBox="0 0 24 26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 23h19 M5 20v-5h3v5m3 0v-8h3v8m3 0V9h3v11 M4 11l6-5 4 1 6-5m-4 0h4v4"/></svg>综合产值</dt><dd>近 200 亿元</dd></div>
 </dl>
 <a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a>
 </div>

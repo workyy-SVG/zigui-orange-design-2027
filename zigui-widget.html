@@ -40,7 +40,7 @@ body[data-embed] .panel{border-radius:14px}
 .terrain-view[data-engine="aerial"] .terrain-label{z-index:1}
 .terrain-view[data-engine="aerial"] .terrain-reset{z-index:1}
 .imagery-credit{margin:0;padding:5px 10px;background:#192921;color:#f4f2e7;font-size:11px;line-height:1.5}
-</style>
+.growth-comic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}.growth-comic figure{margin:0;overflow:hidden;border:1px solid #b0bca1;border-radius:9px;background:#fff9eb;text-align:center}.growth-comic svg{display:block;width:100%;height:auto}.growth-comic figcaption{padding:4px;font-size:13px;font-weight:700;color:#213e32}@media(max-width:420px){.growth-comic{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 </head>
 <body id="top">
 <main class="wrap">
@@ -195,6 +195,7 @@ function showGrowth(index) {
   $('growth-tabs').querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   $('growth-result').innerHTML = `
     <div class="growth-head"><h3>${v.season} · ${v.name}</h3><small>项目参考上市 ${v.window}</small></div>
+    <div class="growth-comic" aria-label="橙子生长过程示意"><figure><svg viewBox="0 0 100 69" aria-hidden="true"><rect width="100" height="69" fill="#f6eadc"/><path d="M-5 61Q34 48 106 58L106 69H-5Z" fill="#cdd6a6"/><g transform="translate(49 34)"><g fill="#fff8e8" stroke="#c99a76"><ellipse rx="10" ry="19" transform="rotate(0)"/><ellipse rx="10" ry="19" transform="rotate(60)"/><ellipse rx="10" ry="19" transform="rotate(120)"/></g><circle r="6" fill="#f4bb49"/></g></svg><figcaption>开花</figcaption></figure><figure><svg viewBox="0 0 100 69" aria-hidden="true"><rect width="100" height="69" fill="#e5edd7"/><path d="M-5 61Q34 48 106 58L106 69H-5Z" fill="#cdd6a6"/><g transform="translate(49 34)"><circle cy="7" r="15" fill="#76a94c" stroke="#3d6c38"/><path d="M0-9V-18" stroke="#3d6c38"/><path d="M0-12q8-12 18-6-7 10-18 6" fill="#4a844a"/></g></svg><figcaption>幼果</figcaption></figure><figure><svg viewBox="0 0 100 69" aria-hidden="true"><rect width="100" height="69" fill="#f8ecd0"/><path d="M-5 61Q34 48 106 58L106 69H-5Z" fill="#cdd6a6"/><g transform="translate(49 34)"><circle cy="5" r="20" fill="#efb14e" stroke="#b9652b"/><path d="M0-16q-15 0-19 13q11-6 19-13" fill="#91a74b"/><path d="M0-16V-23" stroke="#3d6c38"/></g></svg><figcaption>转色</figcaption></figure><figure><svg viewBox="0 0 100 69" aria-hidden="true"><rect width="100" height="69" fill="#fae2bd"/><path d="M-5 61Q34 48 106 58L106 69H-5Z" fill="#cdd6a6"/><g transform="translate(49 34)"><circle cy="4" r="22" fill="#ea8135" stroke="#af5223"/><path d="M0-17q9-15 22-9-7 13-22 9" fill="#4d854d"/><path d="M-12-6q-6 4-6 11" fill="none" stroke="#ffc581" stroke-width="3" stroke-linecap="round"/></g></svg><figcaption>成熟</figcaption></figure></div><p class="source">漫画为生长过程示意。该品种的资料日期见下方。</p>
     <ol class="growth-steps">${v.stages.map(([title,date])=>`<li class="${date.includes('待补')?'unknown':''}"><b>${title}</b><span class="source">${date}</span></li>`).join('')}</ol>
     <p class="source">${v.note}</p><p class="source"><a href="${v.source}" target="_blank" rel="noopener">${v.sourceName}</a></p>`;
 }
