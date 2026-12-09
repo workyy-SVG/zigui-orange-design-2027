@@ -250,3 +250,13 @@ body { background-color:#e9eee5; }
   background-image:repeating-linear-gradient(0deg,#c6a87b22 0 1px,transparent 1px 5px),
     radial-gradient(ellipse at 30% 8%,#fffaf0,#eedcbe);
 }
+
+/* Open onto the same season-specific artwork used by the structure section. */
+.gift-solid .gift-inside{
+  display:block;
+  object-fit:contain;
+  object-position:center;
+  background:#faf2e1;
+  padding:.5cqw;
+  box-shadow:inset 0 0 0 1px #ae9569;
+}
