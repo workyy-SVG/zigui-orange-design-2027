@@ -48,3 +48,5 @@
 
 /* Use the same portrait H5 canvas on desktop and mobile. */
 body .screens:has(.app-page.focus #knowledge-guide){width:100%;max-width:480px!important;margin-inline:auto}
+/* Keep the knowledge banner full-bleed at every viewport width. */
+.app-page:has(#knowledge-guide) .citrus-art-hero.citrus-art-0{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:871/286!important;flex:0 0 auto!important;margin-inline:0!important;background-size:101.837% auto!important;background-position:center 0.537996%!important}
