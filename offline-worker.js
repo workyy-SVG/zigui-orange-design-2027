@@ -1,6 +1,11 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-work-previews-20261209-1';
+const cacheName = 'zigui-app-pack-details-20261209-1';
 const resources = [
+  "assets/season-gifts/0-detail.webp",
+  "assets/season-gifts/1-detail.webp",
+  "assets/season-gifts/2-detail.webp",
+  "assets/season-gifts/3-detail.webp",
+
   "studio-atlas/work-format-previews.png",
   "studio-atlas/creative-workflow.css",
   "studio-atlas/creative-workflow.js",

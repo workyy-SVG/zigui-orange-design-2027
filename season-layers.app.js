@@ -166,7 +166,19 @@ giftStage.onpointerup = e => {
 giftStage.onpointercancel = giftStage.onlostpointercapture = () => giftPointer = null;
 $('#rotate').onclick=()=>{giftStage.scrollIntoView({block:'center'});rotateGift(90)};
 $('#archive').onclick=()=>showVariety(pack);
-$('#details').onclick=toggleGift;
+function showPackagingDetails(){
+ const v=varieties[pack],hd=part=>'assets/gift-hd/'+pack+'-'+part+'.webp';
+ const themes=['春山花醒与伦晚橙香','峡江清夏与夏橙清甜','金秋丰收与九月红','冬日橙礼与纽荷尔'];
+ modal(`<article class="pack-detail-dialog"><h2>${v.season} · ${v.name}包装细节</h2><p>本季视觉主题：${themes[pack]}。点击下方图片可打开高清原图查看。</p>
+ <figure><a href="${giftPath(pack,'detail')}" target="_blank" rel="noopener"><img src="${giftPath(pack,'detail')}" alt="${v.name}包装局部设计细节"></a><figcaption>包装局部 · 查看图案、文字和版面细节</figcaption></figure>
+ <section><h3>外观与信息层级</h3><p>以橙乡山水、四季意象和品种名称组织包装画面；正面呈现本季主题，侧面与背面延续整套视觉。以下六面图可对照查看各面的布局。</p><a href="${hd('views')}" target="_blank" rel="noopener"><img src="${hd('views')}" alt="${v.name}礼盒正面背面侧面顶面底面高清展示" loading="lazy"></a></section>
+ <section><h3>内部结构与用途</h3><a href="${hd('assembly')}" target="_blank" rel="noopener"><img src="${hd('assembly')}" alt="${v.name}礼盒结构分解图" loading="lazy"></a><ol><li><b>盒盖：</b>闭合外盒，并承载主题视觉。</li><li><b>防护缓冲层：</b>用于减少果实与盒体直接接触的概念设计。</li><li><b>橙果与定制果托：</b>分隔、定位果实，便于摆放与取用。</li><li><b>盒身：</b>容纳内托和果实，形成整体包装。</li></ol></section>
+ <section><h3>配套礼袋</h3><a href="${hd('bag')}" target="_blank" rel="noopener"><img src="${hd('bag')}" alt="${v.name}配套手提礼袋" loading="lazy"></a><p>礼袋延续同季礼盒图案与配色，形成统一的送礼展示。</p></section>
+ <p class="pack-detail-note">以上为概念包装与结构示意，尚未完成材料、尺寸、承重及运输防护测试，不代表量产规格。</p></article>`);
+ $('#modal').scrollTop=0;
+}
+$('#details').setAttribute('aria-haspopup','dialog');
+$('#details').onclick=showPackagingDetails;
 selectGift(0);
 restoreRoute();
 
