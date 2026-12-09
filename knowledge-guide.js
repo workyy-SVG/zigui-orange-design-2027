@@ -20,155 +20,27 @@ const rows=[
 ['屈原是谁？','屈原是战国时期楚国诗人。','《离骚》和《橘颂》是了解其作品与志向的入口。',culture,'看橙乡产地','origin'],
 ['屈原和秭归有什么关系？','秭归以屈原故里闻名。','当地以屈原故里、诗词吟唱和端午民俗传承屈原文化。',culture,'看橙乡产地','origin']
 ];
-const groups={'上市':[0,1,2,3,4],'口味与口碑':[5,6,7,8],'品种区别':[9],'橘文化':[10,11,12,13]};
 const root=document.querySelector('#knowledge-guide');
-const $=s=>root.querySelector(s), q=$('#q');
-const suggestions=$('.suggestions');
-const endpoint=window.orangeKnowledgeConfig?.endpoint || '';
-const artQuestion='画一幅峡江橙园采摘图';
-const hint=document.createElement('p');hint.className='knowledge-hint';
-hint.textContent='选常见问题直接看答案。自己输入问题时，点「提问」。';
-const status=document.createElement('p');status.className='meta';status.id='knowledge-status';status.setAttribute('role','status');
-const privacy=document.createElement('p');privacy.className='meta';
-privacy.textContent=endpoint?'提问后将发送至阿里云生成回答，请勿输入个人隐私。主题知识卡片可离线查看。':'当前使用本地知识卡片，联网问答准备中。';
-$('form').after(hint,status,privacy);
-let pending=null,serial=0;
-function cancelPending(){serial++;pending?.abort();pending=null;$('.send').disabled=false;root.removeAttribute('aria-busy');}
-function resetStatus(){status.textContent=!navigator.onLine?'离线 · 本地知识卡片':endpoint?'联网问答 · 根据项目资料回答':'本地知识卡片';}
-function button(text,action){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b}
-function match(raw){
- const t=raw.replace(/[\s？?，。！]/g,'');
- if(/下单|多少钱|价格|配送|运费|发货|保质|病|药|天气|坐标|地址|怎么种/.test(t))return -1;
- if(/屈原.*(?:是谁|介绍)|介绍.*屈原/.test(t))return 12;
- if(/屈原.*秭归|秭归.*屈原|屈原.*故里/.test(t))return 13;
- if(/四种|四季|四个/.test(t)&&/上市|几月|月份|时间轴/.test(t))return 0;
- if(/橘颂|屈原/.test(t))return /寓意|象征|品格|精神/.test(t)?11:10;
- if(/区别|对比|比较|差别/.test(t))return 9;
- const i=fruits.findIndex(([n])=>t.includes(n));
- if(i>=0){
-  if(/上市|几月|月份|时候|哪月|季节|能吃|有卖|能买|买到|熟/.test(t))return i+1;
-  if(/口碑|评价|反馈|好评/.test(t))return i===2?5:-1;
-  if(/口味|风味|甜|酸|好吃|味道|口感|多汁/.test(t))return [6,-1,5,7][i];
-  return -1;
- }
- if(/几月买什么|哪个月买什么|什么季节买什么|每个月.*橙|当季.*橙|几月份.*什么/.test(t))return 0;
- if(/多汁|汁多/.test(t))return 8;
- return -1;
-}
-function link(label,url){const a=document.createElement('a');a.textContent=label+' ↗';a.href=url;a.target='_blank';a.rel='noopener';return a}
-function revealAnswer(){
- const result=$('#knowledge-result');
- result.focus({preventScroll:true});
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- result.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
-}
-function appendTimeline(host){
- const figure=document.createElement('figure');
- const months=document.createElement('div');months.className='knowledge-months';months.setAttribute('aria-hidden','true');
- months.append(document.createElement('span'));
- for(let month=1;month<=12;month++){
-  const tick=document.createElement('span');tick.textContent=month;months.append(tick);
- }
- figure.append(months);
- for(const variety of varieties){
-  const row=document.createElement('div');row.className='knowledge-month-row';
-  row.setAttribute('role','img');row.setAttribute('aria-label',variety.name+' '+variety.time);
-  const name=document.createElement('strong');name.textContent=variety.name;row.append(name);
-  for(let month=1;month<=12;month++){
-   const cell=document.createElement('i');
-   if(variety.months.includes(month))cell.className='active';
-   row.append(cell);
-  }
-  figure.append(row);
- }
- const caption=document.createElement('figcaption');caption.textContent='参考上市月份，数据来自专项赛赛事策略单。纽荷尔跨年显示。';
- figure.append(caption);host.append(figure);
-}
-function show(question,i){
- cancelPending();resetStatus();
- const host=$('#knowledge-result');host.replaceChildren();
- const user=document.createElement('p');user.className='question';user.textContent=question;host.append(user);
- const box=document.createElement('div');box.className='answer';host.append(box);
- const answer=document.createElement('strong');box.append(answer);
- if(i<0){
-  answer.textContent='现有资料还答不了这个问题。';
-  const p=document.createElement('p');p.textContent='可以继续问上市时间或消费者反馈。';box.append(p);
-  const next=document.createElement('div');next.className='chips';[1,5].forEach(n=>next.append(button(rows[n][0],()=>show(rows[n][0],n))));box.append(next);return;
- }
- const [,text,detail,source,label,route]=rows[i];answer.textContent=text;
- const p=document.createElement('p');p.textContent=detail;box.append(p);
- const src=document.createElement('div');src.className='meta';src.append('出处 · ',link(...source));box.append(src);
- const links=document.createElement('div');links.className='links';links.append(link(label,base+'#'+route));box.append(links);
-}
-Object.keys(groups).forEach(name=>{const b=button(name,()=>topic(name));b.dataset.topic=name;$('.tabs').append(b)});
-function topic(name){root.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));suggestions.open=false;
- const choices=groups[name].map(i=>[rows[i][0],i]);
- if(name==='上市')choices.unshift(['四种脐橙分别几月上市？',0]);
- if(name==='品种区别')choices.push([artQuestion]);
- $('.suggestion-list').replaceChildren(...choices.map(([question,card])=>button(question,()=>{
-  suggestions.open=false;
-  ask(question,card);
-  revealAnswer();
- })));
-}
-suggestions.addEventListener('keydown',event=>{
- if(event.key==='Escape'&&suggestions.open){
-  suggestions.open=false;
-  suggestions.querySelector('summary').focus();
- }
-});
-root.addEventListener('focusout',event=>{
- if(event.relatedTarget&&!suggestions.contains(event.relatedTarget))suggestions.open=false;
-});
-document.addEventListener('click',event=>{
- if(!suggestions.contains(event.target))suggestions.open=false;
-});
-async function ask(question,card=match(question)){
- if(/画|生成|插画/.test(question)&&/果园|橙园|采摘/.test(question)){
-  cancelPending();resetStatus();
-  const title=document.createElement('p');title.className='question';title.textContent=question;
-  const figure=document.createElement('figure');
-  const img=document.createElement('img');img.src=base+'assets/picking-sample.webp';img.alt='果农在橙园里采摘成熟的橙子';
-  const caption=document.createElement('figcaption');caption.textContent='AI 预生成图像 · 采摘场景示例';
-  figure.append(img,caption);$('#knowledge-result').replaceChildren(title,figure);
-  return;
- }
- show(question,card);
- if(card===0||card===9)appendTimeline($('#knowledge-result'));
- if(card===12||card===13||!endpoint||!navigator.onLine)return;
- const current=serial,controller=new AbortController();pending=controller;
- const timer=setTimeout(()=>controller.abort(),30000);
- $('.send').disabled=true;root.setAttribute('aria-busy','true');status.textContent='正在根据项目资料整理回答…';
- try{
-  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:controller.signal});
-  if(!response.ok)throw new Error('service');
-  const data=await response.json();
-  if(typeof data.answer!=='string'||data.answer.length>1800||!Array.isArray(data.sources))throw new Error('response');
-  if(!data.sources.every(source=>source&&typeof source.url==='string'&&typeof source.title==='string'&&['http:','https:'].includes(new URL(source.url,location.href).protocol)))throw new Error('source');
-  if(current!==serial)return;
-  const box=$('.answer');box.replaceChildren();
-  const title=document.createElement('strong');title.textContent=data.mode==='ai'?'问橙助手 · AI 回答':'项目资料范围提示';
-  const content=document.createElement('p');content.textContent=data.answer;content.style.whiteSpace='pre-wrap';box.append(title,content);
-  if(data.sources.length){
-   const sources=document.createElement('div');sources.className='meta';sources.append('依据资料 · ');
-   const seen=new Set();
-   data.sources.forEach(source=>{
-    if(typeof source.url!=='string'||typeof source.title!=='string'||seen.has(source.url))return;
-    const url=new URL(source.url,location.href);if(!['http:','https:'].includes(url.protocol))return;
-    seen.add(source.url);sources.append(link(source.title,url.href),document.createElement('br'));
-   });box.append(sources);
-  }
-  const note=document.createElement('p');note.className='meta';note.textContent=data.mode==='ai'?'AI 根据项目资料整理，具体上市情况以当季供应为准。':'可选择上方主题继续查看资料。';box.append(note);
-  status.textContent=data.mode==='ai'?'已根据项目资料生成回答':'资料不足，未调用模型生成事实性回答';
- }catch{
-  if(current===serial)status.textContent='联网问答暂不可用，已保留本地资料回答。';
- }finally{
-  clearTimeout(timer);
-  if(current===serial){pending=null;$('.send').disabled=false;root.removeAttribute('aria-busy');}
- }
-}
-$('form').onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(t){suggestions.open=false;ask(t);q.value='';revealAnswer()}};
-window.addEventListener('offline',()=>{cancelPending();resetStatus();});
-window.addEventListener('online',resetStatus);
-topic('上市');show(rows[1][0],1);
+root.innerHTML=`<aside class="chat-history"><div class="history-title"><h2>历史对话</h2><button class="history-close" aria-label="关闭历史">×</button></div><button class="new-chat">＋ 新对话</button><input class="history-search" placeholder="搜索历史" aria-label="搜索历史对话"><div class="history-list"></div><small>历史保存在当前设备</small></aside><div class="chat-workspace"><section class="chat-topics"><h2>按主题找问题</h2><div class="topic-buttons"></div><div class="topic-prompts"></div></section><section class="chat-surface"><header><h2>问橙对话</h2><div><button class="history-open">历史</button><button class="new-chat">＋ 新对话</button></div></header><div class="chat-messages" role="log" aria-live="polite"></div><form class="chat-composer"><textarea maxlength="160" rows="2" placeholder="想问什么，直接说…" aria-label="输入问题"></textarea><button class="chat-send" aria-label="发送">↑</button></form><p class="chat-status" role="status">提问将发送至阿里云。AI 回答仅供参考，请勿输入个人隐私。</p></section></div>`;
+const $=s=>root.querySelector(s), endpoint=window.orangeKnowledgeConfig?.endpoint;
+const groups={'上市':[0,1,2,3,4],'口味与口碑':[5,6,7,8],'品种区别':[9],'橘文化':[10,11,12,13],'其他问题':[]};
+const key='orange-chat-history-v1';let sessions=[],active=null,topic='上市',pending=false,controller;
+try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))sessions=saved.filter(s=>s&&typeof s.id==='string'&&Array.isArray(s.messages)).slice(0,50);}catch{}
+function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+function save(){try{localStorage.setItem(key,JSON.stringify(sessions.slice(0,50)));}catch{$('.chat-status').textContent='本机存储已满或不可用，本次对话暂未保存。';}}
+function current(){return sessions.find(s=>s.id===active)}
+function history(){const host=$('.history-list');host.replaceChildren();const search=$('.history-search').value.trim();sessions.filter(s=>!search||s.title.includes(search)||s.messages.some(m=>m.text.includes(search))).forEach(s=>{const row=el('div',undefined,'history-row'+(s.id===active?' selected':''));const open=el('button',undefined,'history-item');open.append(el('strong',s.title),el('small',new Date(s.time).toLocaleDateString('zh-CN')+' · '+s.topic));open.onclick=()=>{if(pending)return;active=s.id;render();root.classList.remove('history-visible')};const del=el('button','×','history-delete');del.setAttribute('aria-label','删除对话：'+s.title);del.onclick=()=>{if(pending)return;if(!confirm('删除这段历史对话？'))return;sessions=sessions.filter(x=>x.id!==s.id);if(active===s.id)active=null;save();render()};row.append(open,del);host.append(row)});if(!host.childNodes.length)host.append(el('p','暂无历史对话','history-empty'))}
+function render(){history();const host=$('.chat-messages');host.replaceChildren();const list=current()?.messages||[];if(!list.length){host.append(el('div','你好，我是问橙。可以聊四季鲜橙，也可以选择「其他问题」自由提问。','chat-welcome'));return}list.forEach(m=>{const box=el('article',undefined,'chat-message '+m.role);if(m.role==='assistant')box.append(el('strong','🍊 问橙','assistant-name'));box.append(el('div',m.text,'message-body'));if(m.sources?.length){const sources=el('div',undefined,'message-sources');m.sources.forEach(s=>{try{const u=new URL(s.url,location.href);if(!['http:','https:'].includes(u.protocol))return;const a=el('a',s.title+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener';sources.append(a)}catch{}});box.append(sources)}if(m.role==='assistant')box.append(el('small',m.mode==='general'?'通用回答':m.mode==='local'?'项目资料 · 离线可用':'项目资料回答','message-mode'));host.append(box)});host.scrollTop=host.scrollHeight}
+function choose(name){topic=name;root.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===name)));const host=$('.topic-prompts');host.replaceChildren();groups[name].slice(0,3).forEach(i=>{const b=el('button',rows[i][0]);b.onclick=()=>ask(rows[i][0],i);host.append(b)});if(name==='其他问题')host.append(el('small','自由提问，聊聊项目之外的话题。'))}
+Object.keys(groups).forEach(name=>{const b=el('button',name);b.dataset.topic=name;b.onclick=()=>choose(name);$('.topic-buttons').append(b)});
+function newChat(){if(pending)return;active=null;render();$('.chat-composer textarea').value='';root.classList.remove('history-visible')}
+root.querySelectorAll('.new-chat').forEach(b=>b.onclick=newChat);$('.history-open').onclick=()=>root.classList.add('history-visible');$('.history-close').onclick=()=>root.classList.remove('history-visible');$('.history-search').oninput=history;
+async function ask(question,card){if(pending||!question.trim())return;let session=current();if(!session){session={id:globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2),title:question.slice(0,28),time:Date.now(),topic,messages:[]};sessions.unshift(session);sessions=sessions.slice(0,50);active=session.id}
+const prior=session.messages.filter(m=>!m.failed).slice(-8).map(m=>({role:m.role,content:m.text.slice(0,1800)}));session.messages.push({role:'user',text:question});const reply={role:'assistant',text:'正在思考…',mode:'general'};session.messages.push(reply);render();pending=true;$('.chat-send').disabled=true;controller=new AbortController();const timer=setTimeout(()=>controller.abort(),30000);
+try{if(card!==undefined){const r=rows[card];reply.text=r[1]+'\n'+r[2];reply.sources=[{title:r[3][0],url:r[3][1]}];reply.mode='local'}else if(/^(你好|您好|嗨|hello|hi)[！!。\s]*$/i.test(question)){reply.text='你好，我是问橙。想聊聊橙子，还是有其他问题？';reply.mode='general'}else{if(!navigator.onLine||!endpoint)throw new Error('offline');const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:prior}),signal:controller.signal});if(!response.ok)throw new Error(response.status===429?'busy':'service');const data=await response.json();if(typeof data.answer!=='string'||data.answer.length>1800||!Array.isArray(data.sources))throw new Error('response');reply.text=data.answer;reply.sources=data.sources;reply.mode=data.mode;}}
+catch(e){reply.text=e.message==='offline'?'当前无法联网，可先通过上方主题查看项目资料。':e.message==='busy'?'提问较频繁，请稍后再试。':'联网回答暂不可用，请稍后重试；也可以查看上方主题资料。';reply.failed=true}
+finally{clearTimeout(timer);pending=false;$('.chat-send').disabled=false;session.time=Date.now();save();render()}}
+$('.chat-composer').onsubmit=e=>{e.preventDefault();const q=$('.chat-composer textarea');const text=q.value.trim();if(text&&!pending){q.value='';ask(text)}};
+$('.chat-composer textarea').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('.chat-composer').requestSubmit()}};
+if(sessions.length)active=sessions[0].id;choose('上市');render();
 })();
