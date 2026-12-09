@@ -41,3 +41,7 @@
 .chat-send{width:34px;min-height:36px!important;font-size:22px!important}
 .chat-status{font-size:9px!important;line-height:1.4;flex:none}
 }
+/* Override the legacy knowledge form grid so the composer stays horizontal. */
+#knowledge-guide form.chat-composer{display:flex!important;grid-template-columns:none!important;align-items:flex-end!important}
+#knowledge-guide .chat-composer textarea{display:block!important;flex:1 1 0!important;width:100%!important;min-width:0!important;border:0!important;padding:4px!important;height:52px!important}
+#knowledge-guide .chat-composer .chat-send{flex:0 0 34px!important;width:34px!important;margin:0!important;padding:0!important;align-self:flex-end!important}
