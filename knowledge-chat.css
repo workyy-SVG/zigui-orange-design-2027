@@ -7,7 +7,7 @@
 @media(max-width:899px){
 .app-page:has(#knowledge-guide) .content{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
 .app-page:has(#knowledge-guide) .citrus-art-hero{flex:none;margin-bottom:0!important}
-.app-page:has(#knowledge-guide) .step-navigation{display:none}
+.app-page:has(#knowledge-guide) .step-navigation{display:flex;flex-shrink:0}
 #knowledge-guide{flex:1;min-height:0;grid-template-columns:minmax(82px,25%) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px!important;padding:8px!important;align-items:stretch}
 .chat-workspace{display:contents}
 .chat-topics{grid-column:1/-1;grid-row:1;padding-bottom:0}

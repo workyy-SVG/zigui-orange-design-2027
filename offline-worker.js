@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-full-bleed-20261209-1';
+const cacheName = 'zigui-app-chat-steps-20261209-1';
 const resources = [
   "knowledge-chat.css",
   "citrus-heroes.css",
