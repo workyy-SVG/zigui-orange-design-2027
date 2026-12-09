@@ -6,6 +6,21 @@ workers_dev = true
 
 [vars]
 SITE_ORIGIN = "https://workyy-svg.github.io"
+AMAP_ALLOWED_PATHS = "/v4/map/styles,/v3/log/init"
+
+[[ratelimits]]
+name = "MAP_USER_LIMIT"
+namespace_id = "20271221"
+[ratelimits.simple]
+limit = 120
+period = 60
+
+[[ratelimits]]
+name = "MAP_SITE_LIMIT"
+namespace_id = "20271222"
+[ratelimits.simple]
+limit = 600
+period = 60
 
 # Set AMAP_JS_KEY and AMAP_SECURITY_JSCODE as encrypted Worker Secrets.
 # Never add secret values here or commit a .dev.vars file.

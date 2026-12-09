@@ -5,3 +5,9 @@
 .dev.vars.*
 *.local.js
 .wrangler/
+.local-tools/
+node_modules/
+tests/*-results.json
+tests/summary.json
+tests/*.png
+tests/studio-layout-check/

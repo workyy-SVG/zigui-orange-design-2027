@@ -29,3 +29,11 @@ GitHub Pages 仅托管静态文件，无法保护服务端密钥。需要另行�
 当前代理：https://zigui-orange-map-proxy.3323700674.workers.dev/_AMapService
 
 代理 Secret 名称为 AMAP_JS_KEY 和 AMAP_SECURITY_JSCODE。不要把 Secret 值补进文档、前端文件或 wrangler.toml。
+
+## 代理边界与限流
+
+代理只接受AMAP_ALLOWED_PATHS列出的精确路径，默认/v3/log/init及/v4/map/styles。2026-12-10线上只读检查实际观测到/v3/log/init，地图成功加载；样式代理结构参考[高德官方说明](https://lbs.amap.com/api/javascript-api-v2/guide/abc/jscode)。SDK升级出现新路径时应先核对请求，再扩展名单，不能改成任意转发。
+
+必须配置MAP_USER_LIMIT与MAP_SITE_LIMIT，缺失时关闭转发。配置分别为每IP120次／分钟、站点600次／分钟，属于Cloudflare边缘近似限流，不是全局预算。超频返回429，仅记录不含密钥的限流事件。代理限制URL长度、参数数量和重复key，安全密钥由后端覆盖，不写入日志。
+
+变更只在本地完成，尚未部署。上线时需保留原Secret、应用新限流绑定，检查高德域名限制与配额面板；账户级告警尚未代建，不能将代码限流当成平台预算保证。

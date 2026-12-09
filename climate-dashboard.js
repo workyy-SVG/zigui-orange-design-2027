@@ -41,6 +41,7 @@ root.innerHTML = `
 
 const q = id => root.querySelector('#zc-' + id);
 const data = monthlyData;
+const dataTable=document.createElement('details');dataTable.style.overflow='auto';dataTable.innerHTML='<summary>查看气象数据表（2020—2025）</summary><table><caption>ERA5历史网格月值，非实时监测</caption><thead><tr><th scope="col">年月</th><th scope="col">平均气温（℃）</th><th scope="col">累计降水（mm）</th></tr></thead><tbody>'+data.map(r=>`<tr><th scope="row">${r.year}-${String(r.month).padStart(2,'0')}</th><td>${r.temperature}</td><td>${r.rain}</td></tr>`).join('')+'</tbody></table><a href="climate-2020-2025.json" download>下载原始月值JSON</a>';root.append(dataTable);
 const years = [2020,2021,2022,2023,2024,2025];
 const months = Array.from({length:12},(_,i)=>i+1);
 q('year').innerHTML = years.map(y=>'<option>'+y+'</option>').join('');
@@ -235,7 +236,8 @@ function draw() {
      marks+=`<line x1="${x(m)}" x2="${x(m)}" y1="199" y2="211" stroke="#b46820"/>`+label(x(m),226,t,'middle');
    }
  }
- q('plot').innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="${q('view-buttons').querySelector('[aria-pressed=true]').textContent}">${marks}</svg>`;
+ q('plot').innerHTML=`<svg width="${w}" height="${h}" role="group" aria-label="${q('view-buttons').querySelector('[aria-pressed=true]').textContent}">${marks}</svg>`;
+ q('plot').querySelectorAll('[data-cell],[data-year]').forEach(mark=>{mark.setAttribute('tabindex','0');mark.setAttribute('role','button');mark.setAttribute('aria-label',mark.dataset.tooltip||`${mark.dataset.year||mark.dataset.cell}，按回车选择`);});
  q('terrain-source').hidden=mode!=='3d';
  q('note').textContent=mode==='3d'?'高程：Mapzen Terrain Tiles。林绿、土褐、岩灰为示意配色，蓝绿色为低海拔水域近似着色。气象只对应查询网格。':mode==='stats'?'橙线：选中年份。竖线：六年同月最小至最大。箱线中央白线为逐日气温中位数，箱体为中间 50%，细线为最小至最大。':mode==='season'?'物候为报道中的参考阶段：3 月开花、9 月初转色、次年 3 月成熟。叠加所选年的气象记录。':'Open-Meteo ERA5 · 2020–2025 年 · 秭归附近网格（30.75°N，111.00°E）';
 }
@@ -258,6 +260,12 @@ q('plot').addEventListener('click',e=>{
  pausePlayback();
  const [y,m]=cell.dataset.cell.split('-');
  q('year').value=y; q('month').value=m; draw();
+});
+q('plot').addEventListener('keydown',e=>{
+ const target=e.target.closest('[data-cell],[data-year]');if(!target)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();const attribute=target.hasAttribute('data-cell')?'data-cell':'data-year',value=target.getAttribute(attribute);target.dispatchEvent(new MouseEvent('click',{bubbles:true}));q('plot').querySelector(`[${attribute}="${value}"]`)?.focus();return;}
+ const marks=[...q('plot').querySelectorAll('[data-cell],[data-year]')],index=marks.indexOf(target),offset={ArrowRight:1,ArrowLeft:-1,ArrowDown:12,ArrowUp:-12}[e.key];
+ if(offset!==undefined||e.key==='Home'||e.key==='End'){e.preventDefault();marks[e.key==='Home'?0:e.key==='End'?marks.length-1:Math.max(0,Math.min(marks.length-1,index+offset))]?.focus();}
 });
 let lastWidth=0;
 const observer=new ResizeObserver(([entry])=>{const width=Math.floor(entry.contentRect.width);if(width!==lastWidth){lastWidth=width;draw();}});

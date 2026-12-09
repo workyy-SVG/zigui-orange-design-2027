@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const varieties=[{season:'春',name:'伦晚',months:[3,4,5],time:'3—5月',flavor:'晚熟甘醇，蜜香萦绕',image:'spring-lunwan-v2'},{season:'夏',name:'蜜奈',months:[5,6,7],time:'5—7月',flavor:'清暑生津，适合夏日鲜食',image:'summer-minai-v2'},{season:'秋',name:'九月红',months:[9,10,11],time:'9—11月',flavor:'汁多化渣，脆甜醇厚',image:'autumn-jiuyuehong-v2'},{season:'冬',name:'纽荷尔',months:[11,12,1],time:'11月—次年1月',flavor:'橙香馥郁，滋味浓郁',image:'winter-newhall-cut-v2'}];
+const varieties=orangeVarietyCatalog.map(v=>({...v,months:[...v.months]}));
 const titles=['品牌首页','产业数据智览','橙源寻踪','问橙知识助手','按喜好选橙','橙乡创意工坊','数字包装体验'];
 const paths=['M3 10 12 3l9 7v11h-6v-7H9v7H3Z','M4 21V10h4v11m3 0V3h4v18m3 0V7h4v14','M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM9 10a3 3 0 1 0 6 0 3 3 0 0 0-6 0','M8 4h8l5 6-3 9-6 3-6-3-3-9ZM8 12l3 3 5-6','M4 22c0-9 16-9 16 0M8 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0'];
 function nav(active){return '<nav class="bottomnav">'+['首页','数据','问橙','选橙','更多'].map((s,i)=>`<button ${i===4?'data-more':`data-go="${[0,1,3,4][i]}"`} class="${i===active?'selected':''}"><svg viewBox="0 0 24 24"><path d="${paths[i]}"/></svg><span>${s}</span></button>`).join('')+'</nav>'}
@@ -85,7 +85,7 @@ addEventListener('popstate',restoreRoute);addEventListener('hashchange',restoreR
 function openMenu() {
   const current = Number($('.app-page.focus').dataset.page);
   const items = titles.map((_, index) => directoryButton(index, true, current)).join('');
-  modal('<h2>探索橙乡</h2><div class="feature-menu">' + items + '</div><p><a href="photo-credits.html">图片来源与许可</a></p>');
+  modal('<h2>探索橙乡</h2><div class="feature-menu">' + items + '</div><button id="offline-manager">离线资源与版本</button><p><a href="photo-credits.html">图片来源与许可</a></p>');document.getElementById('offline-manager').onclick=()=>{document.getElementById('modal').close();window.orangeOffline?.show()};
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go!==undefined)go(+b.dataset.go);if(b.dataset.variety!==undefined)showVariety(+b.dataset.variety);if(b.dataset.menuPage!==undefined){$('#modal').close();go(+b.dataset.menuPage)}if(b.classList.contains('menu')||b.hasAttribute('data-more'))openMenu();});

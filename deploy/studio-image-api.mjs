@@ -1,4 +1,5 @@
 // Dedicated image-generation backend. No changes to the map or knowledge Workers.
+import {freeServiceStatus} from './free-service-status.mjs';
 export const sizes = {'3:4':'768*1024','1:1':'1024*1024','9:16':'576*1024','16:9':'1024*576'};
 const choices={
   theme:['果园','果实','餐桌'],month:['随季节',...Array.from({length:12},(_,i)=>`${i+1}月`)],
@@ -66,16 +67,19 @@ export default {
     const headers={'Access-Control-Allow-Origin':origin,'Vary':'Origin','Cache-Control':'no-store','Content-Type':'application/json; charset=utf-8'};
     const reply=(status,data)=>new Response(JSON.stringify(data),{status,headers});
     if(request.headers.get('Origin')!==origin)return reply(403,{error:'origin'});
-    if(!['/generate','/task','/image'].includes(url.pathname))return reply(404,{error:'not_found'});
+    if(!['/generate','/task','/image','/status'].includes(url.pathname))return reply(404,{error:'not_found'});
     if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'POST, GET, OPTIONS','Access-Control-Allow-Headers':'Content-Type'}});
     if((url.pathname==='/generate'&&request.method!=='POST')||(url.pathname!=='/generate'&&request.method!=='GET'))return reply(405,{error:'method'});
-    if(!env.DASHSCOPE_API_KEY||!env.TASK_SIGNING_KEY||!env.CREATE_USER_LIMIT||!env.CREATE_SITE_LIMIT||!env.READ_LIMIT)return reply(503,{error:'not_ready'});
-    let base;try{base=apiBase(env);}catch{return reply(503,{error:'not_ready'});}
+    let base;try{base=apiBase(env);}catch{base=null;}
+    const configured=Boolean(base&&env.DASHSCOPE_API_KEY&&env.TASK_SIGNING_KEY&&env.CREATE_USER_LIMIT&&env.CREATE_SITE_LIMIT&&env.READ_LIMIT);
+    const service=freeServiceStatus(env,env.IMAGE_MODEL,configured&&/^qwen-image-(?:2\.[01](?:-pro|-turbo)?|3\.0(?:-pro)?)$/.test(env.IMAGE_MODEL||''));
+    if(url.pathname==='/status')return reply(200,service);
+    if(!configured)return reply(503,{error:'not_ready'});
     try{
       if(url.pathname==='/generate'){
         if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply(415,{error:'content_type'});
         let input,prompt;try{input=await readJson(request);prompt=buildPrompt(input);}catch{return reply(400,{error:'invalid_input'});}
-        if(env.FREE_ONLY_CONFIRMED!=='true'||env.FREE_ONLY_MODEL!==env.IMAGE_MODEL||!(Date.parse(env.FREE_QUOTA_EXPIRES_AT)>Date.now())||!/^qwen-image-(?:2\.[01](?:-pro|-turbo)?|3\.0(?:-pro)?)$/.test(env.IMAGE_MODEL||''))return reply(503,{error:'free_only_not_ready'});
+        if(service.state!=='ready')return reply(503,{error:service.state==='expired'?'service_expired':'free_only_not_ready',...service});
         const user=await env.CREATE_USER_LIMIT.limit({key:request.headers.get('CF-Connecting-IP')||'unknown'});
         const site=await env.CREATE_SITE_LIMIT.limit({key:'orange-studio-images'});
         if(!user.success||!site.success)return reply(429,{error:'busy'});

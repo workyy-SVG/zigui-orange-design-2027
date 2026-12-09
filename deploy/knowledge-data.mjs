@@ -1,37 +1,39 @@
-// Reviewed project reference material. Never accept replacement context from the browser.
+import '../variety-data.js';
+const catalog=globalThis.orangeVarietyCatalog;
+const periodText=i=>{const v=catalog[i];return v.name+'参考上市期为'+v.time+'。'+v.flavor+'。实际到货以当季供应为准。'};
 export const records = [
   {
     "id": "K1",
     "title": "几月买什么橙？",
-    "text": "春选伦晚，夏看蜜奈，秋看九月红，冬看纽荷尔。伦晚 3—5月 · 蜜奈 5—7月 · 九月红 9—11月 · 纽荷尔 11月—次年1月。2月和8月未被本项目四款代表品种的参考月份覆盖。",
+    "text": catalog.map(v=>v.name+' '+v.time).join(' · ')+'。2月和8月未被本项目四款代表品种的参考月份覆盖。',
     "sourceTitle": "项目四季橙期 · 参考上市期及品种说明",
     "url": "./#data"
   },
   {
     "id": "K2",
     "title": "伦晚什么时候上市？",
-    "text": "伦晚参考上市期为3—5月。晚熟甘醇，蜜香萦绕。月份沿用产业数据智览，实际到货以当季供应为准。",
+    "text": periodText(0),
     "sourceTitle": "项目四季橙期 · 参考上市期及品种说明",
     "url": "./#data"
   },
   {
     "id": "K3",
     "title": "蜜奈什么时候上市？",
-    "text": "蜜奈参考上市期为5—7月。清暑生津，适合夏日鲜食。月份沿用产业数据智览，实际到货以当季供应为准。",
+    "text": periodText(1),
     "sourceTitle": "项目四季橙期 · 参考上市期及品种说明",
     "url": "./#data"
   },
   {
     "id": "K4",
     "title": "九月红什么时候上市？",
-    "text": "九月红参考上市期为9—11月。汁多化渣，脆甜醇厚。月份沿用产业数据智览，实际到货以当季供应为准。",
+    "text": periodText(2),
     "sourceTitle": "项目四季橙期 · 参考上市期及品种说明",
     "url": "./#data"
   },
   {
     "id": "K5",
     "title": "纽荷尔什么时候上市？",
-    "text": "纽荷尔参考上市期为11月—次年1月。橙香馥郁，滋味浓郁。月份沿用产业数据智览，实际到货以当季供应为准。",
+    "text": periodText(3),
     "sourceTitle": "项目四季橙期 · 参考上市期及品种说明",
     "url": "./#data"
   },
@@ -66,7 +68,7 @@ export const records = [
   {
     "id": "K10",
     "title": "四个品种有什么区别？",
-    "text": "先看上市月份，再比较各款风味。伦晚（3—5月）晚熟甘醇，蜜香萦绕；蜜奈（5—7月）清暑生津，适合夏日鲜食；九月红（9—11月）汁多化渣，脆甜醇厚；纽荷尔（11月—次年1月）橙香馥郁，滋味浓郁。",
+    "text": catalog.map(v=>v.name+'（'+v.time+'）'+v.flavor).join('；'),
     "sourceTitle": "项目四季橙期 · 参考上市期及品种说明",
     "url": "./#data"
   },

@@ -33,12 +33,14 @@
   label.after(ideas);
   const resume=document.createElement('button');resume.type='button';resume.textContent='继续查看生成结果';resume.hidden=true;status.after(resume);
   let busy=false,pending=null,count=0;const results=[];
+  const service=window.orangeServiceStatus?.mount({endpoint,host:maker,before:note,label:'AI 生图',fallbackLabel:'使用本地图库',onFallback:()=>document.getElementById('lib').click(),onChange:blocked=>{gen.disabled=busy||!endpoint||blocked;}});
   const messages={free_quota:'免费额度已用完或到期，已停止生成，不会转为付费调用。',free_only_not_ready:'免费生图服务尚未启用或已到期，请联系项目维护者。',busy:'请求较多，请稍后再试。',content:'图片创意未通过内容审核，请调整后重新生成。',generation_failed:'本次生成失败，请调整创意后再试。',invalid_input:'请填写图片创意并检查创作参数。',invalid_task:'任务凭证已失效，请重新生成。',task_expired:'该任务已过期，请重新生成。',not_ready:'生图服务暂未配置完成。',unavailable:'生图服务暂时不可用，请稍后再试。'};
-  function setBusy(value){busy=value;gen.disabled=value||!endpoint;resume.disabled=value;maker.setAttribute('aria-busy',String(value));gen.textContent=value?'正在生成图片…':count?'重新生成图片':'生成 AI 图片';}
+  messages.service_expired='免费生图服务已到期，已暂停新任务。可使用本地图库制作作品；已有任务仍可继续取回。';
+  function setBusy(value){busy=value;gen.disabled=value||!endpoint||Boolean(service?.blocked);resume.disabled=value;maker.setAttribute('aria-busy',String(value));gen.textContent=value?'正在生成图片…':count?'重新生成图片':'生成 AI 图片';}
   function remember(value){pending=value;resume.hidden=!value;try{if(value)sessionStorage.setItem(storageKey,JSON.stringify(value));else sessionStorage.removeItem(storageKey);}catch{}}
   async function request(path,options={}){
     let response;try{response=await fetch(endpoint+path,{...options,credentials:'omit',signal:AbortSignal.timeout(30000)});}catch{throw new Error('网络连接中断。若任务已提交，可继续查看结果；请勿反复生成。');}
-    if(!response.ok){const data=await response.json().catch(()=>({}));const error=new Error(messages[data.error]||'生图服务暂时不可用，请稍后再试。');error.terminal=['invalid_task','task_expired','free_quota'].includes(data.error);throw error;}return response;
+    if(!response.ok){const data=await response.json().catch(()=>({}));if(['service_expired','free_quota','free_only_not_ready','not_ready'].includes(data.error))service?.setState(data.error==='service_expired'?'expired':['free_only_not_ready','not_ready'].includes(data.error)?'not_ready':'free_quota',data);const error=new Error(messages[data.error]||'生图服务暂时不可用，请稍后再试。');error.terminal=['invalid_task','task_expired','free_quota'].includes(data.error);throw error;}return response;
   }
   function showImage(blob,task){
     const objectURL=URL.createObjectURL(blob),entry=document.createElement('div'),preview=document.createElement('button'),image=new Image(),caption=document.createElement('span');
@@ -68,7 +70,7 @@
     }}catch(error){if(error.terminal)remember(null);status.textContent=error.message;}finally{setBusy(false);}
   }
   gen.onclick=async()=>{
-    if(busy||!endpoint)return;
+    if(busy||!endpoint||service?.blocked)return;
     if(pending){status.textContent='已有任务尚未取回，请先点击“继续查看生成结果”。';return;}
     if(!input.value.trim()){input.reportValidity();input.focus();status.textContent='请先输入你想生成的图片创意。';return;}
     if(!navigator.onLine){status.textContent='AI 生图需要联网，请恢复网络后再试。';return;}
