@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-gift-restore-art-1';
+const cacheName = 'zigui-origin-warm-1';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
@@ -30,7 +30,7 @@ const resources = [
   "assets/autumn-icon.webp",
   "assets/winter-icon.webp",
 
-  "season-layers.app.js?v=gift-restore-art-1",
+  "season-layers.app.js?v=origin-warm-1",
   "app.js",
   "studio-atlas/4.webp",
   "studio-atlas/atlas-orange.webp",
@@ -100,6 +100,7 @@ const resources = [
   "knowledge-config.js?v=bailian-1",
   "offline-worker.js",
   "origin-guide.html",
+  "origin-guide.html?v=origin-warm-1",
   "map-config.js",
   "origin-map.js",
   "origin-map.css",
