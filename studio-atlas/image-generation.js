@@ -46,7 +46,7 @@
     let expanded=false;const imageNumber=count;
     preview.onclick=()=>{expanded=!expanded;entry.style.gridColumn=expanded?'1 / -1':'';image.style.aspectRatio=expanded?'auto':task.ratio.replace(':','/');image.style.objectFit='contain';caption.textContent=expanded?'收起预览':'AI 生成图片 '+imageNumber+' · 点击预览';preview.setAttribute('aria-expanded',String(expanded));preview.scrollIntoView({block:'nearest'});};
     const save=document.createElement('button');save.textContent='保存图片';save.onclick=()=>{const a=document.createElement('a');a.href=objectURL;a.download='橙乡AI图片-'+imageNumber+({ 'image/jpeg':'.jpg','image/webp':'.webp'}[blob.type]||'.png');a.click();};
-    entry.append(preview,save);versions.prepend(entry);results.push({entry,objectURL});if(results.length>4){const old=results.shift();old.entry.remove();URL.revokeObjectURL(old.objectURL);}
+    entry.append(preview,save);versions.prepend(entry);window.dispatchEvent(new CustomEvent("orange-studio-generated",{detail:{blob,entry}}));results.push({entry,objectURL});if(results.length>4){const old=results.shift();old.entry.remove();URL.revokeObjectURL(old.objectURL);}
   }
   async function poll(task){
     setBusy(true);status.textContent='任务已提交，正在等待图片生成…';
