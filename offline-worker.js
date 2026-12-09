@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-variety-comics-2';
+const cacheName = 'zigui-orange-theme-1';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
@@ -109,7 +109,7 @@ const resources = [
   "spring/index.html",
   "spring/qr.png",
   "spring/spring.html",
-  "season-layers.style.css?v=gift-lining-1",
+  "season-layers.style.css?v=orange-theme-1",
   "style.css",
   "summer/index.html",
   "summer/qr.png",
