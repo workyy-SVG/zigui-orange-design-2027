@@ -143,7 +143,7 @@ function toggleGift() {
  giftStage.setAttribute('aria-label', opening ? '合上礼盒，拖动可旋转' : '打开礼盒，拖动可旋转');
  // Tilt toward the viewer to show the tray when the lid opens.
  giftAngle = opening ? -19 : 0;
- giftPitch = opening ? 29 : 0;
+ giftPitch = opening ? -29 : 0;
  rotateGift(0);
 }
 giftStage.onpointerdown = e => {
