@@ -166,8 +166,8 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .herotitle{z-index:1;background:linear-gradient(#f2fbff55,transparent 42%);height:100%;pointer-events:none}
 .hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(12px,0)}}
 .hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(9px,0)}}
-.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1310px 385px}@keyframes branch{to{transform:rotate(.38deg)}}
-.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(.95deg)}}
+.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1310px 385px}@keyframes branch{to{transform:rotate(1.85deg)}from{transform:rotate(-.85deg)}}
+.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(2.1deg)}}
 .hero-v2 .ripple{animation:current 4.6s linear infinite}
 @keyframes current{from{transform:translate(65px,-27px)}to{transform:translate(-65px,27px)}}
 @media(prefers-reduced-motion:reduce){.hero-v2 .move,.hero-v2 .ripple{animation:none!important}.hero-v2 .ripple{display:none}}
@@ -185,9 +185,11 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .industry-figures .industry-icon{display:block;width:44px;height:44px;margin:0 auto 5px;color:#11765c}
 .gift-solid .gift-base{background-image:linear-gradient(90deg,#0002,transparent 12%,transparent 88%,#0002);box-shadow:inset 0 0 0 1px #0004;border-radius:0}
 .gift-solid i{outline:1px solid transparent}
-.gift-unboxing{position:relative;overflow:hidden;perspective:850px;border-radius:12px;background:#f7f2e8}
-.gift-unboxing img{display:block;width:100%;height:auto}
-.gift-unboxing-cover{position:absolute;inset:0;background:#f7f2e8;transform-origin:top;animation:gift-reveal .85s ease-in-out both;pointer-events:none}
-.gift-unboxing-cover img{height:100%;object-fit:contain}
-@keyframes gift-reveal{0%,15%{transform:rotateX(0);opacity:1}85%,100%{transform:rotateX(83deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.gift-unboxing-cover{display:none}}
+
+.gift-open .gift-solid{top:28%}
+.gift-solid .gift-lid,.gift-solid .gift-tray{inset:0 0 auto;height:10cqw;transform-origin:top center}
+.gift-solid .gift-lid{transform:translateZ(-5cqw) rotateX(90deg);transition:transform .7s cubic-bezier(.2,.7,.3,1);backface-visibility:visible;outline:1px solid #46351f55}
+.gift-open .gift-solid .gift-lid{transform:translateZ(-5cqw) rotateX(-28deg)}
+.gift-solid .gift-tray{display:grid;grid-template-columns:repeat(6,1fr);gap:2%;align-items:center;padding:0 3%;background:#d7bd8e;transform:translate3d(0,.7cqw,-5cqw) rotateX(90deg);box-shadow:inset 0 0 0 1cqw #8b6940}
+.gift-tray span{width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 27%,#ffda85 0%,#ffad31 36%,#da6d0d 78%,#ac4d08 100%);box-shadow:0 0 0 .55cqw #82603c,0 .5cqw .6cqw #51351880}
+@media(prefers-reduced-motion:reduce){.gift-solid .gift-lid{transition:none}}

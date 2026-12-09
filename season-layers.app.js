@@ -62,9 +62,9 @@ const studio='<iframe loading="lazy" title="橙乡创意工坊" src="studio-atla
 const face=(cls)=>`<div class="boxface ${cls}">${['front','back'].includes(cls)?'<strong>橘颂 · 春橙</strong><small>秭归脐橙　四季鲜礼</small>'+photo(varieties[0].image):''}</div>`;
 const giftPath=(i,part)=>`assets/season-gifts/${i}-${part}.webp`;
 const packaging=`<div class="gift-view"><h1>数字包装体验</h1><div id="packseasons">${varieties.map((v,i)=>`<button data-pack="${i}" aria-pressed="${i===0}">${v.season}·${v.name}</button>`).join('')}</div>
-<header class="gift-heading"><b></b><h2></h2><p></p></header><div id="gift-stage" tabindex="0" role="button" aria-label="打开礼盒，拖动可旋转" aria-haspopup="dialog"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','lid','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}</div><img class="gift-hero" alt="完整礼盒，左右拖动旋转，上下拖动翻看盒顶和盒底" draggable="false"></div>
+<header class="gift-heading"><b></b><h2></h2><p></p></header><div id="gift-stage" tabindex="0" role="button" aria-label="打开礼盒，拖动可旋转" aria-expanded="false"><img class="gift-scene" alt=""><div class="gift-solid">${['front','back','left','right','base'].map(f=>`<i class="gift-${f}"></i>`).join('')}<i class="gift-tray" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></i><i class="gift-lid" aria-hidden="true"></i></div><img class="gift-hero" alt="完整礼盒，左右拖动旋转，上下拖动翻看盒顶和盒底" draggable="false"></div>
 <div class="gift-guide">
-<p>轻点开盒 · 左右拖动旋转 · 上下拖动翻看</p>
+<p>轻点开合 · 左右拖动旋转 · 上下拖动翻看</p>
 <section><h2>六面展示</h2><a class="hd-link" data-hd="views" target="_blank" rel="noopener"><img alt="礼盒正面、背面、侧面、顶面和底面"></a></section>
 <section><h2>结构分解</h2><a class="hd-link" data-hd="assembly" target="_blank" rel="noopener"><img alt="分层展示盒盖、缓冲层、橙果、内托和盒身"></a><p>由上至下：盒盖、防护缓冲层、秭归脐橙、定制果托、盒身。</p></section>
 <section><h2>包装组合展示</h2><a class="hd-link" data-hd="boxes" target="_blank" rel="noopener"><img alt="闭合礼盒、开盒与果托"></a><a class="hd-link" data-hd="bag" target="_blank" rel="noopener"><img alt="配套手提礼袋"></a><a class="hd-board" target="_blank" rel="noopener">查看四季包装中的本季 4K 总览 ↗</a></section>
@@ -110,11 +110,15 @@ const giftStage=$('#gift-stage');
 function rotateGift(delta, vertical=0){
  giftPitch=(giftPitch+vertical)%360;
  giftAngle=(giftAngle+delta)%360;
- giftStage.classList.toggle('turned',Math.abs(giftAngle)+Math.abs(giftPitch)>0.01);
+ giftStage.classList.toggle('turned',giftStage.classList.contains('gift-open') || Math.abs(giftAngle)+Math.abs(giftPitch)>0.01);
  $('.gift-solid').style.transform=`rotateX(${giftPitch-3}deg) rotateY(${giftAngle+12}deg)`;
 }
 function selectGift(i){
- pack=i;giftAngle=0;giftPitch=0;rotateGift(0);
+ pack=i;
+ giftStage.classList.remove('gift-open');
+ giftStage.setAttribute('aria-expanded','false');
+ giftStage.setAttribute('aria-label','打开礼盒，拖动可旋转');
+ giftAngle=0;giftPitch=0;rotateGift(0);
  const view=$('.gift-view');
  view.style.setProperty('--gift-color',['#52623a','#147884','#a34f17','#8f2525'][i]);
  for(const part of ['front','side','right','back','lid','base'])view.style.setProperty('--gift-'+part,`url("${giftPath(i,part)}")`);
@@ -132,10 +136,15 @@ function selectGift(i){
  document.querySelectorAll('[data-pack]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.pack)===i));
 }
 document.querySelectorAll('[data-pack]').forEach(b=>b.onclick=()=>selectGift(Number(b.dataset.pack)));
-function openGift() {
- const name = varieties[pack].name;
- const inside = giftPath(pack,'detail');
- modal(`<h2>${name} · 礼盒内部</h2><div class="gift-unboxing"><img src="${inside}" alt="${name}礼盒开盒实图与内托细节"><div class="gift-unboxing-cover" aria-hidden="true"><img src="${giftPath(pack,'front')}" alt=""></div></div><p><a href="${inside}" target="_blank" rel="noopener">查看开盒大图</a> · <a href="assets/gift-hd/${pack}-assembly.webp" target="_blank" rel="noopener">查看内部结构分解</a></p>`);
+function toggleGift() {
+ const opening = !giftStage.classList.contains('gift-open');
+ giftStage.classList.toggle('gift-open', opening);
+ giftStage.setAttribute('aria-expanded', String(opening));
+ giftStage.setAttribute('aria-label', opening ? '合上礼盒，拖动可旋转' : '打开礼盒，拖动可旋转');
+ // Tilt toward the viewer to show the tray when the lid opens.
+ giftAngle = opening ? -19 : 0;
+ giftPitch = opening ? 29 : 0;
+ rotateGift(0);
 }
 giftStage.onpointerdown = e => {
  if (!e.isPrimary || e.button !== 0 || giftPointer) return;
@@ -155,15 +164,15 @@ giftStage.onpointerup = e => {
  if (giftPointer?.id !== e.pointerId) return;
  const tapped = !giftPointer.dragged && Math.hypot(e.clientX-giftPointer.x,e.clientY-giftPointer.y)<7;
  giftPointer = null;
- if (tapped) openGift();
+ if (tapped) toggleGift();
 };
 giftStage.onpointercancel = giftStage.onlostpointercapture = () => giftPointer = null;
 giftStage.onkeydown = e => {
- if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) openGift(); }
+ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) toggleGift(); }
 };
 $('#rotate').onclick=()=>{giftStage.scrollIntoView({block:'center'});rotateGift(90)};
 $('#archive').onclick=()=>showVariety(pack);
-$('#details').onclick=openGift;
+$('#details').onclick=toggleGift;
 selectGift(0);
 restoreRoute();
 
