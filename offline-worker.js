@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-orange-wheel-v2';
+const cacheName = 'zigui-orange-wheel-v3';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
@@ -123,7 +123,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key =>
-    /^(zigui-origin-|zigui-app-)/.test(key) && key !== cacheName
+    /^(zigui-origin-|zigui-app-|zigui-orange-wheel-)/.test(key) && key !== cacheName
   ).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
