@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-orange-wheel-v3';
+const cacheName = 'zigui-orange-wheel-v4';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
@@ -30,7 +30,7 @@ const resources = [
   "assets/autumn-icon.webp",
   "assets/winter-icon.webp",
 
-  "season-layers.app.js?v=hero-motion-1",
+  "season-layers.app.js?v=hero-motion-2",
   "app.js",
   "studio-atlas/4.webp",
   "studio-atlas/atlas-orange.webp",
@@ -105,7 +105,7 @@ const resources = [
   "spring/index.html",
   "spring/qr.png",
   "spring/spring.html",
-  "season-layers.style.css?v=hero-motion-1",
+  "season-layers.style.css?v=hero-motion-2",
   "style.css",
   "summer/index.html",
   "summer/qr.png",

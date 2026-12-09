@@ -161,93 +161,14 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .gift-guide .hd-link{display:block;margin:.6rem 0}.gift-guide .hd-link img{display:block;width:100%;height:auto}.hd-board{display:block;text-align:center;color:var(--gift-color);padding:1em}
 
 
-/* 首页主视觉：微风、云影与江面光纹 */
-.hero {
-  isolation: isolate;
-  overflow: hidden;
-  background-size: 102% 102%;
-  background-position: 49% 50%;
-  animation: hero-scene-drift 26s ease-in-out infinite alternate;
-}
-.hero-motion {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.hero-clouds,
-.hero-river,
-.hero-orchard-light {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
-.hero-clouds {
-  top: 2%;
-  left: -28%;
-  width: 86%;
-  height: 31%;
-  opacity: .54;
-  filter: blur(12px);
-  background:
-    radial-gradient(ellipse at 20% 68%, #fff 0 12%, transparent 34%),
-    radial-gradient(ellipse at 46% 48%, #fff 0 16%, transparent 38%),
-    radial-gradient(ellipse at 73% 67%, #f9fdff 0 13%, transparent 35%);
-  animation: hero-cloud-drift 34s linear infinite alternate;
-}
-.hero-river {
-  left: -18%;
-  bottom: 16%;
-  width: 86%;
-  height: 23%;
-  opacity: .48;
-  transform: rotate(-8deg);
-  background: repeating-linear-gradient(
-    177deg,
-    transparent 0 13px,
-    #e9fbff8c 14px 16px,
-    transparent 17px 27px
-  );
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 23%, #000 78%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 23%, #000 78%, transparent);
-  animation: hero-river-flow 9s ease-in-out infinite;
-}
-.hero-orchard-light {
-  top: 39%;
-  right: -9%;
-  width: 55%;
-  height: 47%;
-  border-radius: 50%;
-  opacity: .32;
-  mix-blend-mode: screen;
-  background:
-    radial-gradient(ellipse at 48% 55%, #fff6c080 0 18%, transparent 56%),
-    radial-gradient(ellipse at 68% 25%, #efffbd66 0 12%, transparent 42%);
-  animation: hero-orchard-breeze 7s ease-in-out infinite;
-}
-.herotitle { z-index: 2; }
-@keyframes hero-scene-drift {
-  from { background-position: 49% 50%; }
-  to { background-position: 51% 50%; }
-}
-@keyframes hero-cloud-drift {
-  from { transform: translateX(-2%); }
-  to { transform: translateX(30%); }
-}
-@keyframes hero-river-flow {
-  0%, 100% { background-position: 0 0; opacity: .34; }
-  50% { background-position: 30px 0; opacity: .55; }
-}
-@keyframes hero-orchard-breeze {
-  0%, 100% { transform: translate(0, 0) rotate(-1deg); opacity: .22; }
-  50% { transform: translate(-3px, 2px) rotate(1deg); opacity: .4; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero,
-  .hero-clouds,
-  .hero-river,
-  .hero-orchard-light {
-    animation: none !important;
-  }
-}
+.hero{overflow:hidden}
+.hero-v2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.herotitle{z-index:1;background:linear-gradient(#f2fbff55,transparent 42%);height:100%;pointer-events:none}
+.hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(72px,8px)}}
+.hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(49px,3px)}}
+.hero-v2 #river .move{animation:river 3.3s ease-in-out infinite alternate;transform-origin:center}@keyframes river{to{transform:translate(-35px,11px)}}
+.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1430px 270px}@keyframes branch{to{transform:rotate(3.2deg)}}
+.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(4.5deg)}}
+.hero-v2 .ripple{animation:current 3s linear infinite}
+@keyframes current{from{transform:translate(65px,-27px)}to{transform:translate(-65px,27px)}}
+@media(prefers-reduced-motion:reduce){.hero-v2 .move,.hero-v2 .ripple{animation:none!important}.hero-v2 .ripple{display:none}}
