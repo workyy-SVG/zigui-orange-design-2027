@@ -172,3 +172,13 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .hero-v2 .ripple{animation:current 3s linear infinite}
 @keyframes current{from{transform:translate(65px,-27px)}to{transform:translate(-65px,27px)}}
 @media(prefers-reduced-motion:reduce){.hero-v2 .move,.hero-v2 .ripple{animation:none!important}.hero-v2 .ripple{display:none}}
+
+#datatabs button{font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap}
+#weather-heading{font-size:20px;font-weight:700;line-height:1.25}
+#zc-view-buttons button{font-size:16px;font-weight:700;line-height:1.25;white-space:nowrap}
+.season-ring-fit .content{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+.season-ring-fit .pagehead{flex:none;padding:clamp(9px,2vh,17px) 12px 10px}
+.season-ring-fit .pad{display:flex;flex:1;min-height:0;flex-direction:column;padding-bottom:7px}
+.season-ring-fit #datatabs{flex:none;margin-bottom:7px}
+.season-ring-fit #dataview{flex:1;min-height:0}
+@media(max-height:620px){.season-ring-fit .step-navigation{display:none}.season-ring-fit .pagehead{padding:7px 12px}.season-ring-fit .pagehead h2{font-size:22px}}

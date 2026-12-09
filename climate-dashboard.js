@@ -45,33 +45,32 @@ const format = n => Number(n.toFixed(2)).toString();
 const rect=(x,y,w,h,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${extra}/>`;
 const label=(x,y,s,anchor='start')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
 const boxData = temperatureSummary;
-function terrain(w, angle) {
-  const grid=elevationGrid, n=grid.length-1;
-  const a=angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
-  const scale=Math.min(w*.66,480);
-  const project=(i,j,z)=>{
-    const x=i/n-.5,y=j/n-.5;
-    return [w/2+(x*c-y*s)*scale,192+(x*s+y*c)*scale*.48-z*.068];
-  };
-  const triangles=[];
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-    const v=[[i,j,grid[j][i]],[i+1,j,grid[j][i+1]],[i+1,j+1,grid[j+1][i+1]],[i,j+1,grid[j+1][i]]];
-    for(const picks of [[0,1,2],[0,2,3]]){
-      const pts=picks.map(k=>v[k]), z=pts.reduce((t,p)=>t+p[2],0)/3;
-      const slope=(v[2][2]-v[0][2]), steep=Math.abs(v[1][2]-v[0][2])+Math.abs(v[3][2]-v[0][2]);
-      const shade=Math.max(-16,Math.min(17,-slope*.13));
-      const fill=z<173?'#488e94':steep>85?`hsl(38 16% ${53+shade}%)`:z>830?`hsl(38 25% ${43+shade}%)`:`hsl(${101+Math.min(18,z/35)} 23% ${38+shade}%)`;
-      const depth=pts.reduce((t,p)=>t+(p[0]/n-.5)*s+(p[1]/n-.5)*c,0);
-      triangles.push({depth,fill,points:pts.map(p=>project(...p).map(x=>x.toFixed(1)).join(',')).join(' ')});
+
+const demoTerrain = document.createElement('div');
+demoTerrain.hidden = true;
+q('plot').after(demoTerrain);
+let terrainFrame;
+function syncTerrainWeather() {
+  terrainFrame?.contentWindow?.postMessage({
+    channel:'zigui-demo-host', weather:{
+      year:q('year').value, month:q('month').value, metric:q('metric').value
     }
+  }, location.origin);
+}
+function showDemoTerrain() {
+  if (!terrainFrame.isConnected) return;
+  syncTerrainWeather();
+}
+function mountDemoTerrain() {
+  if (!terrainFrame) {
+    terrainFrame = window.ziguiDemo.mount(demoTerrain, 'terrain', weather => {
+      if (years.includes(Number(weather.year))) q('year').value = String(Number(weather.year));
+      if (months.includes(Number(weather.month))) q('month').value = String(Number(weather.month));
+      if (['temperature','rain'].includes(weather.metric)) q('metric').value = weather.metric;
+    });
+    terrainFrame.addEventListener('load', showDemoTerrain);
   }
-  triangles.sort((a,b)=>a.depth-b.depth);
-  const markerI=n*(111.00-110.72)/.45;
-  const markerJ=n*(31.03-30.75)/.4;
-  const point=project(markerI,markerJ,grid[Math.round(markerJ)][Math.round(markerI)]);
-  return triangles.map(t=>`<polygon points="${t.points}" fill="${t.fill}" stroke="${t.fill}" stroke-width=".55"/>`).join('')+
-    `<line x1="${point[0]}" y1="${point[1]}" x2="${point[0]}" y2="${point[1]-21}" stroke="#d07c36" stroke-width="2"/><circle cx="${point[0]}" cy="${point[1]-22}" r="5" fill="#e9a04e" stroke="white"/>`+
-    label(w/2,294,'橙色标记 · ERA5 网格中心','middle');
+  syncTerrainWeather();
 }
 function statistics(w,year) {
   let marks='';
@@ -115,8 +114,29 @@ function temperatureBoxes(w,month,year) {
   return marks;
 }
 
+
+const heatStops = [[238,245,252],[130,178,217],[20,61,109]];
+function heatFill(value, low, high) {
+  const intensity = high === low ? 0 : Math.min(1, Math.max(0, (value - low) / (high - low)));
+  const start = intensity < .5 ? 0 : 1;
+  const blend = intensity * 2 - start;
+  const channels = heatStops[start].map((channel, i) =>
+    Math.round(channel + (heatStops[start + 1][i] - channel) * blend));
+  return 'rgb(' + channels.join(',') + ')';
+}
+const heatRamp = '<defs><linearGradient id="zc-heat-ramp">' +
+  heatStops.map((rgb,i)=>'<stop offset="'+(i*50)+'%" stop-color="rgb('+rgb.join(',')+')"/>').join('') +
+  '</linearGradient></defs>';
+
 function draw() {
  const mode=activeView, key=q('metric').value;
+ const isTerrain = mode === '3d';
+ root.classList.toggle('demo-terrain-active', isTerrain);
+ demoTerrain.hidden = !isTerrain;
+ if (isTerrain) {
+   mountDemoTerrain();
+   return;
+ }
  const year=+q('year').value, month=+q('month').value;
  const unit=key==='rain'?'mm':'℃', metric=key==='rain'?'累计降水':'平均气温';
  const baseline=months.map(m=>data.filter(r=>r.month===m).reduce((s,r)=>s+r[key],0)/6);
@@ -130,7 +150,8 @@ function draw() {
  const h=mode==='stats'?535:mode==='3d'?310:245;
  const ink='#074957', neutral='#bfd4d6';
  const attr=r=>`data-cell="${r.year}-${r.month}" data-tooltip="${r.year}年${r.month}月 · ${format(value(r))} ${unit}"`;
- const color=v=>mode==='delta'? `hsl(${v<0?206:24} 72% ${94-52*Math.abs(v)/ref}%)`:`hsl(166 60% ${93-55*v/ref}%)`;
+ const low = mode==='heat' ? Math.min(...data.map(r=>r[key])) : 0;
+ const color=v=>mode==='delta'? `hsl(${v<0?206:24} 72% ${94-52*Math.abs(v)/ref}%)`:heatFill(v,low,ref);
  q('angle-label').style.display=mode==='3d'?'':'none';
  q('plot').style.touchAction=mode==='3d'?'none':'';
  q('plot').style.cursor=mode==='3d'?'grab':'';
@@ -141,14 +162,13 @@ function draw() {
    const step=(w-60)/12;
    for(const r of data){
      const x=47+(r.month-1)*step,y=27+(r.year-2020)*29;
-     marks+=rect(x,y,step-2,25,color(value(r)),attr(r)+(selected(r)?` stroke="${ink}" stroke-width="2"`:''));
+     marks+=rect(x,y,step-2,25,color(value(r)),attr(r)+(selected(r)?` stroke="${mode==='heat'?'#c6531d':ink}" stroke-width="${mode==='heat'?'1.5':'2'}"`:''));
    }
    for(const m of months) marks+=label(47+(m-.5)*step,18,m,'middle');
    years.forEach((y,i)=>{marks+=label(39,44+i*29,y,'end')});
    marks+=label(w-12,238,'月份','end');
-   marks+=label(47,222,mode==='delta'?'蓝：低于基准　橙：高于基准':'浅：数值较低　深：数值较高');
- } else if(mode==='3d'){
-   marks=terrain(w,+q('angle').value);
+   marks+=mode==='delta' ? label(47,222,'蓝：低于基准　橙：高于基准') :
+     heatRamp + label(47,224,'较低') + rect(73,214,71,9,'url(#zc-heat-ramp)',' rx="3"') + label(150,224,'较高');
  } else if(mode==='stats'){
    const result=statistics(w,year);
    marks=result.marks;
@@ -195,18 +215,6 @@ q('plot').addEventListener('click',e=>{
  const [y,m]=cell.dataset.cell.split('-');
  q('year').value=y; q('month').value=m; draw();
 });
-let drag;
-q('plot').addEventListener('pointerdown',event=>{
- if(activeView!=='3d')return;
- drag={x:event.clientX,angle:Number(q('angle').value)};
- q('plot').setPointerCapture(event.pointerId);
-});
-q('plot').addEventListener('pointermove',event=>{
- if(!drag)return;
- q('angle').value=Math.max(-180,Math.min(180,drag.angle+(event.clientX-drag.x)*.6));
- draw();
-});
-for(const event of ['pointerup','pointercancel','lostpointercapture'])q('plot').addEventListener(event,()=>{drag=null;});
 let lastWidth=0;
 const observer=new ResizeObserver(([entry])=>{const width=Math.floor(entry.contentRect.width);if(width!==lastWidth){lastWidth=width;draw();}});
 observer.observe(q('plot'));

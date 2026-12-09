@@ -5,7 +5,7 @@ const weatherUrl = 'https://archive-api.open-meteo.com/v1/archive?latitude=30.82
 $('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与物候资料</h3>
 <div class="evidence-switch" role="group" aria-label="选择产业资料">
 <button type="button" data-evidence="industry" aria-pressed="true">县域产业规模</button>
-<button type="button" data-evidence="growth" aria-pressed="false">伦晚生长过程</button>
+<button type="button" data-evidence="growth" aria-pressed="false">四季生长资料</button>
 <button type="button" data-evidence="feedback" aria-pressed="false">消费者反馈</button>
 </div>
 <div id="evidence-industry" class="evidence-panel">
@@ -16,16 +16,9 @@ $('#evidence').innerHTML = `<section class="card research"><h3>秭归产业与�
 </dl>
 <a href="${industryUrl}">湖北省农业农村厅，2025 年 2 月 12 日</a>
 </div>
-<div id="evidence-growth" class="evidence-panel" hidden>
-<ol class="growth-stages">
-<li><strong>3 月</strong>开花</li>
-<li><strong>9 月初</strong>果实转黄</li>
-<li><strong>次年 3 月</strong>果实成熟</li>
-</ol>
-<p>湖北省农业农村厅转载报道所载的参考物候，具体时间因果园和年份而异。</p>
-<a href="https://nyt.hubei.gov.cn/bmdt/yw/mtksn/202205/t20220512_4124708.shtml">阅读报道《大器晚“橙”分外甜》</a>
-</div>
+<div id="evidence-growth" class="evidence-panel" hidden></div>
 <div id="evidence-feedback" class="evidence-panel" hidden><h4>直播消费问卷 · 147 份有效问卷</h4><p><label>最信任主播推荐 · <strong>67.35%</strong><br><meter min="0" max="100" value="67.35" style="width:100%"></meter></label></p><p><label>报告称存在从众心理 · <strong>63.27%</strong><br><meter min="0" max="100" value="63.27" style="width:100%"></meter></label></p><p><label>限时促销话术影响力 · <strong>34.69%</strong><br><meter min="0" max="100" value="34.69" style="width:100%"></meter></label></p><p>对象为农产品直播观众。三个指标来自同一份调查，各自独立。</p><p><a href="https://jr.whxy.edu.cn/info/1072/9356.htm">查看武汉学院调研报道</a></p><h4>平台口碑摘要</h4><dl><dt><strong>伦晚</strong></dt><dd>到货新鲜、汁水较足；同箱果实大小有差异</dd><dt><strong>九月红</strong></dt><dd>皮薄多汁；有买家觉得果实偏小</dd><dt><strong>纽荷尔</strong></dt><dd>部分规格反馈新鲜、甜度合适；也有果肉偏干或大小不齐的反馈</dd></dl><p>平台未披露逐条评论和样本量。<a href="https://dir.jd.com/guide/jd-geo-guide-zi-gui-qi-cheng-v1">查看京东消费决策中心原文</a></p></div></section>`;
+window.ziguiDemo.mount(document.getElementById('evidence-growth'), 'growth');
 const evidenceButtons = document.querySelectorAll('[data-evidence]');
 evidenceButtons.forEach(button => {
   button.onclick = () => {

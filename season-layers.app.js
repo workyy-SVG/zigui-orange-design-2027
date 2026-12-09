@@ -54,7 +54,7 @@ const home = `<div class="hero"><svg class="hero-v2" focusable="false" viewBox="
     <div class="feature-menu home-directory">${titles.slice(1).map((_, i) => directoryButton(i + 1, false, 0)).join('')}</div>
   </section>
 </div>`;
-const data=head('产业数据智览','读懂四时物候，发现橙乡之美')+`<div class="pad"><div class="tabs" id="datatabs"><button class="active" data-tab="0">时序橙期</button><button data-tab="1">品种对比</button><button data-tab="2">气象与物候</button></div><div id="dataview"></div><div id="climate-tab" hidden></div><div id="evidence"></div></div>`;
+const data=head('产业数据智览','读懂四时物候，发现橙乡之美')+`<div class="pad"><div class="tabs" id="datatabs"><button class="active" data-tab="0">时序橙期</button><button data-tab="1">品种对比</button><button data-tab="2">气象与物候</button></div><div id="dataview"></div><div id="climate-tab" hidden></div><div id="evidence" hidden></div></div>`;
 const map = '<iframe loading="lazy" title="橙源寻踪 · 产区地图与鲜橙流程" src="origin-guide.html?v=reliability-1" style="display:block;width:100%;height:100vh;border:0"></iframe>';
 const chat=`<div class="pagehead knowledge-hero"><h2>问橙知识助手</h2><p>从四季橙期，到屈原与《橘颂》</p></div>`+`<div id="knowledge-guide"><aside class="knowledge-panel"><h2>按主题找问题</h2><div class="tabs" aria-label="主题"></div></aside><section class="knowledge-panel"><label for="q"><b>你想了解什么？</b></label><form><div class="question-entry"><input id="q" maxlength="160" required placeholder="输入问题或从右侧选择"><details class="suggestions"><summary aria-label="选择当前主题的常见问题"></summary><div class="suggestion-list"></div></details></div><button class="send">提问</button></form><div id="knowledge-result" tabindex="-1" aria-live="polite"></div></section></div>`;
 const recommend='<div id="selection-guide"></div>';
@@ -90,7 +90,7 @@ function openMenu() {
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go!==undefined)go(+b.dataset.go);if(b.dataset.variety!==undefined)showVariety(+b.dataset.variety);if(b.dataset.menuPage!==undefined){$('#modal').close();go(+b.dataset.menuPage)}if(b.classList.contains('menu')||b.hasAttribute('data-more'))openMenu();});
 function showVariety(i){let v=varieties[i];modal(`<h2>${v.season} · ${v.name}</h2>${photo(v.image,'','max-height:350px')}<p>上市参考：${v.time}<br>${v.flavor}</p><p class="caption">资料：专项赛赛事策略单。图片为季节场景配图。</p>${packageLabel(i)}`)}
-function dataTab(i){document.querySelectorAll('#datatabs button').forEach((b,n)=>b.classList.toggle('active',n===i));const view = $('#dataview'); view.replaceChildren(); $('#climate-tab').hidden = i !== 2; if (i === 0) mountSeasonRing(view, varieties); if(i===1)mountVarietyCompare(view,varieties);}
+function dataTab(i){document.querySelectorAll('#datatabs button').forEach((b,n)=>b.classList.toggle('active',n===i));const view = $('#dataview'); view.closest('.app-page').classList.toggle('season-ring-fit', i === 0); view.replaceChildren(); $('#climate-tab').hidden = i !== 2; $('#evidence').hidden = i !== 1; if (i === 0) mountSeasonRing(view, varieties); if(i===1)mountVarietyCompare(view,varieties);}
 $('#datatabs').onclick=e=>{if(e.target.dataset.tab!==undefined)dataTab(+e.target.dataset.tab)};const initialDataView=new URLSearchParams(location.search).get('view');
 dataTab(initialDataView==='climate'?2:initialDataView==='varieties'?1:0);
 let theme=0,generatedTheme=0;const themes=[['orchard-photo','山水橙乡','一江清水，满山橙香'],['summer-minai-v2','四季丰收','四时有鲜橙，一橙知秭归'],['studio-drink','夏日鲜饮','一杯鲜橙，满桌夏意'],['winter-newhall-cut-v2','枝头橙香','一树青叶，一枝金橙']];
