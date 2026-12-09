@@ -46,7 +46,7 @@ function stepNavigation(index) {
   </nav>`;
 }
 
-const home = `<div class="hero"><div class="herotitle"><h2>橘颂数绘 · 智绘橙乡</h2><p>三峡橙乡 · 屈子故里 · 四季鲜橙</p></div></div>
+const home = `<div class="hero"><div class="hero-motion" aria-hidden="true"><span class="hero-clouds"></span><span class="hero-river"></span><span class="hero-orchard-light"></span></div><div class="herotitle"><h2>橘颂数绘 · 智绘橙乡</h2><p>三峡橙乡 · 屈子故里 · 四季鲜橙</p></div></div>
 <div class="home-lower">
   <button class="explore-start" data-go="1">开始探索 · 查看四季上市时间 <b>→</b></button>
   <h3 class="sectionlabel">— 四季橙历 —</h3><div class="season-grid">${seasons()}</div>
