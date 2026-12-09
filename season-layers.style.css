@@ -186,10 +186,14 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .gift-solid .gift-base{background-image:linear-gradient(90deg,#0002,transparent 12%,transparent 88%,#0002);box-shadow:inset 0 0 0 1px #0004;border-radius:0}
 .gift-solid i{outline:1px solid transparent}
 
-.gift-open .gift-solid{top:28%}
-.gift-solid .gift-lid,.gift-solid .gift-tray{inset:0 0 auto;height:10cqw;transform-origin:top center}
-.gift-solid .gift-lid{transform:translateZ(-5cqw) rotateX(90deg);transition:transform .7s cubic-bezier(.2,.7,.3,1);backface-visibility:visible;outline:1px solid #46351f55}
-.gift-open .gift-solid .gift-lid{transform:translateZ(-5cqw) rotateX(155deg)}
-.gift-solid .gift-tray{display:grid;grid-template-columns:repeat(6,1fr);gap:2%;align-items:center;padding:0 3%;background:#d7bd8e;transform:translate3d(0,.7cqw,-5cqw) rotateX(90deg);box-shadow:inset 0 0 0 1cqw #8b6940}
-.gift-tray span{width:88%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 27%,#ffda85 0%,#ffad31 36%,#da6d0d 78%,#ac4d08 100%);box-shadow:0 0 0 .55cqw #82603c,0 .5cqw .6cqw #51351880}
-@media(prefers-reduced-motion:reduce){.gift-solid .gift-lid{transition:none}}
+.gift-solid .gift-lid{inset:0 0 auto;height:10cqw;transform-origin:top center;transform:translateZ(-5cqw) rotateX(90deg)}
+.gift-solid .gift-inside{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(4.8cqw);background:#513c23;visibility:hidden}
+.gift-open .gift-inside{visibility:visible}
+.gift-solid .gift-door{inset:0 auto 0 0;width:50%;background-image:var(--gift-front);background-size:200% 100%;transform:translateZ(5cqw);transform-origin:left center;backface-visibility:visible;transition:transform .72s cubic-bezier(.2,.7,.3,1)}
+.gift-solid .gift-door-right{left:50%;background-position:right center;transform-origin:right center}
+.gift-open .gift-door-left{transform:translateZ(5cqw) rotateY(-105deg)}
+.gift-open .gift-door-right{transform:translateZ(5cqw) rotateY(105deg)}
+.gift-open .gift-solid{left:23%;width:54%}
+.gift-open .gift-left{transform:rotateY(-90deg) translateZ(27cqw)}
+.gift-open .gift-right{transform:rotateY(90deg) translateZ(27cqw)}
+@media(prefers-reduced-motion:reduce){.gift-solid .gift-door{transition:none}}
