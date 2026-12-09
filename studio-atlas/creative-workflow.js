@@ -17,6 +17,7 @@ function show(n){if(n>0&&!selected.length)return;step=n;pick.hidden=n!==0;oldEdi
 flow.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(Number(b.dataset.step)));
 function choices(host,values,get,set){values.forEach(v=>{const b=button(v,()=>{set(v);host.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.textContent===get())));draw()});b.setAttribute('aria-pressed',String(v===get()));host.append(b)})}
 choices($('.format-options'),['明信片','朋友圈拼图','祝福卡','主题海报'],()=>type,v=>{type=v;ratio=v==='朋友圈拼图'?'1:1':v==='祝福卡'||v==='主题海报'?'3:4':'3:2';$('#work-ratio').value=ratio;layout=v==='朋友圈拼图'?'多图拼贴':'图文并排'});
+$('.format-options').querySelectorAll('button').forEach((b,i)=>{const image=document.createElement('span');image.className='format-preview format-preview-'+i;image.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='format-label';label.textContent=b.textContent;b.replaceChildren(image,label);});
 choices($('.layout-options'),['图文并排','上图下文','多图拼贴'],()=>layout,v=>layout=v);
 choices($('.palette-options'),['米白青绿','浅蓝橙香','暖橙奶油'],()=>palette,v=>palette=v);
 choices($('.decor-options'),['邮戳','叶片','无装饰'],()=>decor,v=>decor=v);
