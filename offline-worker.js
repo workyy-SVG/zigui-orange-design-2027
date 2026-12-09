@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-app-citrus-art-20261209-1';
+const cacheName = 'zigui-app-citrus-art-20261209-2';
 const resources = [
   "citrus-heroes.css",
   "assets/citrus-art-heroes-v1.png",
@@ -32,12 +32,12 @@ const resources = [
   "assets/autumn-icon.webp",
   "assets/winter-icon.webp",
 
-  "season-layers.app.js?v=studio-warm-1",
+  "season-layers.app.js?v=citrus-art-1",
   "app.js",
   "studio-atlas/4.webp",
   "studio-atlas/atlas-orange.webp",
   "studio-atlas/index.html",
-  "studio-atlas/index.html?v=studio-warm-1",
+  "studio-atlas/index.html?v=citrus-art-1",
   "studio-atlas/image-config.js",
   "studio-atlas/image-generation.js",
   "studio-atlas/misty-orchard-atlas.webp",
