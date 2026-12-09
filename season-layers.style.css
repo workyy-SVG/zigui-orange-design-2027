@@ -166,8 +166,6 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .herotitle{z-index:1;background:linear-gradient(#f2fbff55,transparent 42%);height:100%;pointer-events:none}
 .hero-v2 #cloud .move{animation:cloud 8s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud{to{transform:translate(12px,0)}}
 .hero-v2 #cloud2 .move{animation:cloud2 7s ease-in-out infinite alternate;transform-origin:center}@keyframes cloud2{to{transform:translate(9px,0)}}
-.hero-v2 #branch .move{animation:branch 3.6s ease-in-out infinite alternate;transform-origin:1310px 385px}@keyframes branch{to{transform:rotate(1.85deg)}from{transform:rotate(-.85deg)}}
-.hero-v2 #leaf .move{animation:leaf 2.5s ease-in-out infinite alternate;transform-origin:1280px 330px}@keyframes leaf{to{transform:rotate(2.1deg)}}
 .hero-v2 .ripple{animation:current 4.6s linear infinite}
 @keyframes current{from{transform:translate(65px,-27px)}to{transform:translate(-65px,27px)}}
 @media(prefers-reduced-motion:reduce){.hero-v2 .move,.hero-v2 .ripple{animation:none!important}.hero-v2 .ripple{display:none}}
@@ -197,3 +195,11 @@ html,body{height:100%;height:100dvh;min-height:0;overflow:hidden}body{background
 .gift-open .gift-left{transform:rotateY(-90deg) translateZ(27cqw)}
 .gift-open .gift-right{transform:rotateY(90deg) translateZ(27cqw)}
 @media(prefers-reduced-motion:reduce){.gift-solid .gift-door{transition:none}}
+
+.hero-branch-sway{transform-origin:1448px 76px;animation:hero-branch-sway 5.8s ease-in-out infinite}
+@keyframes hero-branch-sway{
+  0%,100%{transform:rotate(0)}
+  38%{transform:rotate(1deg)}
+  70%{transform:rotate(.36deg)}
+}
+@media(prefers-reduced-motion:reduce){.hero-branch-sway{animation:none}}
