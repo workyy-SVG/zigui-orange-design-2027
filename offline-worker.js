@@ -1,5 +1,5 @@
 // Increment this version whenever a precached resource changes.
-const cacheName = 'zigui-variety-comics-1';
+const cacheName = 'zigui-variety-comics-2';
 const resources = [
   "assets/gift-hd/0-4k.webp",
   "assets/gift-hd/0-assembly.webp",
