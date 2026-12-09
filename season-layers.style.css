@@ -272,3 +272,9 @@ body { background-color:#e9eee5; }
 }
 .gift-solid .gift-lid::after{content:"";position:absolute;top:12%;bottom:12%;left:50%;border-left:1px solid #987f4a70}
 .gift-lid-name,.gift-lid-mark{flex:0 1 36%;text-align:center}
+
+/* Keep the season ring readable on short mobile screens; allow vertical scrolling. */
+.season-ring-fit .content{display:block;overflow-y:auto;padding-bottom:14px}
+.season-ring-fit .pad{display:block;min-height:0;padding:0 8px 16px}
+.season-ring-fit #datatabs{margin:0 8px 10px}
+.season-ring-fit #dataview{min-height:0}

@@ -6,6 +6,50 @@ function mountSeasonRing(root) {
 
 shadow.querySelector('style').textContent += ":host{height:100%}\nmain{height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;row-gap:clamp(4px,1vh,9px);padding:clamp(9px,2vh,20px)}\nh1{font-size:clamp(19px,3.2vh,28px);line-height:1.15}\np{margin:0;line-height:1.25;font-size:clamp(12px,2vh,14px)}\nsvg{width:100%;height:100%;min-height:0}\nfooter{font-size:clamp(12px,1.95vh,14px);gap:5px}\nfooter button{min-width:0;min-height:32px;padding:5px 7px;line-height:1.15}\n@media(orientation:landscape) and (max-height:550px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);column-gap:9px}svg{grid-area:1/1/4/2}h1,p,footer{grid-column:2}footer{align-self:end}}";
 
+// Size the chart by width rather than squeezing it into leftover viewport height.
+shadow.querySelector('style').textContent += `
+:host{height:auto}
+main{height:auto;display:block;width:100%;max-width:600px;padding:12px 8px 16px}
+h1{font-size:24px;line-height:1.3;margin:0}
+p{font-size:14px;line-height:1.6;margin:8px 0 10px}
+svg{width:100%;height:auto;aspect-ratio:340/346;min-height:0}
+.month text{font-size:21px;stroke-width:2px;pointer-events:none}
+.center text:first-child{font-size:15px}
+#m{font-size:26px}#v{font-size:14px}
+footer{font-size:15px;gap:8px;margin-top:10px}
+footer button{min-height:44px;padding:9px 6px;line-height:1.4;touch-action:manipulation}
+.ring-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ring-expand,.ring-close{font:600 14px/1.4 system-ui;color:#793c12;background:#fff0d4;border:1px solid #dd963f;border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer;flex-shrink:0}
+button:focus-visible{outline:3px solid #794515;outline-offset:2px}
+dialog{position:fixed;inset:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:env(safe-area-inset-top,0px) 8px env(safe-area-inset-bottom,0px);border:0;background:#fffdf7;color:#433524;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#362714aa}dialog main{margin:auto}
+.ring-close{display:block;margin:8px 0 0 auto}
+dialog .ring-expand{display:none}
+@media(orientation:landscape) and (max-height:550px){main{display:block}svg{width:100%;height:auto}dialog main{max-width:520px}}
+`;
+const main = shadow.querySelector('main');
+const toolbar = document.createElement('div');
+toolbar.className = 'ring-toolbar';
+main.prepend(toolbar);
+toolbar.append(shadow.querySelector('h1'));
+const expand = document.createElement('button');
+expand.type = 'button';
+expand.className = 'ring-expand';
+expand.textContent = '放大查看';
+expand.setAttribute('aria-haspopup','dialog');
+toolbar.append(expand);
+const dialog = document.createElement('dialog');
+dialog.setAttribute('aria-label','四季橙期放大查看');
+const close = document.createElement('button');
+close.type = 'button';
+close.className = 'ring-close';
+close.textContent = '关闭大图';
+dialog.append(close);
+shadow.append(dialog);
+expand.onclick = () => { dialog.append(main); dialog.showModal(); close.focus(); };
+close.onclick = () => dialog.close();
+dialog.addEventListener('close', () => { shadow.insertBefore(main,dialog); expand.focus(); });
+
 const varieties = [
   {name:'伦晚', period:'3～5月', months:[3,4,5]},
   {name:'蜜奈', period:'5～7月', months:[5,6,7]},
